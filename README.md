@@ -1,0 +1,110 @@
+# Intranet DAC — Divisão de Apoio às Comissões Permanentes
+
+Protótipo funcional da intranet da DAC (Alesp): um só lugar para manuais de rotina, links de referência, telefones úteis e ferramentas de trabalho dos secretários de comissão.
+
+> **Aviso:** é um protótipo para visualização. Todos os textos, endereços e ramais são exemplos fictícios e devem ser substituídos pelos dados reais da DAC.
+
+---
+
+## Como abrir
+
+Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página abre no seu navegador padrão — não precisa de servidor, senha ou instalação.
+
+Única observação: as fontes (Space Grotesk e Inter) vêm do Google Fonts, então a primeira abertura precisa de internet. Sem internet, a página continua funcionando, só com a fonte padrão do sistema.
+
+## Como editar o conteúdo (sem mexer em código)
+
+**Quase tudo está no arquivo `dados.js`.** Para trocar um texto:
+
+1. Abra o `dados.js` no Bloco de Notas, TextEdit ou VS Code.
+2. Encontre o texto que quer mudar e edite **somente o que está entre aspas**.
+3. Salve o arquivo (Cmd+S ou Ctrl+S).
+4. Volte ao navegador e aperte **F5** (ou Cmd+R).
+
+**Regras de ouro** (quebrá-las quebra a página):
+
+- Não apague vírgulas, aspas, colchetes `[ ]` nem chaves `{ }`.
+- Todo texto fica entre aspas: `"assim"` ou `'assim'`.
+- Cada item da lista termina com vírgula.
+- Se estragar, use Desfazer (Cmd+Z) até voltar, ou `git diff dados.js` para ver o que mudou.
+
+## Como adicionar um manual
+
+Abra o `dados.js`, encontre a lista `MANUAIS` e cole um bloco novo **antes do `]`** que fecha a lista:
+
+```js
+{
+  titulo: 'Nome do manual',
+  categoria: 'Secretariado',   // Secretariado | Processo legislativo | CPIs | Gestão da DAC | Atendimento
+  atualizado: 'dez/2026',
+  passos: [
+    'Primeiro passo.',
+    'Segundo passo.',
+    'Terceiro passo.'
+  ]
+},
+```
+
+Salve e aperte F5. O filtro por categoria já funciona sozinho.
+
+## Como adicionar um link
+
+Na lista `LINKS`, cole antes do `]`:
+
+```js
+{
+  titulo: 'Nome do sistema',
+  descricao: 'Uma linha explicando para que serve.',
+  url: 'endereço a definir'   // ou uma URL real, como 'https://www.al.sp.gov.br'
+},
+```
+
+Enquanto não houver endereço oficial, deixe `'endereço a definir'` — ele aparece como texto simples. Com uma URL `https://...`, o link abre em nova aba.
+
+## Como adicionar um telefone
+
+Na lista `TELEFONES`, cole antes do `]` (lembre-se: ramais atuais são fictícios):
+
+```js
+{
+  setor: 'Nome do setor',
+  finalidade: 'Para que ligar para este setor.',
+  ramal: '0000'
+},
+```
+
+A tabela tem busca e botão **Copiar** em cada linha automaticamente.
+
+## Estrutura dos arquivos
+
+| Arquivo | O que é | Quando mexer |
+|---|---|---|
+| `index.html` | Estrutura da página (as 5 abas, cabeçalho, rodapé) | Raramente — só para criar abas ou seções |
+| `style.css` | Visual: cores (no topo, em variáveis), espaçamentos, temas claro/escuro | Para mudar a aparência |
+| `app.js` | Comportamento: navegação, busca, botões de copiar, despachator | Para mudar o funcionamento |
+| `dados.js` | **Todo o conteúdo**: manuais, links, telefones, avisos | Sempre que trocar um texto |
+| `test/app.test.js` | Testes da lógica (busca, filtros, despacho) — rodam com `node --test test/app.test.js` | Se você programa e muda o `app.js` |
+
+## Ideias para a próxima etapa
+
+1. **Página de escala de secretários substitutos** — quem cobre quem, por comissão e por período.
+2. **Calendário de reuniões** — reuniões das comissões e da DAC, com avisos automáticos.
+3. **Integração com ferramentas externas** — embutir o Legis, o Teams ou o e-mail por link ou `<iframe>` (quando o acesso permitir).
+4. **Levar o conteúdo para o SharePoint** — transformar as listas de manuais/links/telefones em listas do SharePoint (ou na intranet oficial da Alesp), para a DAC editar sem mexer em arquivo nenhum.
+5. **Integração com a API do Legis** — puxar dados reais de reuniões e proposições para a página inicial.
+
+## Para quem quiser mexer na estrutura (HTML/CSS/JS)
+
+- **Temas claro/escuro:** todas as cores são variáveis CSS em `style.css`, no topo (`:root` = claro; o bloco `@media (prefers-color-scheme: dark)` = escuro). Para mudar uma cor, mude a variável — nunca escreva uma cor solta no meio do arquivo.
+- **Criar uma aba nova:** (1) adicione um botão em `nav.abas` no `index.html` com `data-aba="minha-aba"`; (2) crie uma `<section id="aba-minha-aba" hidden>`; (3) no `app.js`, some `'minha-aba'` em `ABAS_VALIDAS` e escreva uma função `renderizaMinhaAba()`; (4) chame-a em `inicializa()`.
+- **Busca:** a função `buscarTudo` em `app.js` define onde a busca olha (título, categoria, passos, descrição, ramal...). Para incluir um campo novo, adicione-o na lista de campos do tipo correspondente.
+- **Pesquisa de questões de ordem (aba Ferramentas):** ainda é um cartão descritivo. O ponto onde a busca com resumo por IA + revisão humana será ligada está marcado no `index.html` com o comentário `<!-- Futuro: ligar aqui a busca de questões de ordem com resumo por IA e revisão humana. -->`.
+
+## Verificação rápida (depois de qualquer mudança)
+
+1. Duplo clique no `index.html` — a página abre sem erro no console (F12 no navegador → aba "Console" deve estar limpa).
+2. As 5 abas abrem e a URL mostra `#inicio`, `#manuais`, `#links`, `#telefones`, `#ferramentas`.
+3. O botão **voltar** do navegador volta para a aba anterior.
+4. A busca funciona com e sem acento (`vista` e `vísta` encontram o mesmo).
+5. O botão **Copiar** da tabela copia o ramal (ou mostra o número no próprio botão, se o navegador bloquear).
+6. A página fica boa em janela estreita (~400px) e no tema escuro do sistema.
