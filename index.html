@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guia.css">
 </head>
 <body>
 
@@ -30,7 +31,10 @@
   <!-- Abas de navegação: o hash da URL controla a aba ativa -->
   <nav class="abas" aria-label="Navegação principal">
     <button type="button" data-aba="inicio" aria-current="page">Início</button>
+    <button type="button" data-aba="checklist">Checklist</button>
+    <button type="button" data-aba="passo-a-passo">Passo a passo</button>
     <button type="button" data-aba="manuais">Manuais</button>
+    <button type="button" data-aba="despachos">Despachos Prontos</button>
     <button type="button" data-aba="links">Links úteis</button>
     <button type="button" data-aba="telefones">Telefones</button>
     <button type="button" data-aba="ferramentas">Ferramentas</button>
@@ -43,12 +47,36 @@
       <h2 id="titulo-inicio">Tudo o que a divisão precisa, num só lugar</h2>
       <p class="lead">Manuais de rotina, links de referência, telefones úteis e ferramentas de trabalho da DAC — reunidos numa página feita para o dia a dia dos secretários de comissão.</p>
 
+      <!-- Agenda: reuniões convocadas consultadas na API do Legis -->
+      <div class="bloco agenda-bloco">
+        <div class="agenda-cabecalho">
+          <h3>Reuniões convocadas</h3>
+          <p class="meta-agenda">Agenda atualizada a partir do Legis. Clique num card para abrir a reunião no portal.</p>
+        </div>
+        <div id="reunioes-convocadas" class="reunioes-convocadas" aria-live="polite"></div>
+      </div>
+
       <!-- Cartões de acesso rápido: a contagem é preenchida pelo app.js -->
       <div class="cartoes-rapidos">
+        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="checklist">
+          <span class="contagem" data-contagem="checklist">0</span>
+          <span class="titulo-cartao">Checklist de pareceres</span>
+          <span class="frase-cartao">Consulte o que conferir no voto do relator, item por item.</span>
+        </button>
+        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="passo-a-passo">
+          <span class="contagem" data-contagem="passo-a-passo">0</span>
+          <span class="titulo-cartao">Passo a passo</span>
+          <span class="frase-cartao">Manual do secretário por etapa, sistema e procedimento.</span>
+        </button>
         <button type="button" class="cartao-rapido" data-ir-para="manuais">
           <span class="contagem" data-contagem="manuais">0</span>
           <span class="titulo-cartao">Manuais</span>
-          <span class="frase-cartao">Passo a passo das rotinas do secretariado.</span>
+          <span class="frase-cartao">Rotinas de exemplo do secretariado.</span>
+        </button>
+        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="despachos">
+          <span class="contagem" data-contagem="despachos">0</span>
+          <span class="titulo-cartao">Despachos Prontos</span>
+          <span class="frase-cartao">Modelos de despacho para preenchimento rápido.</span>
         </button>
         <button type="button" class="cartao-rapido" data-ir-para="links">
           <span class="contagem" data-contagem="links">0</span>
@@ -67,7 +95,7 @@
         </button>
       </div>
 
-      <!-- Duas colunas: mais consultados e avisos da divisão -->
+      <!-- Duas colunas: mais consultados, avisos e reuniões convocadas -->
       <div class="duas-colunas">
         <div class="bloco">
           <h3>Mais consultados</h3>
@@ -80,9 +108,89 @@
       </div>
     </section>
 
+    <!-- Aba: Checklist de pareceres (conteúdo em dados-checklist.js) -->
+    <section id="aba-checklist" aria-labelledby="titulo-checklist" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Consulta de parecer</p>
+        <h2 id="titulo-checklist">Checklist para conferência de pareceres</h2>
+        <p class="lead">O secretário pode inserir um parecer sobre o voto do relator. O sistema comparará automaticamente com os itens do checklist e apontará o que está conforme, o que precisa de ajuste e as pendências.</p>
+        <p class="fonte-guia">Fonte: <em>Checklist para Conferência de Pareceres</em>, com apoio do Manual do Secretário (2ª etapa, item 4).</p>
+      </div>
+
+      <div class="barra-ferramentas-guia">
+        <div class="campo busca-local">
+          <label for="checklist-busca">Buscar no checklist</label>
+          <input type="search" id="checklist-busca" placeholder="Ex.: emenda, mérito, conclusão" autocomplete="off">
+        </div>
+        <div class="campo observacao">
+          <label for="checklist-observacao">Digite o parecer do relator</label>
+          <textarea id="checklist-observacao" rows="4" placeholder="Ex.: O relator conferiu o quórum, a assinatura e o mérito do votos..."></textarea>
+        </div>
+        <div class="filtros filtros-checklist" role="group" aria-label="Filtrar itens do checklist">
+          <button type="button" class="pilula ativo" data-filtro-checklist="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="pilula" data-filtro-checklist="criticos" aria-pressed="false">Pontos de atenção</button>
+        </div>
+        <button type="button" id="checklist-imprimir" class="botao botao-suave">Imprimir</button>
+      </div>
+
+      <div id="checklist-grupos"></div>
+
+      <section id="checklist-referencias" class="referencias-checklist" aria-label="Referências rápidas do checklist"></section>
+    </section>
+
+    <!-- Aba: Manual do secretário (conteúdo em dados-manual.js) -->
+    <section id="aba-passo-a-passo" aria-labelledby="titulo-manual" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Guia de consulta</p>
+        <h2 id="titulo-manual">Manual do Secretário de Comissões</h2>
+        <p class="lead">O manual completo, por etapa e por sistema. Busque o procedimento, consulte os passos e copie os modelos de despacho e de e-mail.</p>
+        <p class="fonte-guia">Fonte: <em>Manual do Secretário de Comissões — Procedimentos Passo a Passo</em> (versão 31/07/2024).</p>
+      </div>
+
+      <div class="aviso-manual" role="note">
+        <strong>O SPL foi substituído pelo Legis.</strong>
+        <p>Os trechos de SPL aparecem com o selo <span class="selo selo-descontinuado">Descontinuado</span> e podem ser ocultados na barra de ferramentas. As rotinas de Alesp Sem Papel, e-mail, processo físico e pastas da rede continuam válidas. Onde o caminho no Legis ainda não está documentado, o procedimento traz o aviso <span class="selo selo-lacuna">Lacuna a preencher</span>.</p>
+      </div>
+
+      <div class="manual-layout">
+        <aside class="manual-indice" aria-label="Índice do manual">
+          <nav id="manual-indice-lista"></nav>
+        </aside>
+
+        <div class="manual-conteudo">
+          <div class="barra-ferramentas-guia manual-barra">
+            <div class="campo busca-local">
+              <label for="manual-busca">Buscar no manual</label>
+              <input type="search" id="manual-busca" placeholder="Ex.: vista, cota, ata, quórum" autocomplete="off">
+            </div>
+            <div class="manual-acoes">
+              <label class="alternador">
+                <input type="checkbox" id="manual-mostrar-spl" checked>
+                Mostrar etapas do SPL
+              </label>
+              <button type="button" id="manual-expandir" class="botao botao-suave">Expandir tudo</button>
+            </div>
+          </div>
+          <p id="manual-resultado-busca" class="resultado-busca" aria-live="polite"></p>
+          <div id="manual-partes"></div>
+        </div>
+      </div>
+
+      <section id="manual-despachos" class="despachos" aria-labelledby="titulo-despachos">
+        <h3 id="titulo-despachos">Despachos prontos</h3>
+        <p class="lead">Os modelos de despacho agora estão disponíveis na página exclusiva "Despachos Prontos" no menu superior.</p>
+        <div class="despacho-layout">
+          <p>Os modelos de despacho agora estão disponíveis na página exclusiva "Despachos Prontos" no menu superior.</p>
+        </div>
+      </section>
+    </section>
+
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
     <section id="aba-manuais" aria-labelledby="titulo-manuais" hidden>
       <h2 id="titulo-manuais">Manuais e rotinas</h2>
+      <div class="aviso-guia">
+        <p><strong>Os dois guias do piloto estão nas abas próprias:</strong> use <a href="#checklist">Checklist de pareceres</a> para conferir cada voto e <a href="#passo-a-passo">Passo a passo</a> para o manual completo do secretário. As rotinas abaixo continuam como exemplos de estrutura.</p>
+      </div>
       <div class="filtros" role="group" aria-label="Filtrar por categoria">
         <button type="button" class="pilula ativo" data-filtro="todos" aria-pressed="true">Todos</button>
         <button type="button" class="pilula" data-filtro="secretariado" aria-pressed="false">Secretariado</button>
@@ -92,6 +200,41 @@
         <button type="button" class="pilula" data-filtro="atendimento" aria-pressed="false">Atendimento</button>
       </div>
       <div id="lista-manuais" class="lista-manuais"></div>
+    </section>
+
+    <!-- Aba: Despachos Prontos -->
+    <section id="aba-despachos" aria-labelledby="titulo-despachos" hidden>
+      <h2 id="titulo-despachos">Despachos Prontos</h2>
+      <p class="lead">Seleção de modelos de despacho para preenchimento rápido. Escolha o modelo, preencha os campos e copie o texto.</p>
+      <div class="despacho-layout">
+        <div class="despacho-form">
+          <div class="campo">
+            <label for="despacho-modelo">Modelo de despacho</label>
+            <select id="despacho-modelo"></select>
+          </div>
+          <div class="campo" data-despacho-campo="comissao">
+            <label for="despacho-comissao">Comissão (sigla)</label>
+            <input type="text" id="despacho-comissao" data-despacho-campo="comissao" placeholder="Ex.: CCJR" autocomplete="off">
+          </div>
+          <div class="campo" data-despacho-campo="deputado">
+            <label for="despacho-deputado">Deputado(a)</label>
+            <input type="text" id="despacho-deputado" data-despacho-campo="deputado" placeholder="Nome do deputado" autocomplete="off">
+          </div>
+          <div class="campo" data-despacho-campo="data">
+            <label for="despacho-data">Data</label>
+            <input type="text" id="despacho-data" data-despacho-campo="data" placeholder="dd/mm/aaaa" autocomplete="off">
+          </div>
+          <div class="campo" data-despacho-campo="observacao">
+            <label for="despacho-observacao">Observação</label>
+            <input type="text" id="despacho-observacao" data-despacho-campo="observacao" placeholder="Texto correto do item" autocomplete="off">
+          </div>
+        </div>
+        <div class="despacho-preview">
+          <pre id="despacho-preview-texto" aria-live="polite"></pre>
+          <button type="button" id="despacho-copiar" class="botao">Copiar despacho</button>
+          <button type="button" id="despacho-limpar" class="botao botao-suave">Limpar campos</button>
+        </div>
+      </div>
     </section>
 
     <!-- Aba: Links úteis -->
@@ -178,8 +321,11 @@
     <p>Intranet DAC — protótipo para visualização · Divisão de Apoio às Comissões Permanentes · Alesp · <a href="#inicio">Voltar ao início</a></p>
   </footer>
 
-  <!-- dados.js primeiro (conteúdo), depois app.js (comportamento) -->
+  <!-- Conteúdo dos guias, depois conteúdo geral, depois comportamento -->
   <script src="dados.js" defer></script>
+  <script src="dados-checklist.js" defer></script>
+  <script src="dados-manual.js" defer></script>
+  <script src="guia.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

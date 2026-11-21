@@ -146,6 +146,31 @@ const TELEFONES = [
   { setor: 'Taquigrafia e transcrição', finalidade: 'Notas taquigráficas e transcrição de áudio das reuniões.', ramal: '0007' }
 ];
 
+// ---------- AGENDA DE REUNIÕES (API DO LEGIS) ----------
+// A agenda do topo da página Início é consultada ao vivo na API oficial do
+// portal Legis — não é preciso digitar nada aqui. Chamada usada pelo app.js:
+//   GET https://legis-api-portal-prd.al.sp.gov.br/colegiado/reunioes
+//     ?idsStatus=2 (2 = "Convocada") &dataInicio=aaaa-mm-dd &dataFim=aaaa-mm-dd
+//     &size=N &sort=dtReuniao,asc
+// Documentação completa: https://legis-api-portal-prd.al.sp.gov.br/v3/api-docs
+// Cada reunião vira um card clicável que abre a página no portal:
+//   https://www.al.sp.gov.br/comissao/reuniao/{idReuniao}
+const CONFIG_REUNIOES = {
+  apiUrl: 'https://legis-api-portal-prd.al.sp.gov.br/colegiado/reunioes',
+  portalUrl: 'https://www.al.sp.gov.br/comissao/reuniao/',
+  statusConvocada: 2,   // id do status "Convocada"
+  diasAFrente: 45,      // janela de consulta: de hoje até hoje + 45 dias
+  maxItens: 30          // máximo de reuniões exibidas
+};
+
+// ---------- REUNIÕES DE RESERVA (manual; só aparece se a API falhar) ----------
+// Fica [] para depender apenas da API. Se um dia precisar forçar uma lista
+// manual (API fora do ar, por exemplo), use este formato:
+//   { data: '24/11/2026', dia: 'terça-feira', horario: '15:00', comissao: 'CCJR',
+//     nomeComissao: 'Comissão de Constituição, Justiça e Redação',
+//     local: 'Sala 12', portal: 'https://www.al.sp.gov.br/comissao/reuniao/123' }
+const REUNIOES_RESERVA = [];
+
 // ---------- AVISOS DA DIVISÃO ----------
 // Campos: titulo, texto. Comece com "Exemplo:" enquanto for exemplo.
 const AVISOS = [

@@ -53,21 +53,34 @@ function montaDespachoTexto({ tipo, proposicao, comissao, obs }, hoje) {
   return linhas.join('\n');
 }
 
-// Busca em manuais, links e telefones; devolve os três grupos com contagem.
+// Busca em manuais, links, telefones e nos dois guias; devolve os grupos com contagem.
 function buscarTudo(termo, dados) {
   const manuais = filtrarPorTexto(dados.MANUAIS, ['titulo', 'categoria', 'passos'], termo);
   const links = filtrarPorTexto(dados.LINKS, ['titulo', 'descricao'], termo);
   const telefones = filtrarPorTexto(dados.TELEFONES, ['setor', 'finalidade', 'ramal'], termo);
-  return {
+  const resultado = {
     manuais: { titulo: 'Manuais', itens: manuais },
     links: { titulo: 'Links úteis', itens: links },
     telefones: { titulo: 'Telefones', itens: telefones }
   };
+  if (Array.isArray(dados.CHECKLIST_BUSCA)) {
+    resultado.checklist = {
+      titulo: 'Checklist de pareceres',
+      itens: filtrarPorTexto(dados.CHECKLIST_BUSCA, ['titulo', 'grupo', 'texto'], termo)
+    };
+  }
+  if (Array.isArray(dados.MANUAL_BUSCA)) {
+    resultado.manual = {
+      titulo: 'Manual do secretário',
+      itens: filtrarPorTexto(dados.MANUAL_BUSCA, ['titulo', 'grupo', 'texto'], termo)
+    };
+  }
+  return resultado;
 }
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'manuais', 'links', 'telefones', 'ferramentas'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas'];
 let abaAtual = 'inicio';
 
 // Escapa HTML para inserir dados (editados por humanos) com segurança.
@@ -92,14 +105,31 @@ function trocaAba(nome) {
   });
 }
 
-// Lê o hash da URL e aplica a aba. O botão voltar do navegador usa isto.
-function aplicarHash() {
-  const nome = (location.hash || '#inicio').slice(1);
+// Lê o hash da URL e aplica a aba, inclusive âncoras (#checklist/item-1).
+function aplicarRota() {
+  const bruto = decodeURIComponent((location.hash || '#inicio').slice(1));
+  const partes = bruto.split('/');
+  const nome = partes[0] || 'inicio';
+  const ancora = partes.slice(1).join('/');
+  const campoBusca = el('busca');
+  if (campoBusca) campoBusca.value = '';
   trocaAba(nome);
+  if (ancora && typeof irParaAncoraGuia === 'function') irParaAncoraGuia(nome, ancora);
 }
 
 function renderizaContadores() {
-  const mapa = { manuais: MANUAIS.length, links: LINKS.length, telefones: TELEFONES.length, ferramentas: document.querySelectorAll('.ferramenta').length };
+  const totalChecklist = (typeof CHECKLIST_PARECERES !== 'undefined')
+    ? CHECKLIST_PARECERES.grupos.reduce((n, g) => n + g.itens.length, 0) : 0;
+  const totalManual = (typeof MANUAL_SECRETARIO !== 'undefined')
+    ? MANUAL_SECRETARIO.partes.reduce((n, p) => n + p.procedimentos.length, 0) : 0;
+  const mapa = {
+    checklist: totalChecklist,
+    'passo-a-passo': totalManual,
+    manuais: MANUAIS.length,
+    links: LINKS.length,
+    telefones: TELEFONES.length,
+    ferramentas: document.querySelectorAll('.ferramenta').length
+  };
   document.querySelectorAll('[data-contagem]').forEach(span => {
     span.textContent = mapa[span.dataset.contagem] ?? 0;
   });
@@ -115,6 +145,142 @@ function renderizaAvisos() {
   el('avisos-lista').innerHTML = AVISOS.map(a =>
     `<div class="aviso-cartao"><span class="etiqueta">Exemplo</span><strong>${escapeHtml(a.titulo)}</strong><p>${escapeHtml(a.texto)}</p></div>`
   ).join('');
+}
+
+/* ---------- Reuniões convocadas — agenda vinda da API do Legis ---------- */
+
+const DIAS_SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira',
+  'quinta-feira', 'sexta-feira', 'sábado'];
+
+function doisDigitos(n) { return String(n).padStart(2, '0'); }
+
+// Converte "2026-11-24T15:00" (ou um Date) em Date; null se não der para ler.
+function paraData(iso) {
+  const d = iso instanceof Date ? iso : new Date(iso);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function dataCurta(iso) {
+  const d = paraData(iso);
+  return d ? `${doisDigitos(d.getDate())}/${doisDigitos(d.getMonth() + 1)}/${d.getFullYear()}` : '';
+}
+
+function diaSemana(iso) {
+  const d = paraData(iso);
+  return d ? DIAS_SEMANA[d.getDay()] : '';
+}
+
+function horaCurta(iso) {
+  const d = paraData(iso);
+  return d ? `${doisDigitos(d.getHours())}:${doisDigitos(d.getMinutes())}` : '';
+}
+
+// Normaliza uma reunião vinda da API do Legis ou de REUNIOES_RESERVA (manual)
+// para o formato do card: dia, data (dd/mm/aaaa), horário, comissão, local e portal.
+function normalizaReuniao(r) {
+  const portalBase = (typeof CONFIG_REUNIOES !== 'undefined' && CONFIG_REUNIOES.portalUrl)
+    ? CONFIG_REUNIOES.portalUrl
+    : 'https://www.al.sp.gov.br/comissao/reuniao/';
+
+  if (r.dtReuniao) {
+    const colegiado = (Array.isArray(r.colegiadosRelacionados) && r.colegiadosRelacionados[0]) || {};
+    return {
+      id: r.idReuniao,
+      dia: diaSemana(r.dtReuniao),
+      data: dataCurta(r.dtReuniao),
+      horario: horaCurta(r.dtReuniao),
+      comissao: colegiado.sigla || '',
+      nomeComissao: colegiado.nome || '',
+      titulo: r.tituloReuniao || '',
+      local: (r.local && r.local.txNome) || 'Local não informado',
+      portal: portalBase + r.idReuniao
+    };
+  }
+
+  // Formato manual: "Terça-feira, 24/11/2026" vira dia + data separados.
+  let dia = r.dia || '';
+  let data = r.data || '';
+  if (!dia && data.includes(',')) {
+    dia = data.split(',')[0].trim();
+    data = data.split(',').slice(1).join(',').trim();
+  }
+  return {
+    id: r.id || null,
+    dia,
+    data,
+    horario: r.horario || '',
+    comissao: r.comissao || '',
+    nomeComissao: r.nomeComissao || r.titulo || '',
+    titulo: r.titulo || '',
+    local: r.local || 'Local não informado',
+    portal: r.portal || ''
+  };
+}
+
+// Desenha o bloco: 'carregando', 'erro', lista vazia (sem reuniões) ou os cards.
+function renderizaReunioesConvocadas(lista, estado) {
+  const alvo = el('reunioes-convocadas');
+  if (!alvo) return;
+
+  if (estado === 'carregando') {
+    alvo.innerHTML = '<p class="sem-reunioes">Consultando a agenda de reuniões no Legis…</p>';
+    return;
+  }
+  if (estado === 'erro') {
+    alvo.innerHTML = '<p class="sem-reunioes">Não foi possível consultar a agenda do Legis agora. Recarregue a página para tentar novamente.</p>';
+    return;
+  }
+  if (!lista.length) {
+    alvo.innerHTML = '<p class="sem-reunioes">Não há reuniões convocadas no momento. Assim que novas reuniões forem publicadas, elas aparecem aqui.</p>';
+    return;
+  }
+
+  alvo.innerHTML = lista.map(r => {
+    const partes = [];
+    if (r.dia || r.data) partes.push(`${r.dia ? r.dia + ', ' : ''}${r.data}`.trim());
+    if (r.horario) partes.push(`às ${r.horario}`);
+    const quando = partes.join(' ');
+    const comissao = [r.comissao, r.nomeComissao]
+      .filter((v, i, a) => v && a.indexOf(v) === i).join(' — ');
+
+    const corpo = `
+      <span class="reuniao-quando">${escapeHtml(quando)}</span>
+      <span class="reuniao-comissao">${escapeHtml(comissao)}</span>
+      <span class="reuniao-local">${escapeHtml(r.local)}</span>`;
+
+    if (r.portal) {
+      return `<a class="reuniao-cartao" href="${escapeHtml(r.portal)}" target="_blank" rel="noopener">${corpo}<span class="reuniao-abrir">Abrir no portal</span></a>`;
+    }
+    return `<div class="reuniao-cartao sem-portal">${corpo}</div>`;
+  }).join('');
+}
+
+// Consulta a API do Legis (reuniões "Convocadas" nos próximos dias) e
+// atualiza o bloco do topo da aba Início. Falhou? Usa REUNIOES_RESERVA.
+async function atualizaReunioesConvocadas() {
+  if (typeof CONFIG_REUNIOES === 'undefined') return;
+  renderizaReunioesConvocadas([], 'carregando');
+
+  try {
+    const hoje = new Date();
+    const fim = new Date(hoje.getTime() + (CONFIG_REUNIOES.diasAFrente || 45) * 86400000);
+    const iso = d => `${d.getFullYear()}-${doisDigitos(d.getMonth() + 1)}-${doisDigitos(d.getDate())}`;
+    const url = `${CONFIG_REUNIOES.apiUrl}?idsStatus=${CONFIG_REUNIOES.statusConvocada}`
+      + `&dataInicio=${iso(hoje)}&dataFim=${iso(fim)}`
+      + `&size=${CONFIG_REUNIOES.maxItens}&sort=dtReuniao,asc`;
+
+    const resp = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+
+    const dados = await resp.json();
+    const itens = Array.isArray(dados) ? dados : (dados.content || []);
+    renderizaReunioesConvocadas(itens.map(normalizaReuniao));
+  } catch (erro) {
+    const reserva = (typeof REUNIOES_RESERVA !== 'undefined' && Array.isArray(REUNIOES_RESERVA))
+      ? REUNIOES_RESERVA : [];
+    if (reserva.length) renderizaReunioesConvocadas(reserva.map(normalizaReuniao));
+    else renderizaReunioesConvocadas([], 'erro');
+  }
 }
 
 function renderizaManuais(filtro) {
@@ -180,26 +346,29 @@ function executaBusca() {
   const campo = el('busca');
   const termo = campo.value.trim();
   const area = el('resultados-busca');
-  if (!termo) { aplicarHash(); return; }
+  if (!termo) { aplicarRota(); return; }
 
   for (const aba of ABAS_VALIDAS) seccionar(aba).hidden = true;
   area.hidden = false;
 
-  const r = buscarTudo(termo, { MANUAIS, LINKS, TELEFONES });
-  const total = r.manuais.itens.length + r.links.itens.length + r.telefones.itens.length;
+  const dadosGuias = (typeof obtemDadosBuscaGuias === 'function') ? obtemDadosBuscaGuias() : {};
+  const r = buscarTudo(termo, Object.assign({ MANUAIS, LINKS, TELEFONES }, dadosGuias));
+  const total = Object.values(r).reduce((n, grupo) => n + grupo.itens.length, 0);
 
   if (total === 0) {
     el('grupos-resultados').innerHTML =
-      `<p class="sem-resultados">Nada encontrado para “${escapeHtml(termo)}”. Tente outra palavra, como “vista”, “Legis” ou “Protocolo”.</p>`;
+      `<p class="sem-resultados">Nada encontrado para “${escapeHtml(termo)}”. Tente outra palavra, como “vista”, “cota”, “emenda” ou “quórum”.</p>`;
     return;
   }
 
   const bloco = (grupo, renderItem) => {
-    if (!grupo.itens.length) return '';
+    if (!grupo || !grupo.itens.length) return '';
     return `<div class="grupo-resultados"><h3>${escapeHtml(grupo.titulo)} (${grupo.itens.length})</h3>${grupo.itens.map(renderItem).join('')}</div>`;
   };
 
   el('grupos-resultados').innerHTML =
+    bloco(r.checklist, i => `<a class="item-resultado" href="#checklist/${encodeURIComponent(i.id)}">${escapeHtml(i.titulo)}<span class="meta">${escapeHtml(i.grupo)}</span></a>`) +
+    bloco(r.manual, i => `<a class="item-resultado" href="#passo-a-passo/${encodeURIComponent(i.id)}">${escapeHtml(i.titulo)}<span class="meta">${escapeHtml(i.grupo)}</span></a>`) +
     bloco(r.manuais, m => `<div class="item-resultado">${escapeHtml(m.titulo)}<span class="meta">${escapeHtml(m.categoria)} · ${escapeHtml(m.atualizado)}</span></div>`) +
     bloco(r.links, l => {
       const ehUrl = l.url && l.url !== 'endereço a definir';
@@ -215,13 +384,15 @@ function inicializa() {
   renderizaContadores();
   renderizaMaisConsultados();
   renderizaAvisos();
+  atualizaReunioesConvocadas();
   renderizaManuais('todos');
   renderizaLinks();
   renderizaTelefones();
   montaDespacho();
+  if (typeof inicializaGuias === 'function') inicializaGuias();
 
   // Navegação por hash (botão voltar funciona via hashchange).
-  window.addEventListener('hashchange', aplicarHash);
+  window.addEventListener('hashchange', aplicarRota);
   document.querySelectorAll('.abas button[data-aba]').forEach(b =>
     b.addEventListener('click', () => { location.hash = b.dataset.aba; }));
 
@@ -248,13 +419,18 @@ function inicializa() {
   // Busca em tempo real.
   el('busca').addEventListener('input', executaBusca);
 
+  // Ao abrir um resultado da busca, limpa o campo para a aba de destino aparecer limpa.
+  el('grupos-resultados').addEventListener('click', e => {
+    if (e.target.closest('a[href^="#"]')) el('busca').value = '';
+  });
+
   // Despachator: atualiza a cada tecla/alteração e copia sob demanda.
   ['despacho-tipo', 'despacho-comissao', 'despacho-proposicao', 'despacho-obs']
     .forEach(id => el(id).addEventListener('input', montaDespacho));
   el('despacho-tipo').addEventListener('change', montaDespacho);
   el('btn-copiar-despacho').addEventListener('click', e => copiaTexto(el('texto-despacho').textContent, e.currentTarget));
 
-  aplicarHash();
+  aplicarRota();
 }
 
 // Exporta a lógica pura para os testes (node --test); no navegador, ignora.

@@ -1,0 +1,447 @@
+/* ================================================================
+   GUIAS DE CONSULTA - checklist de pareceres e manual do secretário
+   Carregado depois de style.css; usa as mesmas variáveis de cor.
+   ================================================================ */
+
+/* ---------- Cabeçalho dos guias ---------- */
+.guia-cabecalho { margin-bottom: 18px; }
+.guia-cabecalho h2 { margin-bottom: 6px; }
+.fonte-guia { color: var(--texto-2); font-size: 0.82rem; margin: 0 0 18px; }
+.cartao-guia .contagem { font-size: 1.9rem; }
+
+.aviso-guia {
+  background: var(--destaque-suave);
+  border: 1px solid var(--destaque);
+  border-radius: var(--raio);
+  padding: 12px 16px;
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+}
+.aviso-guia p { margin: 0; }
+.aviso-guia a { color: var(--destaque); font-weight: 600; }
+
+/* ---------- Barra de ferramentas local dos guias ---------- */
+.barra-ferramentas-guia {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.busca-local { flex: 1 1 260px; }
+.busca-local input {
+  width: 100%;
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.filtros-checklist { margin: 0; }
+
+/* ---------- Checklist: grupos e itens ---------- */
+.grupo-checklist { margin-bottom: 22px; }
+.grupo-cabecalho { margin-bottom: 10px; }
+.grupo-cabecalho h3 { margin: 0 0 2px; }
+.grupo-cabecalho p { margin: 0; color: var(--texto-2); font-size: 0.9rem; max-width: 75ch; }
+
+.item-checklist {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.item-checklist:hover { border-color: var(--destaque); border-left-color: var(--destaque); }
+.item-checklist.ancora-destacada { animation: pulsa-ancora 2.4s ease; }
+
+@keyframes pulsa-ancora {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  15%, 60% { box-shadow: 0 0 0 4px var(--destaque-suave); }
+}
+
+.item-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.item-titulo-linha {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+.item-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--destaque-suave);
+  color: var(--destaque);
+  font-weight: 700;
+  font-size: 0.85rem;
+  font-family: var(--fonte-titulo);
+  flex-shrink: 0;
+}
+.item-titulo { font-weight: 600; line-height: 1.4; font-size: 1rem; margin: 0; }
+.item-selos { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+.selo {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--destaque-suave);
+  color: var(--destaque);
+  white-space: nowrap;
+}
+.selo-critico { background: var(--perigo-suave); color: var(--perigo); }
+.selo-atual { background: var(--ok-suave); color: var(--ok); }
+.selo-descontinuado { background: var(--perigo-suave); color: var(--perigo); }
+.selo-lacuna { background: var(--aviso-fundo); color: var(--aviso-texto); }
+
+.item-corpo { margin-top: 8px; padding-left: 30px; }
+.item-corpo p { margin: 0 0 6px; font-size: 0.95rem; }
+.item-corpo strong { color: var(--texto); }
+.item-atualizacao {
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.item-atualizacao strong { color: inherit; }
+
+/* ---------- Checklist: referências ---------- */
+.referencias-checklist h3 { margin-top: 8px; }
+.grade-referencias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.referencia {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+}
+.referencia h4 { margin: 0 0 6px; font-family: var(--fonte-titulo); font-size: 0.98rem; }
+.referencia p { margin: 0; color: var(--texto-2); font-size: 0.92rem; }
+.referencia ol { margin: 0; padding-left: 1.3em; color: var(--texto-2); font-size: 0.92rem; }
+.referencia li { margin-bottom: 4px; }
+
+/* ---------- Manual: aviso e layout ---------- */
+.aviso-manual {
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  border: 1px solid var(--aviso-texto);
+  border-radius: var(--raio);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+.aviso-manual p { margin: 4px 0 0; font-size: 0.92rem; }
+.aviso-manual .selo { vertical-align: middle; }
+
+.manual-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.manual-indice {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 12px;
+}
+.indice-grupo { margin-bottom: 14px; }
+.indice-rotulo {
+  margin: 0 0 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  font-weight: 700;
+}
+.indice-grupo a {
+  display: block;
+  color: var(--texto-2);
+  text-decoration: none;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+}
+.indice-grupo a:hover { color: var(--destaque); background: var(--fundo); }
+.indice-grupo a.ativo {
+  color: var(--destaque);
+  background: var(--destaque-suave);
+  border-left-color: var(--destaque);
+  font-weight: 600;
+}
+
+.manual-barra { margin-bottom: 8px; }
+.manual-acoes { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.alternador {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+.alternador input { accent-color: var(--destaque); }
+.resultado-busca { color: var(--texto-2); font-size: 0.88rem; margin: 0 0 10px; min-height: 1.2em; }
+
+/* ---------- Manual: partes e procedimentos ---------- */
+.manual-parte { margin-bottom: 30px; }
+.parte-cabecalho { margin-bottom: 12px; }
+.parte-cabecalho h3 { margin: 2px 0 4px; font-size: 1.35rem; }
+.parte-resumo { margin: 0; color: var(--texto-2); max-width: 70ch; }
+
+.procedimento {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.procedimento summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.procedimento summary::-webkit-details-marker { display: none; }
+.procedimento summary:hover { background: var(--fundo); }
+.procedimento[open] summary { border-bottom: 1px solid var(--linha); background: var(--fundo); }
+.proc-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--destaque-suave);
+  color: var(--destaque);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.proc-titulo { font-weight: 600; }
+.proc-titulo::before {
+  content: '▸';
+  color: var(--destaque);
+  margin-right: 6px;
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+.procedimento[open] .proc-titulo::before { transform: rotate(90deg); }
+.proc-selos { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.proc-selos .selo { font-size: 0.62rem; }
+
+.proc-corpo { padding: 14px 16px 18px; }
+.proc-resumo { margin: 0 0 8px; }
+.proc-quando { margin: 0 0 12px; color: var(--texto-2); font-size: 0.92rem; }
+.proc-quando strong { color: var(--texto); }
+
+.alerta-procedimento {
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+.alerta-procedimento ul { margin: 4px 0 0; padding-left: 1.2em; }
+.lacuna-legis {
+  border: 1px dashed var(--aviso-texto);
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+}
+
+.bloco-sistema {
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.bloco-descontinuado { border-style: dashed; background: var(--fundo); }
+.bloco-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.bloco-cabecalho h4 { margin: 0; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bloco-titulo { font-size: 0.85rem; color: var(--texto-2); font-weight: 500; }
+.aviso-descontinuado { font-size: 0.72rem; color: var(--perigo); font-style: italic; }
+
+.passos {
+  list-style: none;
+  counter-reset: passo;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.passos li {
+  counter-increment: passo;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: 0.93rem;
+}
+.passos li::before {
+  content: counter(passo) '.';
+  color: var(--destaque);
+  font-weight: 700;
+  font-size: 0.8rem;
+  min-width: 18px;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.notas-sistema {
+  margin: 10px 0 0;
+  padding: 8px 10px 8px 26px;
+  border-left: 3px solid var(--linha);
+  color: var(--texto-2);
+  font-size: 0.86rem;
+}
+.notas-sistema li { margin-bottom: 4px; }
+.notas-gerais { margin-top: 12px; }
+.notas-gerais h4, .modelos-procedimento h4 { margin: 0 0 6px; font-size: 0.9rem; }
+.notas-gerais ul { margin: 0; padding-left: 1.2em; color: var(--texto-2); font-size: 0.9rem; }
+
+.modelos-procedimento { margin-top: 14px; }
+.modelo-email {
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.modelo-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--fundo);
+  font-size: 0.88rem;
+}
+.modelo-email pre {
+  margin: 0;
+  padding: 12px;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--texto-2);
+  max-height: 220px;
+  overflow: auto;
+}
+
+/* ---------- Despachos prontos ---------- */
+.despachos {
+  margin-top: 36px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 18px;
+}
+.despachos h3 { margin: 0 0 4px; font-size: 1.2rem; }
+.despacho-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 20px;
+  margin-top: 12px;
+  align-items: start;
+}
+.despacho-form { display: flex; flex-direction: column; gap: 12px; }
+.despacho-form .campo:last-child { grid-column: auto; }
+#despacho-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#despacho-campos .campo:last-child { grid-column: auto; }
+.despacho-quando { margin: 0; color: var(--texto-2); font-size: 0.86rem; min-height: 1.2em; }
+.despacho-preview { display: flex; flex-direction: column; gap: 10px; }
+#despacho-preview-texto {
+  margin: 0;
+  white-space: pre-wrap;
+  background: var(--destaque-suave);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 14px;
+  font-size: 0.92rem;
+  min-height: 140px;
+}
+.despacho-preview .botao { align-self: flex-start; }
+
+/* ---------- Botão suave (usado nos guias) ---------- */
+.botao-suave { color: var(--texto-2); }
+.botao-suave:hover { color: var(--destaque); }
+
+mark {
+  background: var(--destaque-suave);
+  color: inherit;
+  border-bottom: 2px solid var(--destaque);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .manual-layout { grid-template-columns: 1fr; }
+  .manual-indice { position: static; max-height: 320px; }
+  .despacho-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .proc-selos { display: none; }
+  .procedimento summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .item-cabecalho { flex-direction: column; }
+  .item-selos { justify-content: flex-start; }
+  .item-corpo { padding-left: 0; }
+  #despacho-campos { grid-template-columns: 1fr; }
+}
+
+/* ---------- Impressão: checklist limpo ---------- */
+@media print {
+  .aviso-prototipo, .cabecalho, .abas, .rodape, .barra-ferramentas-guia,
+  .manual-indice,
+  .manual-barra, .despachos, .aviso-manual, .aviso-guia, .fonte-guia,
+  .referencias-checklist { display: none !important; }
+  body { background: #fff; color: #000; }
+  #aba-checklist, #aba-passo-a-passo { display: block !important; }
+  .item-checklist, .procedimento { border-color: #999; break-inside: avoid; }
+  .procedimento > .proc-corpo { display: block !important; }
+  .procedimento summary { border-bottom: 1px solid #999; }
+}

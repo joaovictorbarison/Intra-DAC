@@ -1,6 +1,6 @@
 # Intranet DAC — Divisão de Apoio às Comissões Permanentes
 
-Protótipo funcional da intranet da DAC (Alesp): um só lugar para manuais de rotina, links de referência, telefones úteis e ferramentas de trabalho dos secretários de comissão.
+Protótipo funcional da intranet da DAC (Alesp): um só lugar para o checklist de pareceres, o manual do secretário passo a passo, links de referência, telefones úteis e ferramentas de trabalho dos secretários de comissão.
 
 > **Aviso:** é um protótipo para visualização. Todos os textos, endereços e ramais são exemplos fictícios e devem ser substituídos pelos dados reais da DAC.
 
@@ -75,15 +75,93 @@ Na lista `TELEFONES`, cole antes do `]` (lembre-se: ramais atuais são fictício
 
 A tabela tem busca e botão **Copiar** em cada linha automaticamente.
 
+## O checklist de pareceres
+
+A aba **Checklist** transforma o PDF “Checklist para Conferência de Pareceres” em uma lista de consulta com 15 itens em 4 grupos. Cada item mostra:
+
+- **o que conferir** no voto do relator;
+- **o que fazer se estiver errado**;
+- **observações de atualização**, quando o manual original as traz.
+
+A busca local encontra itens por palavra (com ou sem acento) e o filtro **Pontos de atenção** mostra só os itens marcados como críticos. O botão **Imprimir** gera uma versão limpa, sem menus e sem as referências.
+
+Para editar os itens, abra `dados-checklist.js`. Cada item tem `titulo`, `conferir`, `corrigir` e, quando necessário, `nota`:
+
+```js
+{
+  id: 'item-16',
+  titulo: 'Título curto do item',
+  conferir: 'O que deve ser conferido.',
+  corrigir: 'O que fazer se estiver errado.',
+  nota: 'Observação opcional.'
+}
+```
+
+Mantenha o `id` único e no formato `item-N`. Os grupos e as referências (projetos anexados, CCJR, CFOP) ficam no mesmo arquivo.
+
+## O manual passo a passo
+
+A aba **Passo a passo** reproduz o “Manual do Secretário de Comissões — Procedimentos Passo a Passo” em 7 partes, 34 procedimentos e 451 passos. Os procedimentos ficam agrupados por sistema (Legis, Alesp Sem Papel, e-mail, etc.) e têm:
+
+- **índice lateral** com títulos curtos por parte do manual;
+- **busca local** sem acento, com destaque do termo;
+- **blocos marcados como “Descontinuado”** para o que era feito no SPL, com opção de ocultá-los;
+- **26 modelos de despacho** prontos, com campos a preencher e botão de copiar.
+
+Para editar, abra `dados-manual.js`. Cada passo é um item de `blocos[].passos`; cada procedimento tem `id`, `titulo`, `quando`, `blocos` e, quando houver, `lacuna`. O campo `rotulo` de cada parte é o título curto que aparece no índice lateral.
+
+### Cuidados com o conteúdo do manual
+
+- **O SPL foi substituído pelo Legis.** Os trechos que só existiam no SPL estão marcados como descontinuados e **não** foram reescritos com caminhos inventados no Legis: onde o procedimento ainda não foi documentado, aparece uma nota **“Lacuna a preencher”**.
+- **Alesp Sem Papel e e-mail continuam válidos** e foram mantidos como estavam no manual.
+- **A senha do e-mail não foi reproduzida** no protótipo. O manual original a menciona; aqui há apenas a indicação de onde consultá-la com a chefia.
+- Ao validar o Legis, substitua as lacunas no `dados-manual.js` e remova a marcação de descontinuado dos blocos que voltarem a valer.
+
+## Links diretos para itens
+
+O endereço aceita âncoras para abrir um item específico:
+
+- `index.html#checklist/item-5` — abre o checklist no item 5;
+- `index.html#passo-a-passo/registrar-cota` — abre o manual no procedimento “Registrar a cota”;
+- `index.html#passo-a-passo/modelos-despacho` — leva direto aos modelos de despacho.
+
+A busca global também gera esses links: ao clicar em um resultado do checklist ou do manual, a aba certa abre já no item.
+
 ## Estrutura dos arquivos
 
 | Arquivo | O que é | Quando mexer |
 |---|---|---|
-| `index.html` | Estrutura da página (as 5 abas, cabeçalho, rodapé) | Raramente — só para criar abas ou seções |
+| `index.html` | Estrutura da página (as 8 abas, cabeçalho, rodapé) | Raramente — só para criar abas ou seções |
 | `style.css` | Visual: cores (no topo, em variáveis), espaçamentos, temas claro/escuro | Para mudar a aparência |
+| `guia.css` | Estilos específicos do checklist e do passo a passo | Para ajustar só as duas abas novas |
 | `app.js` | Comportamento: navegação, busca, botões de copiar, despachator | Para mudar o funcionamento |
-| `dados.js` | **Todo o conteúdo**: manuais, links, telefones, avisos | Sempre que trocar um texto |
-| `test/app.test.js` | Testes da lógica (busca, filtros, despacho) — rodam com `node --test test/app.test.js` | Se você programa e muda o `app.js` |
+| `guia.js` | Comportamento do checklist e do manual: busca, filtros, índice e âncoras | Para mudar o funcionamento das duas abas novas |
+| `dados.js` | Conteúdo geral: manuais, links, telefones, avisos e configuração da agenda do Legis | Sempre que trocar um texto |
+| `dados-checklist.js` | Itens do checklist e referências | Para editar o checklist |
+| `dados-manual.js` | Partes, procedimentos, passos e modelos de despacho | Para editar o manual |
+| `test/app.test.js` | Testes da lógica geral | Se você programa e muda o `app.js` |
+| `test/guia.test.js` | Testes da lógica do checklist e do manual | Se você programa e muda o `guia.js` |
+
+### Agenda de reuniões convocadas (API do Legis)
+
+O bloco **"Reuniões convocadas"** no topo da aba *Início* é preenchido sozinho, consultando a API oficial do portal Legis a cada carregamento da página:
+
+- Endpoint: `GET https://legis-api-portal-prd.al.sp.gov.br/colegiado/reunioes?idsStatus=2&dataInicio=...&dataFim=...&sort=dtReuniao,asc` (status `2` = *Convocada*).
+- Documentação: <https://legis-api-portal-prd.al.sp.gov.br/v3/api-docs>.
+- Cada card mostra **dia da semana, data (dd/mm/aaaa), horário (hh:mm), comissão e local**, e leva à página da reunião no portal (`https://www.al.sp.gov.br/comissao/reuniao/{idReuniao}`) ao ser clicado.
+- Se a API não responder ou não houver reunião na janela, o bloco continua no topo e mostra a mensagem de "sem reuniões convocadas".
+- Ajustes (janela de dias, máximo de itens, URLs) ficam em `CONFIG_REUNIOES`, no `dados.js`. `REUNIOES_RESERVA` é uma lista manual que só aparece se a API falhar — deixe `[]` para depender só da API.
+
+### O que fica salvo no navegador
+
+O protótipo usa o `localStorage` do navegador — nada é enviado para servidor:
+
+| Chave | Guarda |
+|---|---|
+| `dac.manual.v1` | procedimentos abertos e preferência de ocultar o SPL |
+| `dac.despachos.v1` | modelo escolhido e valores preenchidos nos despachos |
+
+Para começar do zero, limpe os dados do site no navegador (F12 → Application → Local Storage) ou rode `localStorage.clear()` no console.
 
 ## Ideias para a próxima etapa
 
@@ -91,7 +169,7 @@ A tabela tem busca e botão **Copiar** em cada linha automaticamente.
 2. **Calendário de reuniões** — reuniões das comissões e da DAC, com avisos automáticos.
 3. **Integração com ferramentas externas** — embutir o Legis, o Teams ou o e-mail por link ou `<iframe>` (quando o acesso permitir).
 4. **Levar o conteúdo para o SharePoint** — transformar as listas de manuais/links/telefones em listas do SharePoint (ou na intranet oficial da Alesp), para a DAC editar sem mexer em arquivo nenhum.
-5. **Integração com a API do Legis** — puxar dados reais de reuniões e proposições para a página inicial.
+5. **Pauta das reuniões no card** — mostrar os itens da pauta (`/colegiado/reuniao/{idReuniao}/pauta`) direto na página inicial, sem abrir o portal.
 
 ## Para quem quiser mexer na estrutura (HTML/CSS/JS)
 
@@ -103,8 +181,10 @@ A tabela tem busca e botão **Copiar** em cada linha automaticamente.
 ## Verificação rápida (depois de qualquer mudança)
 
 1. Duplo clique no `index.html` — a página abre sem erro no console (F12 no navegador → aba "Console" deve estar limpa).
-2. As 5 abas abrem e a URL mostra `#inicio`, `#manuais`, `#links`, `#telefones`, `#ferramentas`.
+2. As 7 abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#links`, `#telefones`, `#ferramentas`.
 3. O botão **voltar** do navegador volta para a aba anterior.
 4. A busca funciona com e sem acento (`vista` e `vísta` encontram o mesmo).
 5. O botão **Copiar** da tabela copia o ramal (ou mostra o número no próprio botão, se o navegador bloquear).
-6. A página fica boa em janela estreita (~400px) e no tema escuro do sistema.
+6. Um procedimento aberto continua aberto depois de recarregar a página.
+7. `index.html#passo-a-passo/registrar-cota` abre o manual já no procedimento certo.
+8. A página fica boa em janela estreita (~400px) e no tema escuro do sistema.
