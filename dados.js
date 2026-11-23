@@ -88,7 +88,7 @@ const MANUAIS = [
 // Campos: titulo, descricao (uma linha), url.
 // Use url: 'endereço a definir' enquanto não houver endereço oficial.
 // URL real abre em nova aba; "endereço a definir" aparece como texto.
-const LINKS = [
+let LINKS = [
   {
     titulo: 'Legis',
     descricao: 'Sistema de tramitação das proposições e reuniões das comissões.',
@@ -135,7 +135,7 @@ const LINKS = [
 // Campos: setor, finalidade, ramal.
 // ATENÇÃO: ramais abaixo são FICTÍCIOS (0000–0007) e devem ser
 // substituídos pelos ramais reais da Alesp.
-const TELEFONES = [
+let TELEFONES = [
   { setor: 'Gestão da DAC', finalidade: 'Assuntos administrativos da divisão e escala de secretários.', ramal: '0000' },
   { setor: 'Diretoria do Departamento de Comissões', finalidade: 'Diretrizes e decisões do Departamento de Comissões.', ramal: '0001' },
   { setor: 'Plantão do secretariado', finalidade: 'Apoio imediato durante reuniões de comissão em andamento.', ramal: '0002' },

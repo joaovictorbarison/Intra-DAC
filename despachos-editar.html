@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Despachos Prontos — Intranet DAC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="botao botao-voltar" href="index.html#despachos">Voltar aos Despachos Prontos</a>
+
+  <main>
+    <h1>Editar Despachos Prontos</h1>
+    <p class="lead">Altere modelos, títulos, textos e os campos que ficam abertos. Use os valores entre {{ }}; a página de despachos substitui por dado preenchido. Ao clicar em “Salvar dados”, as alterações são gravadas no site e ficam visíveis para todos os usuários.</p>
+
+    <div id="linhas"></div>
+
+    <div>
+      <button type="button" class="botao" id="adicionar">Adicionar modelo</button>
+      <button type="button" class="botao" id="salvar">Salvar dados</button>
+    </div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="dados-manual.js"></script>
+  <script>
+    // ============================================================
+    // Editor da lista de modelos de despacho — grava a lista em
+    // dados-editaveis.json via POST /api/dados-editaveis (server.py).
+    // ============================================================
+    const CHAVE = 'despachos';
+    const BASE = (typeof MODELOS_DESPACHO !== 'undefined') ? MODELOS_DESPACHO : [];
+    const msgEl = document.getElementById('msg');
+    let lista = [];
+
+    function esc(txt) {
+      return String(txt == null ? '' : txt).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function camposTexto(m) {
+      if (Array.isArray(m.campos)) return m.campos.join(', ');
+      return m.campos == null ? '' : String(m.campos);
+    }
+
+    function renderiza() {
+      const area = document.getElementById('linhas');
+      area.innerHTML = lista.map((m, i) => `
+        <div class="linha-item" draggable="true" data-idx="${i}">
+          <label class="linha-campo"><span>ID</span><input type="text" class="campo-item" data-campo="id" data-idx="${i}" value="${esc(m.id)}"></label>
+          <label class="linha-campo"><span>Título</span><input type="text" class="campo-item" data-campo="titulo" data-idx="${i}" value="${esc(m.titulo)}"></label>
+          <label class="linha-campo"><span>Quando</span><input type="text" class="campo-item" data-campo="quando" data-idx="${i}" value="${esc(m.quando)}"></label>
+          <label class="linha-campo"><span>Campos (vírgula)</span><input type="text" class="campo-item" data-campo="campos" data-idx="${i}" value="${esc(camposTexto(m))}"></label>
+          <div class="linha-acao"><button type="button" class="botao-compacto" data-remover="${i}">Remover</button></div>
+          <textarea class="campo-item" data-campo="texto" data-idx="${i}" rows="3">${esc(m.texto)}</textarea>
+        </div>`).join('');
+      area.querySelectorAll('.campo-item').forEach(input => {
+        input.addEventListener('input', () => {
+          lista[Number(input.dataset.idx)][input.dataset.campo] = input.value;
+        });
+      });
+      area.querySelectorAll('[data-remover]').forEach(b => {
+        b.addEventListener('click', () => {
+          lista.splice(Number(b.dataset.remover), 1);
+          renderiza();
+        });
+      });
+      // Reposicionamento: arrasta o item para mover para cima/baixo.
+      area.querySelectorAll('.linha-item').forEach(item => {
+        item.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', item.dataset.idx);
+        });
+        item.addEventListener('dragover', e => {
+          e.preventDefault();
+          item.classList.add('arrastando-sobre');
+        });
+        item.addEventListener('dragleave', () => item.classList.remove('arrastando-sobre'));
+        item.addEventListener('drop', e => {
+          e.preventDefault();
+          item.classList.remove('arrastando-sobre');
+          const de = Number(e.dataTransfer.getData('text/plain'));
+          const para = Number(item.dataset.idx);
+          if (Number.isNaN(de) || Number.isNaN(para) || de === para) return;
+          const [removido] = lista.splice(de, 1);
+          lista.splice(para, 0, removido);
+          renderiza();
+        });
+      });
+    }
+
+    function valida() {
+      const erros = [];
+      lista.forEach((m, i) => {
+        if (!String(m.id || '').trim()) erros.push(`Linha ${i + 1}: preencha o campo “ID”.`);
+        if (!String(m.titulo || '').trim()) erros.push(`Linha ${i + 1}: preencha o campo “Título”.`);
+        if (!String(m.texto || '').trim()) erros.push(`Linha ${i + 1}: preencha o campo “Texto”.`);
+      });
+      return erros;
+    }
+
+    function linhaParaSalvar(m) {
+      return {
+        id: String(m.id || '').trim(),
+        titulo: String(m.titulo || ''),
+        quando: String(m.quando || ''),
+        campos: String(m.campos || '').split(',').map(s => s.trim()).filter(Boolean),
+        texto: String(m.texto || '')
+      };
+    }
+
+    async function carrega() {
+      try {
+        const resp = await fetch('/api/dados-editaveis');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const dados = await resp.json();
+        lista = Array.isArray(dados[CHAVE]) ? dados[CHAVE].slice() : BASE.map(m => ({ ...m }));
+      } catch (e) {
+        lista = BASE.map(m => ({ ...m }));
+      }
+      renderiza();
+    }
+
+    document.getElementById('adicionar').addEventListener('click', () => {
+      lista.push({ id: 'novo-despacho', titulo: '', quando: '', campos: [], texto: '' });
+      renderiza();
+    });
+
+    document.getElementById('salvar').addEventListener('click', async () => {
+      const erros = valida();
+      if (erros.length) {
+        msgEl.textContent = erros[0];
+        return;
+      }
+      msgEl.textContent = 'Salvando…';
+      try {
+        const resp = await fetch('/api/dados-editaveis', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ [CHAVE]: lista.map(linhaParaSalvar) })
+        });
+        if (resp.ok) {
+          msgEl.textContent = 'Salvo! As alterações ficam gravadas no site e são visíveis para todos os usuários.';
+        } else {
+          msgEl.textContent = 'Não foi possível salvar (erro HTTP ' + resp.status + ').';
+        }
+      } catch (e) {
+        msgEl.textContent = 'Não foi possível salvar — o servidor não aceita edições neste momento.';
+      }
+    });
+
+    carrega();
+  </script>
+</body>
+</html>

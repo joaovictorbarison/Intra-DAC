@@ -80,7 +80,7 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'manuais', 'despachos', 'links', 'telefones'];
 let abaAtual = 'inicio';
 
 // Escapa HTML para inserir dados (editados por humanos) com segurança.
@@ -127,8 +127,7 @@ function renderizaContadores() {
     'passo-a-passo': totalManual,
     manuais: MANUAIS.length,
     links: LINKS.length,
-    telefones: TELEFONES.length,
-    ferramentas: document.querySelectorAll('.ferramenta').length
+    telefones: TELEFONES.length
   };
   document.querySelectorAll('[data-contagem]').forEach(span => {
     span.textContent = mapa[span.dataset.contagem] ?? 0;
@@ -297,11 +296,18 @@ function renderizaManuais(filtro) {
 
 function renderizaLinks() {
   el('grade-links').innerHTML = LINKS.map(l => {
-    const ehUrl = l.url && l.url !== 'endereço a definir';
-    const endereco = ehUrl
-      ? `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.url)}</a>`
-      : `<code>${escapeHtml(l.url)}</code>`;
-    return `<div class="cartao link-cartao"><h3>${escapeHtml(l.titulo)}</h3><p>${escapeHtml(l.descricao)}</p>${endereco}</div>`;
+    // O card inteiro é o link: o endereço não é escrito; acessar o card
+    // abre o link (acessibilidade + não estoura o layout com URLs longas).
+    const temEndereco = l.url && l.url !== 'endereço a definir';
+    const tag = temEndereco ? 'a' : 'div';
+    const atribs = temEndereco
+      ? ` href="${escapeHtml(l.url)}" target="_blank" rel="noopener"`
+      : '';
+    const observa = l.url === 'endereço a definir' ? '<code>endereço a definir</code>' : '';
+    const classeExtra = temEndereco ? ' link-cartao-com-link' : '';
+    return `<${tag} class="cartao link-cartao${classeExtra}"${atribs}>` +
+      `<h3>${escapeHtml(l.titulo)}</h3><p>${escapeHtml(l.descricao)}</p>${observa}` +
+      `</${tag}>`;
   }).join('');
 }
 
@@ -328,17 +334,6 @@ async function copiaTexto(texto, botao) {
     botao.title = 'Cópia automática indisponível — anote o número exibido';
   }
   setTimeout(() => { botao.textContent = original; botao.removeAttribute('title'); }, 2500);
-}
-
-// Regenera o despacho em tempo real a partir do formulário.
-function montaDespacho() {
-  const texto = montaDespachoTexto({
-    tipo: el('despacho-tipo').value,
-    proposicao: el('despacho-proposicao').value,
-    comissao: el('despacho-comissao').value,
-    obs: el('despacho-obs').value
-  }, new Date());
-  el('texto-despacho').textContent = texto;
 }
 
 // Enquanto houver texto no campo, mostra resultados agrupados e esconde as abas.
@@ -379,6 +374,20 @@ function executaBusca() {
     bloco(r.telefones, t => `<div class="item-resultado">${escapeHtml(t.setor)}<span class="meta">${escapeHtml(t.finalidade)} · Ramal ${escapeHtml(t.ramal)}</span></div>`);
 }
 
+/* ---------- Dados editáveis (Telefones úteis, Links úteis, Despachos Prontos) ---------- */
+
+// Listas gravadas em dados-editaveis.json quando o usuário salva nas páginas de edição.
+// Sem o servidor dando suporte à API, o app segue com as listas de dados.js / dados-manual.js.
+async function carregaDadosEditaveis() {
+  try {
+    const resp = await fetch('/api/dados-editaveis');
+    if (!resp.ok) return null;
+    return await resp.json();
+  } catch (erro) {
+    return null;
+  }
+}
+
 // Liga todos os eventos e renderiza o conteúdo inicial.
 function inicializa() {
   renderizaContadores();
@@ -388,8 +397,21 @@ function inicializa() {
   renderizaManuais('todos');
   renderizaLinks();
   renderizaTelefones();
-  montaDespacho();
   if (typeof inicializaGuias === 'function') inicializaGuias();
+
+  // Botões de edição das listas (Telefones úteis, Links úteis, Despachos Prontos) levam às páginas de edição.
+  document.querySelectorAll('[data-editavel]').forEach(botao => {
+    botao.addEventListener('click', () => { location.assign(botao.dataset.editavel); });
+  });
+
+  // Dados editáveis gravados: mescla nas listas visíveis. As páginas de edição
+  // gravam novas listas no servidor (dados-editaveis.json).
+  carregaDadosEditaveis().then(dados => {
+    if (!dados) return;
+    if (dados.telefones) { TELEFONES = dados.telefones; renderizaTelefones(); renderizaContadores(); }
+    if (dados.links) { LINKS = dados.links; renderizaLinks(); }
+    if (dados.despachos) { EDITAVEIS_DESPACHOS = dados.despachos; if (typeof renderizaDespachos === 'function') renderizaDespachos(); }
+  });
 
   // Navegação por hash (botão voltar funciona via hashchange).
   window.addEventListener('hashchange', aplicarRota);
@@ -423,12 +445,6 @@ function inicializa() {
   el('grupos-resultados').addEventListener('click', e => {
     if (e.target.closest('a[href^="#"]')) el('busca').value = '';
   });
-
-  // Despachator: atualiza a cada tecla/alteração e copia sob demanda.
-  ['despacho-tipo', 'despacho-comissao', 'despacho-proposicao', 'despacho-obs']
-    .forEach(id => el(id).addEventListener('input', montaDespacho));
-  el('despacho-tipo').addEventListener('change', montaDespacho);
-  el('btn-copiar-despacho').addEventListener('click', e => copiaTexto(el('texto-despacho').textContent, e.currentTarget));
 
   aplicarRota();
 }

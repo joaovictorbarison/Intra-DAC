@@ -1,0 +1,51 @@
+{
+  "telefones": null,
+  "links": [
+    {
+      "titulo": "Legis",
+      "descricao": "Sistema de tramitação das proposições e reuniões das comissões.",
+      "url": "https://legis.pub.al.sp.gov.br"
+    },
+    {
+      "titulo": "Regimento Interno da Alesp",
+      "descricao": "Normas de funcionamento e processo legislativo da Assembleia.",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/resolucao.alesp/1970/compilacao-resolucao.alesp-576-26.06.1970.html"
+    },
+    {
+      "titulo": "Constituição do Estado de São Paulo",
+      "descricao": "Texto constitucional estadual, referência para pareceres e questões.",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/constituicao/1989/compilacao-constituicao-0-05.10.1989.html"
+    },
+    {
+      "titulo": "Portal da Alesp",
+      "descricao": "Site oficial da Assembleia Legislativa do Estado de São Paulo.",
+      "url": "https://www.al.sp.gov.br"
+    },
+    {
+      "titulo": "Pauta Horizontal",
+      "descricao": "Impressão de pauta no formato horizontal (antigo) em PDF",
+      "url": "https://pauta-horizontal.lovable.app/"
+    },
+    {
+      "titulo": "App Congressos",
+      "descricao": "Página para contagem de quórum em congressos de comissões",
+      "url": "https://congressos-alesp.lovable.app/"
+    },
+    {
+      "titulo": "Equipe da DAC no Teams",
+      "descricao": "Canal da divisão para avisos, arquivos e conversa do dia a dia.",
+      "url": "endereço a definir"
+    },
+    {
+      "titulo": "Ementário de CPIs",
+      "descricao": "Relação das comissões parlamentares de inquérito e seus relatórios.",
+      "url": "endereço a definir"
+    },
+    {
+      "titulo": "Questões de ordem",
+      "descricao": "Respostas e precedentes sobre questões de ordem em comissões.",
+      "url": "endereço a definir"
+    }
+  ],
+  "despachos": null
+}

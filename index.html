@@ -37,7 +37,6 @@
     <button type="button" data-aba="despachos">Despachos Prontos</button>
     <button type="button" data-aba="links">Links úteis</button>
     <button type="button" data-aba="telefones">Telefones</button>
-    <button type="button" data-aba="ferramentas">Ferramentas</button>
   </nav>
 
   <main>
@@ -45,7 +44,7 @@
     <!-- Aba: Início -->
     <section id="aba-inicio" aria-labelledby="titulo-inicio">
       <h2 id="titulo-inicio">Tudo o que a divisão precisa, num só lugar</h2>
-      <p class="lead">Manuais de rotina, links de referência, telefones úteis e ferramentas de trabalho da DAC — reunidos numa página feita para o dia a dia dos secretários de comissão.</p>
+      <p class="lead">Manuais de rotina, links de referência e telefones úteis — reunidos numa página feita para o dia a dia dos secretários de comissão.</p>
 
       <!-- Agenda: reuniões convocadas consultadas na API do Legis -->
       <div class="bloco agenda-bloco">
@@ -87,11 +86,6 @@
           <span class="contagem" data-contagem="telefones">0</span>
           <span class="titulo-cartao">Telefones</span>
           <span class="frase-cartao">Ramais dos setores, com botão de copiar.</span>
-        </button>
-        <button type="button" class="cartao-rapido" data-ir-para="ferramentas">
-          <span class="contagem" data-contagem="ferramentas">0</span>
-          <span class="titulo-cartao">Ferramentas</span>
-          <span class="frase-cartao">Apoios de trabalho em construção pela DAC.</span>
         </button>
       </div>
 
@@ -205,6 +199,9 @@
     <!-- Aba: Despachos Prontos -->
     <section id="aba-despachos" aria-labelledby="titulo-despachos" hidden>
       <h2 id="titulo-despachos">Despachos Prontos</h2>
+      <div class="acoes-aba">
+        <button type="button" class="botao botao-editar" data-editavel="despachos-editar.html">Editar despachos prontos</button>
+      </div>
       <p class="lead">Seleção de modelos de despacho para preenchimento rápido. Escolha o modelo, preencha os campos e copie o texto.</p>
       <div class="despacho-layout">
         <div class="despacho-form">
@@ -241,6 +238,9 @@
     <section id="aba-links" aria-labelledby="titulo-links" hidden>
       <h2 id="titulo-links">Links úteis</h2>
       <p class="lead">Sistemas e referências usados no dia a dia. Endereços marcados como “endereço a definir” aguardam definição oficial.</p>
+      <div class="acoes-aba">
+        <button type="button" class="botao botao-editar" data-editavel="links-editar.html">Editar links úteis</button>
+      </div>
       <div id="grade-links" class="grade-links"></div>
     </section>
 
@@ -248,6 +248,9 @@
     <section id="aba-telefones" aria-labelledby="titulo-telefones" hidden>
       <h2 id="titulo-telefones">Telefones úteis</h2>
       <p class="lead">Ramais internos. Os números abaixo são exemplos fictícios e serão substituídos pelos ramais reais.</p>
+      <div class="acoes-aba">
+        <button type="button" class="botao botao-editar" data-editavel="telefones-editar.html">Editar telefones úteis</button>
+      </div>
       <div class="tabela-rolante">
         <table id="tabela-telefones">
           <thead>
@@ -261,52 +264,6 @@
           <tbody></tbody>
         </table>
       </div>
-    </section>
-
-    <!-- Aba: Ferramentas -->
-    <section id="aba-ferramentas" aria-labelledby="titulo-ferramentas" hidden>
-      <h2 id="titulo-ferramentas">Ferramentas</h2>
-
-      <!-- Demonstração 1: Despachator da DAC -->
-      <article class="cartao ferramenta">
-        <p class="etiqueta etiqueta-ideia">Ideia</p>
-        <h3>Despachator da DAC</h3>
-        <p class="descricao-ferramenta">Gera o texto de um despacho de secretaria a partir de poucos dados. Preencha os campos e copie o resultado.</p>
-        <form id="form-despacho" class="form-despacho">
-          <div class="campo">
-            <label for="despacho-tipo">Tipo de despacho</label>
-            <select id="despacho-tipo">
-              <option>Encaminhamento ao relator</option>
-              <option>Juntada de documento</option>
-              <option>Registro de pedido de vista</option>
-              <option>Inclusão em pauta</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="despacho-comissao">Comissão</label>
-            <input type="text" id="despacho-comissao" placeholder="Ex.: Comissão de Constituição e Justiça">
-          </div>
-          <div class="campo">
-            <label for="despacho-proposicao">Proposição</label>
-            <input type="text" id="despacho-proposicao" placeholder="Ex.: PL 123/2026">
-          </div>
-          <div class="campo">
-            <label for="despacho-obs">Observação (opcional)</label>
-            <textarea id="despacho-obs" rows="2" placeholder="Ex.: redistribuir após a devolução do relator"></textarea>
-          </div>
-        </form>
-        <pre id="texto-despacho" aria-live="polite"></pre>
-        <button type="button" id="btn-copiar-despacho" class="botao">Copiar despacho</button>
-      </article>
-
-      <!-- Demonstração 2: Pesquisa de questões de ordem (apenas cartão descritivo) -->
-      <article class="cartao ferramenta">
-        <p class="etiqueta etiqueta-ideia">Ideia</p>
-        <h3>Pesquisa de questões de ordem</h3>
-        <!-- Futuro: ligar aqui a busca de questões de ordem com resumo por IA e revisão humana. -->
-        <p class="descricao-ferramenta">Busca nos precedentes e respostas sobre questões de ordem em comissões, com resumo sugerido por IA e <strong>revisão humana obrigatória</strong> antes de qualquer uso. A integração ainda não existe — esta é apenas a apresentação da ideia.</p>
-        <p class="descricao-ferramenta">Na prática: você digita a dúvida (“pode pedido de vista após votação iniciada?”) e recebe uma resposta fundamentada, com a fonte de cada afirmação, para conferência do secretário antes de levar à presidência da comissão.</p>
-      </article>
     </section>
 
     <!-- Resultados da busca: substituem a aba atual enquanto houver texto no campo -->

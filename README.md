@@ -1,6 +1,6 @@
 # Intranet DAC — Divisão de Apoio às Comissões Permanentes
 
-Protótipo funcional da intranet da DAC (Alesp): um só lugar para o checklist de pareceres, o manual do secretário passo a passo, links de referência, telefones úteis e ferramentas de trabalho dos secretários de comissão.
+Protótipo funcional da intranet da DAC (Alesp): um só lugar para o checklist de pareceres, o manual do secretário passo a passo, links de referência, telefones úteis — e páginas editáveis de telefones úteis, links úteis e despachos prontos.
 
 > **Aviso:** é um protótipo para visualização. Todos os textos, endereços e ramais são exemplos fictícios e devem ser substituídos pelos dados reais da DAC.
 
@@ -9,6 +9,8 @@ Protótipo funcional da intranet da DAC (Alesp): um só lugar para o checklist d
 ## Como abrir
 
 Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página abre no seu navegador padrão — não precisa de servidor, senha ou instalação.
+
+Para usar os botões de edição das listas (Telefones úteis, Links úteis, Despachos Prontos), abra o site com o servidor: `python3 server.py` (http://localhost:8123). Os dados editados são gravados em `dados-editaveis.json` e ficam visíveis para todos os usuários.
 
 Única observação: as fontes (Space Grotesk e Inter) vêm do Google Fonts, então a primeira abertura precisa de internet. Sem internet, a página continua funcionando, só com a fonte padrão do sistema.
 
@@ -176,12 +178,12 @@ Para começar do zero, limpe os dados do site no navegador (F12 → Application 
 - **Temas claro/escuro:** todas as cores são variáveis CSS em `style.css`, no topo (`:root` = claro; o bloco `@media (prefers-color-scheme: dark)` = escuro). Para mudar uma cor, mude a variável — nunca escreva uma cor solta no meio do arquivo.
 - **Criar uma aba nova:** (1) adicione um botão em `nav.abas` no `index.html` com `data-aba="minha-aba"`; (2) crie uma `<section id="aba-minha-aba" hidden>`; (3) no `app.js`, some `'minha-aba'` em `ABAS_VALIDAS` e escreva uma função `renderizaMinhaAba()`; (4) chame-a em `inicializa()`.
 - **Busca:** a função `buscarTudo` em `app.js` define onde a busca olha (título, categoria, passos, descrição, ramal...). Para incluir um campo novo, adicione-o na lista de campos do tipo correspondente.
-- **Pesquisa de questões de ordem (aba Ferramentas):** ainda é um cartão descritivo. O ponto onde a busca com resumo por IA + revisão humana será ligada está marcado no `index.html` com o comentário `<!-- Futuro: ligar aqui a busca de questões de ordem com resumo por IA e revisão humana. -->`.
+- **Listas editáveis (Telefones úteis, Links úteis, Despachos Prontos):** nas respectivas abas há botões de edição que levam às páginas `telefones-editar.html`, `links-editar.html` e `despachos-editar.html`. Ao salvar, as listas são gravadas em `dados-editaveis.json` via `server.py` e ficam visíveis para todos os usuários.
 
 ## Verificação rápida (depois de qualquer mudança)
 
 1. Duplo clique no `index.html` — a página abre sem erro no console (F12 no navegador → aba "Console" deve estar limpa).
-2. As 7 abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#links`, `#telefones`, `#ferramentas`.
+2. As 7 abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#despachos`, `#links`, `#telefones`.
 3. O botão **voltar** do navegador volta para a aba anterior.
 4. A busca funciona com e sem acento (`vista` e `vísta` encontram o mesmo).
 5. O botão **Copiar** da tabela copia o ramal (ou mostra o número no próprio botão, se o navegador bloquear).

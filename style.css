@@ -346,6 +346,15 @@ details.manual li { margin-bottom: 6px; }
   word-break: break-all;
 }
 .link-cartao a { color: var(--destaque); font-weight: 500; }
+.link-cartao.link-cartao-com-link {
+  cursor: pointer;
+  color: inherit;          /* mesma cor dos cartões sem link: sem azul */
+  text-decoration: none;   /* sem sublinhado */
+}
+.link-cartao.link-cartao-com-link:hover {
+  border-color: var(--destaque);
+  background: var(--destaque-suave);
+}
 
 /* ---------- Telefones ---------- */
 .tabela-rolante {
@@ -389,16 +398,9 @@ details.manual li { margin-bottom: 6px; }
 }
 .botao:hover, .botao-copiar:hover { border-color: var(--destaque); }
 
-/* ---------- Ferramentas ---------- */
-.ferramenta { padding: 18px; margin-bottom: 16px; }
-.descricao-ferramenta { color: var(--texto-2); margin: 0 0 12px; max-width: 65ch; }
+/* ---------- Botões de edição das listas (Telefones úteis, Links úteis, Despachos Prontos) ---------- */
+.acoes-aba { margin: 12px 0 4px; }
 
-.form-despacho {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 14px;
-}
 .campo { display: flex; flex-direction: column; gap: 4px; }
 .campo:last-child { grid-column: 1 / -1; }
 .campo label { font-size: 0.85rem; font-weight: 500; color: var(--texto-2); }
@@ -411,14 +413,65 @@ details.manual li { margin-bottom: 6px; }
   padding: 8px 10px;
 }
 
-#texto-despacho {
-  white-space: pre-wrap;
-  background: var(--destaque-suave);
+/* ---------- Telas de edição (telefones-editar.html, links-editar.html, despachos-editar.html) ---------- */
+#linhas { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.linha-item {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  align-items: end;
+  padding: 12px 14px;
+  background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--raio);
-  padding: 14px;
+}
+.linha-item textarea.campo-item { min-height: 80px; }
+.linha-campo { display: flex; flex-direction: column; gap: 4px; }
+.linha-campo span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-2);
+}
+.linha-campo .campo-item {
+  font: inherit;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.linha-campo .campo-item:focus-visible { outline: none; border-color: var(--destaque); }
+.linha-acao { align-self: end; }
+.linha-acao .botao-compacto { padding: 6px 12px; font-size: 0.82rem; }
+.botao-compacto {
+  background: transparent;
+  border: 1px solid var(--linha);
+  color: var(--destaque);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.botao-compacto:hover { border-color: var(--destaque); }
+#adicionar, #salvar { margin-right: 8px; }
+#msg {
+  padding: 10px 12px;
+  margin: 12px 0;
+  border-radius: 8px;
   font-size: 0.9rem;
-  margin: 0 0 12px;
+  background: var(--destaque-suave);
+  color: var(--destaque);
+  min-height: 1.5em;
+}
+.botao-voltar { display: inline-block; margin-bottom: 12px; }
+
+/* ---------- Editores: reposicionar os cards (arrastar para cima/baixo) ---------- */
+.linha-item[draggable='true'] { cursor: grab; }
+.linha-item.arrastando-sobre {
+  outline: 2px solid var(--destaque);
+  outline-offset: -2px;
+  background: var(--destaque-suave);
 }
 
 /* ---------- Resultados da busca ---------- */
@@ -457,7 +510,6 @@ details.manual li { margin-bottom: 6px; }
 /* ---------- Telas pequenas ---------- */
 @media (max-width: 800px) {
   .duas-colunas { grid-template-columns: 1fr; }
-  .form-despacho { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .cabecalho { flex-direction: column; align-items: stretch; }

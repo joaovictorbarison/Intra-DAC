@@ -409,21 +409,33 @@ function abreProcedimento(id, suave) {
 
 /* ---------- Modelos de despacho ---------- */
 
+// A lista de modelos de despacho pode ter uma cópia gravada em
+// dados-editaveis.json (página “Despachos Prontos” > Editar despachos prontos);
+// nesse caso `listaDespachos()` devolve essa cópia. Sem cópia gravada, devolve
+// os modelos base de dados-manual.js.
+let EDITAVEIS_DESPACHOS = null;
+
+function listaDespachos() {
+  return EDITAVEIS_DESPACHOS || MODELOS_DESPACHO;
+}
+
 function renderizaDespachos() {
   const select = elGuia('despacho-modelo');
   if (!select) return;
-  select.innerHTML = MODELOS_DESPACHO.map(m =>
+  select.innerHTML = listaDespachos().map(m =>
     `<option value="${escHtml(m.id)}" ${m.id === estadoDespachos.modelo ? 'selected' : ''}>${escHtml(m.titulo)}</option>`
   ).join('');
   atualizaDespachos();
 }
 
 function modeloAtual() {
-  return MODELOS_DESPACHO.find(m => m.id === estadoDespachos.modelo) || MODELOS_DESPACHO[0];
+  const lista = listaDespachos();
+  return lista.find(m => m.id === estadoDespachos.modelo) || lista[0];
 }
 
 function atualizaDespachos() {
   const modelo = modeloAtual();
+  if (!modelo) return; // lista editável vazia: nada para atualizar
   const campos = modelo.campos || [];
   document.querySelectorAll('#despacho-campos [data-campo]').forEach(div => {
     div.hidden = !campos.includes(div.dataset.campo);
