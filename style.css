@@ -530,3 +530,10 @@ details.manual li { margin-bottom: 6px; }
     scroll-behavior: auto !important;
   }
 }
+
+
+
+/* ---------- Ícones nos cards de reuniões convocadas ---------- */
+.reuniao-icones { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+.reuniao-icone { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; background: rgba(31, 78, 121, 0.08); color: #1f4e79; cursor: default; }
+.reuniao-icone svg { display: block; }

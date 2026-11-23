@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Intranet DAC — Divisão de Apoio às Comissões Permanentes</title>
+  <title>Intranet DAC — Divisão de Apoio às Comissões</title>
   <!-- Fontes do Google Fonts: única dependência externa do projeto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,14 +13,13 @@
 </head>
 <body>
 
-  <!-- Faixa de aviso: deixar bem visível enquanto for protótipo -->
-  <p class="aviso-prototipo" role="status">Protótipo para visualização. Textos, endereços e ramais são exemplos e devem ser substituídos pelos dados reais da DAC.</p>
+
 
   <!-- Cabeçalho: marca à esquerda, busca à direita -->
   <header class="cabecalho">
     <div class="marca">
-      <h1>Intranet DAC</h1>
-      <p class="subtitulo">Divisão de Apoio às Comissões Permanentes</p>
+      <h1 data-editavel-texto="titulo-site">Intranet DAC</h1>
+      <p class="subtitulo">Divisão de Apoio às Comissões</p>
     </div>
     <div class="busca-caixa">
       <label class="sr-only" for="busca">Buscar na intranet</label>
@@ -30,66 +29,70 @@
 
   <!-- Abas de navegação: o hash da URL controla a aba ativa -->
   <nav class="abas" aria-label="Navegação principal">
-    <button type="button" data-aba="inicio" aria-current="page">Início</button>
-    <button type="button" data-aba="checklist">Checklist</button>
-    <button type="button" data-aba="passo-a-passo">Passo a passo</button>
-    <button type="button" data-aba="manuais">Manuais</button>
-    <button type="button" data-aba="despachos">Despachos Prontos</button>
-    <button type="button" data-aba="links">Links úteis</button>
-    <button type="button" data-aba="telefones">Telefones</button>
+    <button type="button" data-aba="inicio" aria-current="page" data-editavel-texto="aba-inicio">Início</button>
+    <!-- Guardado para futuramente:
+    <button type="button" data-aba="checklist" data-editavel-texto="aba-checklist">Checklist</button>
+    <button type="button" data-aba="manuais" data-editavel-texto="aba-manuais">Manuais</button>
+    -->
+    <button type="button" data-aba="passo-a-passo" data-editavel-texto="aba-passo">Passo a passo</button>
+    <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
+    <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
+    <button type="button" data-aba="telefones" data-editavel-texto="aba-telefones">Telefones</button>
   </nav>
 
   <main>
 
     <!-- Aba: Início -->
     <section id="aba-inicio" aria-labelledby="titulo-inicio">
-      <h2 id="titulo-inicio">Tudo o que a divisão precisa, num só lugar</h2>
-      <p class="lead">Manuais de rotina, links de referência e telefones úteis — reunidos numa página feita para o dia a dia dos secretários de comissão.</p>
 
       <!-- Agenda: reuniões convocadas consultadas na API do Legis -->
       <div class="bloco agenda-bloco">
         <div class="agenda-cabecalho">
-          <h3>Reuniões convocadas</h3>
-          <p class="meta-agenda">Agenda atualizada a partir do Legis. Clique num card para abrir a reunião no portal.</p>
+          <h3 data-editavel-texto="agenda-titulo">Reuniões convocadas</h3>
+          <p class="meta-agenda" data-editavel-texto="agenda-meta">Agenda atualizada a partir do Legis. Clique num card para abrir a reunião no portal.</p>
         </div>
         <div id="reunioes-convocadas" class="reunioes-convocadas" aria-live="polite"></div>
       </div>
 
       <!-- Cartões de acesso rápido: a contagem é preenchida pelo app.js -->
       <div class="cartoes-rapidos">
-        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="checklist">
+        <!-- Guardado para futuramente:
+        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="checklist" data-card-id="checklist">
           <span class="contagem" data-contagem="checklist">0</span>
           <span class="titulo-cartao">Checklist de pareceres</span>
           <span class="frase-cartao">Consulte o que conferir no voto do relator, item por item.</span>
         </button>
-        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="passo-a-passo">
+        -->
+        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="passo-a-passo" data-card-id="passo-a-passo">
           <span class="contagem" data-contagem="passo-a-passo">0</span>
-          <span class="titulo-cartao">Passo a passo</span>
-          <span class="frase-cartao">Manual do secretário por etapa, sistema e procedimento.</span>
+          <span class="titulo-cartao" data-editavel-texto="card-passo-titulo">Passo a passo</span>
+          <span class="frase-cartao" data-editavel-texto="card-passo-frase">Manual do secretário por etapa, sistema e procedimento.</span>
         </button>
-        <button type="button" class="cartao-rapido" data-ir-para="manuais">
+        <!-- Guardado para futuramente:
+        <button type="button" class="cartao-rapido" data-ir-para="manuais" data-card-id="manuais">
           <span class="contagem" data-contagem="manuais">0</span>
           <span class="titulo-cartao">Manuais</span>
           <span class="frase-cartao">Rotinas de exemplo do secretariado.</span>
         </button>
-        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="despachos">
+        -->
+        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="despachos" data-card-id="despachos">
           <span class="contagem" data-contagem="despachos">0</span>
-          <span class="titulo-cartao">Despachos Prontos</span>
-          <span class="frase-cartao">Modelos de despacho para preenchimento rápido.</span>
+          <span class="titulo-cartao" data-editavel-texto="card-despachos-titulo">Despachos Prontos</span>
+          <span class="frase-cartao" data-editavel-texto="card-despachos-frase">Modelos de despacho para preenchimento rápido.</span>
         </button>
-        <button type="button" class="cartao-rapido" data-ir-para="links">
+        <button type="button" class="cartao-rapido" data-ir-para="links" data-card-id="links">
           <span class="contagem" data-contagem="links">0</span>
-          <span class="titulo-cartao">Links úteis</span>
-          <span class="frase-cartao">Sistemas, regimentos e acervos de referência.</span>
+          <span class="titulo-cartao" data-editavel-texto="card-links-titulo">Links úteis</span>
+          <span class="frase-cartao" data-editavel-texto="card-links-frase">Sistemas, regimentos e acervos de referência.</span>
         </button>
-        <button type="button" class="cartao-rapido" data-ir-para="telefones">
+        <button type="button" class="cartao-rapido" data-ir-para="telefones" data-card-id="telefones">
           <span class="contagem" data-contagem="telefones">0</span>
-          <span class="titulo-cartao">Telefones</span>
-          <span class="frase-cartao">Ramais dos setores, com botão de copiar.</span>
+          <span class="titulo-cartao" data-editavel-texto="card-telefones-titulo">Telefones</span>
+          <span class="frase-cartao" data-editavel-texto="card-telefones-frase">Ramais dos setores, com botão de copiar.</span>
         </button>
       </div>
 
-      <!-- Duas colunas: mais consultados, avisos e reuniões convocadas -->
+      <!-- Guardado para futuramente: Mais consultados e Avisos da divisão
       <div class="duas-colunas">
         <div class="bloco">
           <h3>Mais consultados</h3>
@@ -100,15 +103,16 @@
           <div id="avisos-lista" class="avisos-lista"></div>
         </div>
       </div>
+      -->
     </section>
 
     <!-- Aba: Checklist de pareceres (conteúdo em dados-checklist.js) -->
     <section id="aba-checklist" aria-labelledby="titulo-checklist" hidden>
       <div class="guia-cabecalho">
         <p class="etiqueta">Consulta de parecer</p>
-        <h2 id="titulo-checklist">Checklist para conferência de pareceres</h2>
-        <p class="lead">O secretário pode inserir um parecer sobre o voto do relator. O sistema comparará automaticamente com os itens do checklist e apontará o que está conforme, o que precisa de ajuste e as pendências.</p>
-        <p class="fonte-guia">Fonte: <em>Checklist para Conferência de Pareceres</em>, com apoio do Manual do Secretário (2ª etapa, item 4).</p>
+        <h2 id="titulo-checklist" data-editavel-texto="checklist-titulo">Checklist para conferência de pareceres</h2>
+        <p class="lead" data-editavel-texto="checklist-lead">O secretário pode inserir um parecer sobre o voto do relator. O sistema comparará automaticamente com os itens do checklist e apontará o que está conforme, o que precisa de ajuste e as pendências.</p>
+        <p class="fonte-guia" data-editavel-texto="checklist-fonte">Fonte: <em>Checklist para Conferência de Pareceres</em>, com apoio do Manual do Secretário (2ª etapa, item 4).</p>
       </div>
 
       <div class="barra-ferramentas-guia">
@@ -136,9 +140,9 @@
     <section id="aba-passo-a-passo" aria-labelledby="titulo-manual" hidden>
       <div class="guia-cabecalho">
         <p class="etiqueta">Guia de consulta</p>
-        <h2 id="titulo-manual">Manual do Secretário de Comissões</h2>
-        <p class="lead">O manual completo, por etapa e por sistema. Busque o procedimento, consulte os passos e copie os modelos de despacho e de e-mail.</p>
-        <p class="fonte-guia">Fonte: <em>Manual do Secretário de Comissões — Procedimentos Passo a Passo</em> (versão 31/07/2024).</p>
+        <h2 id="titulo-manual" data-editavel-texto="manual-titulo">Manual do Secretário de Comissões</h2>
+        <p class="lead" data-editavel-texto="manual-lead">O manual completo, por etapa e por sistema. Busque o procedimento, consulte os passos e copie os modelos de despacho e de e-mail.</p>
+        <p class="fonte-guia" data-editavel-texto="manual-fonte">Fonte: <em>Manual do Secretário de Comissões — Procedimentos Passo a Passo</em> (versão 31/07/2024).</p>
       </div>
 
       <div class="aviso-manual" role="note">
@@ -181,7 +185,7 @@
 
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
     <section id="aba-manuais" aria-labelledby="titulo-manuais" hidden>
-      <h2 id="titulo-manuais">Manuais e rotinas</h2>
+      <h2 id="titulo-manuais" data-editavel-texto="manuais-titulo">Manuais e rotinas</h2>
       <div class="aviso-guia">
         <p><strong>Os dois guias do piloto estão nas abas próprias:</strong> use <a href="#checklist">Checklist de pareceres</a> para conferir cada voto e <a href="#passo-a-passo">Passo a passo</a> para o manual completo do secretário. As rotinas abaixo continuam como exemplos de estrutura.</p>
       </div>
@@ -198,11 +202,11 @@
 
     <!-- Aba: Despachos Prontos -->
     <section id="aba-despachos" aria-labelledby="titulo-despachos" hidden>
-      <h2 id="titulo-despachos">Despachos Prontos</h2>
+      <h2 id="titulo-despachos" data-editavel-texto="despachos-titulo">Despachos Prontos</h2>
       <div class="acoes-aba">
         <button type="button" class="botao botao-editar" data-editavel="despachos-editar.html">Editar despachos prontos</button>
       </div>
-      <p class="lead">Seleção de modelos de despacho para preenchimento rápido. Escolha o modelo, preencha os campos e copie o texto.</p>
+      <p class="lead" data-editavel-texto="despachos-lead">Seleção de modelos de despacho para preenchimento rápido. Escolha o modelo, preencha os campos e copie o texto.</p>
       <div class="despacho-layout">
         <div class="despacho-form">
           <div class="campo">
@@ -236,8 +240,8 @@
 
     <!-- Aba: Links úteis -->
     <section id="aba-links" aria-labelledby="titulo-links" hidden>
-      <h2 id="titulo-links">Links úteis</h2>
-      <p class="lead">Sistemas e referências usados no dia a dia. Endereços marcados como “endereço a definir” aguardam definição oficial.</p>
+      <h2 id="titulo-links" data-editavel-texto="links-titulo">Links úteis</h2>
+      <p class="lead" data-editavel-texto="links-lead">Sistemas e referências usados no dia a dia. Endereços marcados como “endereço a definir” aguardam definição oficial.</p>
       <div class="acoes-aba">
         <button type="button" class="botao botao-editar" data-editavel="links-editar.html">Editar links úteis</button>
       </div>
@@ -246,8 +250,8 @@
 
     <!-- Aba: Telefones -->
     <section id="aba-telefones" aria-labelledby="titulo-telefones" hidden>
-      <h2 id="titulo-telefones">Telefones úteis</h2>
-      <p class="lead">Ramais internos. Os números abaixo são exemplos fictícios e serão substituídos pelos ramais reais.</p>
+      <h2 id="titulo-telefones" data-editavel-texto="telefones-titulo">Telefones úteis</h2>
+      <p class="lead" data-editavel-texto="telefones-lead">Ramais internos. Os números abaixo são exemplos fictícios e serão substituídos pelos ramais reais.</p>
       <div class="acoes-aba">
         <button type="button" class="botao botao-editar" data-editavel="telefones-editar.html">Editar telefones úteis</button>
       </div>
@@ -275,8 +279,9 @@
   </main>
 
   <footer class="rodape">
-    <p>Intranet DAC — protótipo para visualização · Divisão de Apoio às Comissões Permanentes · Alesp · <a href="#inicio">Voltar ao início</a></p>
+    <p>Intranet DAC — Divisão de Apoio às Comissões · Alesp · <a href="#inicio">Voltar ao início</a></p>
   </footer>
+
 
   <!-- Conteúdo dos guias, depois conteúdo geral, depois comportamento -->
   <script src="dados.js" defer></script>

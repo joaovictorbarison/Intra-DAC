@@ -8,9 +8,15 @@ Protótipo funcional da intranet da DAC (Alesp): um só lugar para o checklist d
 
 ## Como abrir
 
-Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página abre no seu navegador padrão — não precisa de servidor, senha ou instalação.
+Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página abre no seu navegador padrão — não precisa de servidor, senha nem instalação.
 
-Para usar os botões de edição das listas (Telefones úteis, Links úteis, Despachos Prontos), abra o site com o servidor: `python3 server.py` (http://localhost:8123). Os dados editados são gravados em `dados-editaveis.json` e ficam visíveis para todos os usuários.
+Para ver a **agenda de reuniões convocadas ao vivo** (API do Legis), é preciso abrir por `http://` — aberta em `file://`, o navegador bloqueia a chamada e o bloco mostra o aviso de que não foi possível consultar a agenda. Para isso, rode o servidor local do projeto:
+
+```bash
+node servidor.js
+```
+
+Depois acesse <http://localhost:4173/index.html>. O servidor anota tudo em `servidor.log` e não cai por causa de uma requisição estranha; para encerrar, use Ctrl+C no terminal onde ele está rodando.
 
 Única observação: as fontes (Space Grotesk e Inter) vêm do Google Fonts, então a primeira abertura precisa de internet. Sem internet, a página continua funcionando, só com a fonte padrão do sistema.
 
@@ -134,6 +140,7 @@ A busca global também gera esses links: ao clicar em um resultado do checklist 
 | Arquivo | O que é | Quando mexer |
 |---|---|---|
 | `index.html` | Estrutura da página (as 8 abas, cabeçalho, rodapé) | Raramente — só para criar abas ou seções |
+| `servidor.js` | Servidor local (`node servidor.js` → localhost:4173), com log em `servidor.log` | Se a página for aberta por `http://` |
 | `style.css` | Visual: cores (no topo, em variáveis), espaçamentos, temas claro/escuro | Para mudar a aparência |
 | `guia.css` | Estilos específicos do checklist e do passo a passo | Para ajustar só as duas abas novas |
 | `app.js` | Comportamento: navegação, busca, botões de copiar, despachator | Para mudar o funcionamento |
@@ -179,6 +186,7 @@ Para começar do zero, limpe os dados do site no navegador (F12 → Application 
 - **Criar uma aba nova:** (1) adicione um botão em `nav.abas` no `index.html` com `data-aba="minha-aba"`; (2) crie uma `<section id="aba-minha-aba" hidden>`; (3) no `app.js`, some `'minha-aba'` em `ABAS_VALIDAS` e escreva uma função `renderizaMinhaAba()`; (4) chame-a em `inicializa()`.
 - **Busca:** a função `buscarTudo` em `app.js` define onde a busca olha (título, categoria, passos, descrição, ramal...). Para incluir um campo novo, adicione-o na lista de campos do tipo correspondente.
 - **Listas editáveis (Telefones úteis, Links úteis, Despachos Prontos):** nas respectivas abas há botões de edição que levam às páginas `telefones-editar.html`, `links-editar.html` e `despachos-editar.html`. Ao salvar, as listas são gravadas em `dados-editaveis.json` via `server.py` e ficam visíveis para todos os usuários.
+
 
 ## Verificação rápida (depois de qualquer mudança)
 
