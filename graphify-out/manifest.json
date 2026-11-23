@@ -1,0 +1,104 @@
+{
+  "app.js": {
+    "mtime": 1795404212.8287673,
+    "seen": 1795449943.0169852,
+    "ast_hash": "fc310bf0fd2f889c65e8e8c697dd405c",
+    "semantic_hash": "fc310bf0fd2f889c65e8e8c697dd405c"
+  },
+  "dados-checklist.js": {
+    "mtime": 1795300231.0355544,
+    "seen": 1795301705.565473,
+    "ast_hash": "96ea6d5868840378cbe76edf9a583783",
+    "semantic_hash": "96ea6d5868840378cbe76edf9a583783"
+  },
+  "dados-manual.js": {
+    "mtime": 1795300231.0364518,
+    "seen": 1795301705.5654778,
+    "ast_hash": "3d4e6ae980f6d36157722e9ac054dfb2",
+    "semantic_hash": "3d4e6ae980f6d36157722e9ac054dfb2"
+  },
+  "dados.js": {
+    "mtime": 1795385585.942426,
+    "seen": 1795449943.0170019,
+    "ast_hash": "f11d84f6312f9a9ebea9ad35e1e0ac86",
+    "semantic_hash": "f11d84f6312f9a9ebea9ad35e1e0ac86"
+  },
+  "guia.js": {
+    "mtime": 1795385585.9400883,
+    "seen": 1795449943.017003,
+    "ast_hash": "80d14fef615af4b3b747714edb2c0a43",
+    "semantic_hash": "80d14fef615af4b3b747714edb2c0a43"
+  },
+  "test/app.test.js": {
+    "mtime": 1795062282.4131575,
+    "seen": 1795301705.5654862,
+    "ast_hash": "a425e64c26edb3e1ae7624d75246f4c4",
+    "semantic_hash": "a425e64c26edb3e1ae7624d75246f4c4"
+  },
+  "test/guia.test.js": {
+    "mtime": 1795300231.043872,
+    "seen": 1795301705.565488,
+    "ast_hash": "461b06135bf3011952d08c5c37f3a777",
+    "semantic_hash": "461b06135bf3011952d08c5c37f3a777"
+  },
+  "README.md": {
+    "mtime": 1795385888.852021,
+    "seen": 1795449943.017012,
+    "ast_hash": "7dfde7c8adb5b0ee02d2858e8436c572",
+    "semantic_hash": "7dfde7c8adb5b0ee02d2858e8436c572"
+  },
+  "docs/superpowers/plans/2026-11-19-intra-dac-prototipo.md": {
+    "mtime": 1795062029.216586,
+    "seen": 1795301705.565492,
+    "ast_hash": "64c7cd50bfdb63ef460bf38f23e8bcbe",
+    "semantic_hash": "64c7cd50bfdb63ef460bf38f23e8bcbe"
+  },
+  "docs/superpowers/specs/2026-11-19-intra-dac-design.md": {
+    "mtime": 1795061967.0853703,
+    "seen": 1795301705.565494,
+    "ast_hash": "2187e758d083b6763324cfd48d761c86",
+    "semantic_hash": "2187e758d083b6763324cfd48d761c86"
+  },
+  "index.html": {
+    "mtime": 1795385461.7299948,
+    "seen": 1795449943.0170188,
+    "ast_hash": "5c5b6eb0917b7e2e55116325ce56297d",
+    "semantic_hash": "5c5b6eb0917b7e2e55116325ce56297d"
+  },
+  "dados-editaveis.json": {
+    "mtime": 1795405223.126455,
+    "seen": 1795449943.016997,
+    "ast_hash": "d35e9d6fade1851f46c9cc6b51960576",
+    "semantic_hash": "d35e9d6fade1851f46c9cc6b51960576"
+  },
+  "server.py": {
+    "mtime": 1795385740.4132104,
+    "seen": 1795449943.017005,
+    "ast_hash": "4b3ac33160c6d504b12b5f7b5317658d",
+    "semantic_hash": "4b3ac33160c6d504b12b5f7b5317658d"
+  },
+  "test/estilo.test.js": {
+    "mtime": 1795448542.6144829,
+    "seen": 1795449943.0170088,
+    "ast_hash": "359b337ba60acc72d8b035d9503dc0b1",
+    "semantic_hash": "359b337ba60acc72d8b035d9503dc0b1"
+  },
+  "despachos-editar.html": {
+    "mtime": 1795404580.5296352,
+    "seen": 1795449943.017014,
+    "ast_hash": "0a8ead25dd8d63840c5baf32fcdb9872",
+    "semantic_hash": "0a8ead25dd8d63840c5baf32fcdb9872"
+  },
+  "links-editar.html": {
+    "mtime": 1795404580.5259318,
+    "seen": 1795449943.01702,
+    "ast_hash": "489af7c2b3811f621f142b1ce0b217c6",
+    "semantic_hash": "489af7c2b3811f621f142b1ce0b217c6"
+  },
+  "telefones-editar.html": {
+    "mtime": 1795404304.243381,
+    "seen": 1795449943.017022,
+    "ast_hash": "015893f27ad5664be4b74a5ec5e4d65d",
+    "semantic_hash": "015893f27ad5664be4b74a5ec5e4d65d"
+  }
+}
