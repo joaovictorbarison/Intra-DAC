@@ -1,26 +1,27 @@
 /* ================================================================
    INTRANET DAC — visual
-   Todas as cores ficam nas variáveis abaixo (:root = tema claro;
-   @media prefers-color-scheme: dark = tema escuro).
+   Todas as cores ficam nas variáveis abaixo (:root = tema claro,
+   forçado: o bloco dark espelha o claro de propósito).
    Para mudar a cara da intranet, mexa só nas variáveis.
    ================================================================ */
 
 :root {
-  /* Cores — tema claro */
-  --fundo: #f3f5f7;
-  --superficie: #ffffff;
-  --texto: #14202b;
-  --texto-2: #5a6b7a;
-  --linha: #d8e0e6;
-  --destaque: #0f6b6b;
-  --sobre-destaque: #ffffff;
-  --destaque-suave: #dff1ef;
-  --aviso-fundo: #fbefd5;
-  --aviso-texto: #6b4700;
-  --ok: #1f7a4d;
-  --ok-suave: #e3f4ea;
-  --perigo: #a63d3d;
-  --perigo-suave: #fbe9e7;
+  /* Cores — tema claro (creme, marrom ganache e azul Alesp suavizado) */
+  --fundo: #EFE7D8;
+  --superficie: #FBF6EC;
+  --texto: #3B251D;
+  --texto-2: #6E5A50;
+  --linha: #D8CBB6;
+  --destaque: #6E9DB5;
+  --sobre-destaque: #10313F;
+  --destaque-suave: #E4EFF5;
+  --destaque-texto: #2C5D75;
+  --aviso-fundo: #EAD8B8;
+  --aviso-texto: #3B251D;
+  --ok: #0B6E2E;
+  --ok-suave: #E4F7EB;
+  --perigo: #8B3A2F;
+  --perigo-suave: #F3DDD5;
 
   /* Tipografia e medidas */
   --fonte-titulo: 'Space Grotesk', sans-serif;
@@ -29,23 +30,27 @@
   --largura-max: 1040px;
 }
 
-/* Cores — tema escuro (mesmas variáveis, outros valores) */
+html { color-scheme: light; }
+
+/* Tema claro forçado: o bloco dark espelha o claro de propósito,
+   para o sistema em escuro não trocar a paleta. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #0e1519;
-    --superficie: #162026;
-    --texto: #e6edf1;
-    --texto-2: #93a4b1;
-    --linha: #263640;
-    --destaque: #4fc3bd;
-    --sobre-destaque: #06201f;
-    --destaque-suave: #14393a;
-    --aviso-fundo: #3a2e12;
-    --aviso-texto: #e8c46b;
-    --ok: #62d39a;
-    --ok-suave: #14321f;
-    --perigo: #f08d86;
-    --perigo-suave: #3a1c1a;
+    --fundo: #EFE7D8;
+    --superficie: #FBF6EC;
+    --texto: #3B251D;
+    --texto-2: #6E5A50;
+    --linha: #D8CBB6;
+    --destaque: #6E9DB5;
+    --sobre-destaque: #10313F;
+    --destaque-suave: #E4EFF5;
+    --destaque-texto: #2C5D75;
+    --aviso-fundo: #EAD8B8;
+    --aviso-texto: #3B251D;
+    --ok: #0B6E2E;
+    --ok-suave: #E4F7EB;
+    --perigo: #8B3A2F;
+    --perigo-suave: #F3DDD5;
   }
 }
 
@@ -80,7 +85,7 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; }
 
 /* Foco visível no teclado */
 :focus-visible {
-  outline: 2px solid var(--destaque);
+  outline: 2px solid var(--destaque-texto);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -154,9 +159,9 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; }
   cursor: pointer;
   border-radius: 8px 8px 0 0;
 }
-.abas button:hover { color: var(--destaque); }
+.abas button:hover { color: var(--destaque-texto); }
 .abas button[aria-current="page"] {
-  color: var(--destaque);
+  color: var(--destaque-texto);
   border-bottom-color: var(--destaque);
 }
 
@@ -191,7 +196,7 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; }
 
 .contagem {
   font-size: 1.6rem;
-  color: var(--destaque);
+  color: var(--destaque-texto);
   line-height: 1;
 }
 .titulo-cartao { font-weight: 600; }
@@ -250,7 +255,7 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; }
 .reuniao-cartao.sem-portal { border-left-color: var(--linha); }
 
 .reuniao-quando { font-weight: 600; font-size: 1.02rem; }
-.reuniao-comissao { color: var(--destaque); font-weight: 600; }
+.reuniao-comissao { color: var(--destaque-texto); font-weight: 600; }
 .reuniao-local { color: var(--texto-2); font-size: 0.92rem; }
 .reuniao-abrir {
   margin-top: 6px;
@@ -258,7 +263,7 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; }
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--destaque);
+  color: var(--destaque-texto);
 }
 
 .sem-reunioes {
@@ -272,7 +277,7 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; }
 .etiqueta {
   display: inline-block;
   background: var(--destaque-suave);
-  color: var(--destaque);
+  color: var(--destaque-texto);
   border-radius: 999px;
   padding: 2px 10px;
   font-size: 0.7rem;
@@ -296,7 +301,7 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; }
   font-size: 0.9rem;
   cursor: pointer;
 }
-.pilula:hover { border-color: var(--destaque); color: var(--destaque); }
+.pilula:hover { border-color: var(--destaque); color: var(--destaque-texto); }
 .pilula.ativo {
   background: var(--destaque);
   border-color: var(--destaque);
@@ -320,7 +325,7 @@ details.manual summary::-webkit-details-marker { display: none; }
 details.manual summary::after {
   content: '+';
   float: right;
-  color: var(--destaque);
+  color: var(--destaque-texto);
   font-weight: 700;
 }
 details.manual[open] summary::after { content: '–'; }
@@ -345,7 +350,7 @@ details.manual li { margin-bottom: 6px; }
   padding: 2px 6px;
   word-break: break-all;
 }
-.link-cartao a { color: var(--destaque); font-weight: 500; }
+.link-cartao a { color: var(--destaque-texto); font-weight: 500; }
 .link-cartao.link-cartao-com-link {
   cursor: pointer;
   color: inherit;          /* mesma cor dos cartões sem link: sem azul */
@@ -388,7 +393,7 @@ details.manual li { margin-bottom: 6px; }
   appearance: none;
   border: 1px solid var(--linha);
   background: var(--superficie);
-  color: var(--destaque);
+  color: var(--destaque-texto);
   border-radius: 8px;
   padding: 6px 12px;
   font: inherit;
@@ -441,13 +446,13 @@ details.manual li { margin-bottom: 6px; }
   border-radius: 8px;
   padding: 8px 10px;
 }
-.linha-campo .campo-item:focus-visible { outline: none; border-color: var(--destaque); }
+.linha-campo .campo-item:focus-visible { outline: none; border-color: var(--destaque-texto); }
 .linha-acao { align-self: end; }
 .linha-acao .botao-compacto { padding: 6px 12px; font-size: 0.82rem; }
 .botao-compacto {
   background: transparent;
   border: 1px solid var(--linha);
-  color: var(--destaque);
+  color: var(--destaque-texto);
   border-radius: 8px;
   padding: 6px 10px;
   font: inherit;
@@ -461,7 +466,7 @@ details.manual li { margin-bottom: 6px; }
   border-radius: 8px;
   font-size: 0.9rem;
   background: var(--destaque-suave);
-  color: var(--destaque);
+  color: var(--destaque-texto);
   min-height: 1.5em;
 }
 .botao-voltar { display: inline-block; margin-bottom: 12px; }
@@ -469,7 +474,7 @@ details.manual li { margin-bottom: 6px; }
 /* ---------- Editores: reposicionar os cards (arrastar para cima/baixo) ---------- */
 .linha-item[draggable='true'] { cursor: grab; }
 .linha-item.arrastando-sobre {
-  outline: 2px solid var(--destaque);
+  outline: 2px solid var(--destaque-texto);
   outline-offset: -2px;
   background: var(--destaque-suave);
 }
@@ -492,7 +497,7 @@ details.manual li { margin-bottom: 6px; }
   color: var(--texto);
   text-decoration: none;
 }
-.item-resultado:hover { color: var(--destaque); }
+.item-resultado:hover { color: var(--destaque-texto); }
 .item-resultado .meta { color: var(--texto-2); font-size: 0.82rem; }
 .sem-resultados { color: var(--texto-2); padding: 16px 0; }
 
@@ -505,7 +510,7 @@ details.manual li { margin-bottom: 6px; }
   font-size: 0.85rem;
   text-align: center;
 }
-.rodape a { color: var(--destaque); }
+.rodape a { color: var(--destaque-texto); }
 
 /* ---------- Telas pequenas ---------- */
 @media (max-width: 800px) {

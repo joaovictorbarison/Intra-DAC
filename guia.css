@@ -18,7 +18,7 @@
   font-size: 0.92rem;
 }
 .aviso-guia p { margin: 0; }
-.aviso-guia a { color: var(--destaque); font-weight: 600; }
+.aviso-guia a { color: var(--destaque-texto); font-weight: 600; }
 
 /* ---------- Barra de ferramentas local dos guias ---------- */
 .barra-ferramentas-guia {
@@ -83,7 +83,7 @@
   height: 26px;
   border-radius: 50%;
   background: var(--destaque-suave);
-  color: var(--destaque);
+  color: var(--destaque-texto);
   font-weight: 700;
   font-size: 0.85rem;
   font-family: var(--fonte-titulo);
@@ -101,7 +101,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   background: var(--destaque-suave);
-  color: var(--destaque);
+  color: var(--destaque-texto);
   white-space: nowrap;
 }
 .selo-critico { background: var(--perigo-suave); color: var(--perigo); }
@@ -186,9 +186,9 @@
   border-radius: 6px;
   border-left: 2px solid transparent;
 }
-.indice-grupo a:hover { color: var(--destaque); background: var(--fundo); }
+.indice-grupo a:hover { color: var(--destaque-texto); background: var(--fundo); }
 .indice-grupo a.ativo {
-  color: var(--destaque);
+  color: var(--destaque-texto);
   background: var(--destaque-suave);
   border-left-color: var(--destaque);
   font-weight: 600;
@@ -204,7 +204,7 @@
   color: var(--texto-2);
   cursor: pointer;
 }
-.alternador input { accent-color: var(--destaque); }
+.alternador input { accent-color: var(--destaque-texto); }
 .resultado-busca { color: var(--texto-2); font-size: 0.88rem; margin: 0 0 10px; min-height: 1.2em; }
 
 /* ---------- Manual: partes e procedimentos ---------- */
@@ -240,7 +240,7 @@
   height: 28px;
   border-radius: 50%;
   background: var(--destaque-suave);
-  color: var(--destaque);
+  color: var(--destaque-texto);
   font-family: var(--fonte-titulo);
   font-weight: 700;
   font-size: 0.85rem;
@@ -248,7 +248,7 @@
 .proc-titulo { font-weight: 600; }
 .proc-titulo::before {
   content: '▸';
-  color: var(--destaque);
+  color: var(--destaque-texto);
   margin-right: 6px;
   display: inline-block;
   transition: transform 0.15s ease;
@@ -320,7 +320,7 @@
 }
 .passos li::before {
   content: counter(passo) '.';
-  color: var(--destaque);
+  color: var(--destaque-texto);
   font-weight: 700;
   font-size: 0.8rem;
   min-width: 18px;
@@ -408,7 +408,7 @@
 
 /* ---------- Botão suave (usado nos guias) ---------- */
 .botao-suave { color: var(--texto-2); }
-.botao-suave:hover { color: var(--destaque); }
+.botao-suave:hover { color: var(--destaque-texto); }
 
 mark {
   background: var(--destaque-suave);
