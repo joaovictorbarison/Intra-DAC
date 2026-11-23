@@ -437,8 +437,8 @@ function atualizaDespachos() {
   const modelo = modeloAtual();
   if (!modelo) return; // lista editável vazia: nada para atualizar
   const campos = modelo.campos || [];
-  document.querySelectorAll('#despacho-campos [data-campo]').forEach(div => {
-    div.hidden = !campos.includes(div.dataset.campo);
+  document.querySelectorAll('.campo[data-despacho-campo]').forEach(div => {
+    div.hidden = !campos.includes(div.dataset.despachoCampo);
   });
   const quando = elGuia('despacho-quando');
   if (quando) quando.textContent = modelo.quando || '';
@@ -533,8 +533,8 @@ function ligaEventosManual() {
 function ligaEventosDespachos() {
   const select = elGuia('despacho-modelo');
   if (select) select.addEventListener('change', aoMudarDespacho);
-  const campos = elGuia('despacho-campos');
-  if (campos) campos.addEventListener('input', aoMudarDespacho);
+  const form = document.querySelector('.despacho-form');
+  if (form) form.addEventListener('input', aoMudarDespacho);
   const copiar = elGuia('despacho-copiar');
   if (copiar) copiar.addEventListener('click', () => {
     const preview = elGuia('despacho-preview-texto');

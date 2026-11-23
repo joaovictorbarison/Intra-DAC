@@ -191,6 +191,9 @@ function normalizaReuniao(r) {
 
   if (r.dtReuniao) {
     const colegiado = (Array.isArray(r.colegiadosRelacionados) && r.colegiadosRelacionados[0]) || {};
+    const docs = Array.isArray(r.documentosReuniao) ? r.documentosReuniao : [];
+    const docPauta = docs.find(d => d.idTipoDocumento === 20011);
+    const docComunicado = docs.find(d => d.idTipoDocumento === 20012);
     return {
       id: r.idReuniao,
       dia: diaSemana(r.dtReuniao),
@@ -200,7 +203,9 @@ function normalizaReuniao(r) {
       nomeComissao: colegiado.nome || '',
       titulo: r.tituloReuniao || '',
       local: (r.local && r.local.txNome) || 'Local não informado',
-      portal: portalBase + r.idReuniao
+      portal: portalBase + r.idReuniao,
+      pautaUrl: docPauta ? (docPauta.linkArquivo || docPauta.linkArquivoPDF) : '',
+      comunicadoUrl: docComunicado ? (docComunicado.linkArquivo || docComunicado.linkArquivoPDF) : ''
     };
   }
 
@@ -220,7 +225,9 @@ function normalizaReuniao(r) {
     nomeComissao: r.nomeComissao || r.titulo || '',
     titulo: r.titulo || '',
     local: r.local || 'Local não informado',
-    portal: r.portal || ''
+    portal: r.portal || '',
+     pautaUrl: r.pautaUrl || '',
+     comunicadoUrl: r.comunicadoUrl || ''
   };
 }
 
@@ -251,19 +258,23 @@ function renderizaReunioesConvocadas(lista, estado) {
       .filter((v, i, a) => v && a.indexOf(v) === i).join(' — ');
 
     const corpo = `
-      <span class="reuniao-quando">${escapeHtml(quando)}</span>
-      <span class="reuniao-comissao">${escapeHtml(comissao)}</span>
-      <span class="reuniao-local">${escapeHtml(r.local)}</span>`;
-
-    const icones = `
-      <span class="reuniao-icones">
-        <span class="reuniao-icone" title="Comunicado/convocação">${ICONE_COMUNICADO}</span>
-        <span class="reuniao-icone" title="Pauta da reunião">${ICONE_PAUTA}</span>
+      <span class="reuniao-info">
+        <span class="reuniao-quando">${escapeHtml(quando)}</span>
+        <span class="reuniao-comissao">${escapeHtml(comissao)}</span>
+        <span class="reuniao-local">${escapeHtml(r.local)}</span>
       </span>`;
-    if (r.portal) {
-      return `<a class="reuniao-cartao" href="${escapeHtml(r.portal)}" target="_blank" rel="noopener">${corpo}${icones}</a>`;
-    }
-    return `<div class="reuniao-cartao sem-portal">${corpo}${icones}</div>`;
+
+    const linkComunicado = r.comunicadoUrl
+      ? `<a class="reuniao-icone" title="Comunicado/convocação" href="${escapeHtml(r.comunicadoUrl)}" target="_blank" rel="noopener">${ICONE_COMUNICADO}</a>`
+      : `<span class="reuniao-icone" title="Comunicado/convocação">${ICONE_COMUNICADO}</span>`;
+    const linkPauta = r.pautaUrl
+      ? `<a class="reuniao-icone" title="Pauta da reunião" href="${escapeHtml(r.pautaUrl)}" target="_blank" rel="noopener">${ICONE_PAUTA}</a>`
+      : `<span class="reuniao-icone" title="Pauta da reunião">${ICONE_PAUTA}</span>`;
+    const icones = `<span class="reuniao-icones">${linkComunicado}${linkPauta}</span>`;
+    const principal = r.portal
+      ? `<a class="reuniao-principal" href="${escapeHtml(r.portal)}" target="_blank" rel="noopener">${corpo}</a>`
+      : `<div class="reuniao-principal">${corpo}</div>`;
+    return `<div class="reuniao-cartao${r.portal ? '' : ' sem-portal'}">${principal}${icones}</div>`;
   }).join('');
 }
 
