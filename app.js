@@ -57,7 +57,7 @@ function montaDespachoTexto({ tipo, proposicao, comissao, obs }, hoje) {
 function buscarTudo(termo, dados) {
   const manuais = filtrarPorTexto(dados.MANUAIS, ['titulo', 'categoria', 'passos'], termo);
   const links = filtrarPorTexto(dados.LINKS, ['titulo', 'descricao'], termo);
-  const telefones = filtrarPorTexto(dados.TELEFONES, ['setor', 'finalidade', 'ramal'], termo);
+  const telefones = filtrarPorTexto(dados.TELEFONES, ['setor', 'responsavel', 'finalidade', 'ramal'], termo);
   const resultado = {
     manuais: { titulo: 'Manuais', itens: manuais },
     links: { titulo: 'Links úteis', itens: links },
@@ -339,9 +339,9 @@ function renderizaTelefones() {
   el('tabela-telefones').querySelector('tbody').innerHTML = TELEFONES.map(t => `
     <tr>
       <td>${escapeHtml(t.setor)}</td>
+      <td>${escapeHtml(t.responsavel || '')}</td>
       <td>${escapeHtml(t.finalidade)}</td>
       <td class="ramal">${escapeHtml(t.ramal)}</td>
-      <td><button type="button" class="botao-copiar" data-copiar="${escapeHtml(t.ramal)}">Copiar</button></td>
     </tr>`).join('');
 }
 

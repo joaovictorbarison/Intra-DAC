@@ -136,14 +136,14 @@ let LINKS = [
 // ATENÇÃO: ramais abaixo são FICTÍCIOS (0000–0007) e devem ser
 // substituídos pelos ramais reais da Alesp.
 let TELEFONES = [
-  { setor: 'Gestão da DAC', finalidade: 'Assuntos administrativos da divisão e escala de secretários.', ramal: '0000' },
-  { setor: 'Diretoria do Departamento de Comissões', finalidade: 'Diretrizes e decisões do Departamento de Comissões.', ramal: '0001' },
-  { setor: 'Plantão do secretariado', finalidade: 'Apoio imediato durante reuniões de comissão em andamento.', ramal: '0002' },
-  { setor: 'Suporte do Legis (TI)', finalidade: 'Problemas de acesso, lentidão e erros no sistema Legis.', ramal: '0003' },
-  { setor: 'Protocolo', finalidade: 'Autuação, juntada e localização de documentos físicos.', ramal: '0004' },
-  { setor: 'Apoio ao Plenário', finalidade: 'Articulação com as votações e sessões do Plenário.', ramal: '0005' },
-  { setor: 'Gabinete da Presidência', finalidade: 'Agenda e demandas direcionadas à Presidência da Alesp.', ramal: '0006' },
-  { setor: 'Taquigrafia e transcrição', finalidade: 'Notas taquigráficas e transcrição de áudio das reuniões.', ramal: '0007' }
+  { setor: 'Gestão da DAC', finalidade: 'Assuntos administrativos da divisão e escala de secretários.', responsavel: 'A definir', ramal: '0000' },
+  { setor: 'Diretoria do Departamento de Comissões', finalidade: 'Diretrizes e decisões do Departamento de Comissões.', responsavel: 'A definir', ramal: '0001' },
+  { setor: 'Plantão do secretariado', finalidade: 'Apoio imediato durante reuniões de comissão em andamento.', responsavel: 'A definir', ramal: '0002' },
+  { setor: 'Suporte do Legis (TI)', finalidade: 'Problemas de acesso, lentidão e erros no sistema Legis.', responsavel: 'A definir', ramal: '0003' },
+  { setor: 'Protocolo', finalidade: 'Autuação, juntada e localização de documentos físicos.', responsavel: 'A definir', ramal: '0004' },
+  { setor: 'Apoio ao Plenário', finalidade: 'Articulação com as votações e sessões do Plenário.', responsavel: 'A definir', ramal: '0005' },
+  { setor: 'Gabinete da Presidência', finalidade: 'Agenda e demandas direcionadas à Presidência da Alesp.', responsavel: 'A definir', ramal: '0006' },
+  { setor: 'Taquigrafia e transcrição', finalidade: 'Notas taquigráficas e transcrição de áudio das reuniões.', responsavel: 'A definir', ramal: '0007' }
 ];
 
 // ---------- AGENDA DE REUNIÕES (API DO LEGIS) ----------
