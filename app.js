@@ -373,11 +373,24 @@ function normalizaBuscaDAC(txt) {
     .replace(/[^a-z0-9\s]/g, ' ');
 }
 
-function buscarTrechosRelevantes(pergunta) {
-  const palavras = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3);
+// Reúne todas as bases de conhecimento disponíveis (arquivos opcionais podem não existir).
+// Futuros arquivos: base_constituicao.js, base_manual.js, base_questoes_ordem.js (importar no index.html).
+function obterBaseUnificadaDAC() {
   const itens = [];
   if (typeof BASE_CONHECIMENTO_DAC !== 'undefined' && Array.isArray(BASE_CONHECIMENTO_DAC)) {
     itens.push(...BASE_CONHECIMENTO_DAC);
+  }
+  // base opcional: Constituição Estadual (base_constituicao.js)
+  if (typeof BASE_CONSTITUICAO_DAC !== 'undefined' && Array.isArray(BASE_CONSTITUICAO_DAC)) {
+    itens.push(...BASE_CONSTITUICAO_DAC);
+  }
+  // base opcional: Manual do Secretário (base_manual.js)
+  if (typeof BASE_MANUAL_DAC !== 'undefined' && Array.isArray(BASE_MANUAL_DAC)) {
+    itens.push(...BASE_MANUAL_DAC);
+  }
+  // base opcional: Questões de Ordem (base_questoes_ordem.js)
+  if (typeof BASE_QO_DAC !== 'undefined' && Array.isArray(BASE_QO_DAC)) {
+    itens.push(...BASE_QO_DAC);
   }
   // inclui os manuais do dados.js como fonte adicional
   if (typeof MANUAIS !== 'undefined' && Array.isArray(MANUAIS)) {
@@ -388,20 +401,59 @@ function buscarTrechosRelevantes(pergunta) {
       texto: [m.titulo, m.categoria, (m.passos || []).join(' ')].join(' ')
     })));
   }
+  return itens;
+}
+
+const STOPWORDS_DAC = new Set(['qual','quais','como','para','pelo','pela','pelos','pelas','dos','das','nos','nas','sobre','artigo','regimento','comissao','alesp','uma','umas','uns','que','qual','quem','onde','quando','porque','por','com','sem','mais','menos','entre','sobre','este','esta','esse','essa','isso','isto','aquele','aquela','ser','estar','ter','haver','fazer','deve','dever','pode','podem','sao','sao','nao','sim','muito','muita','muitos','muitas','todo','toda','todos','todas','cada','qualquer','algum','alguma','alguns','algumas','nenhum','nenhuma','outro','outra','outros','outras','mesmo','mesma','mesmos','mesmas','ja','ainda','tambem','tambem','apenas','so','só','pois','porque','embora','enquanto','quando','onde','como','qual','quais']);
+
+function buscarTrechosRelevantes(pergunta, limite) {
+  if (typeof limite !== 'number') limite = 7;
+  const itens = obterBaseUnificadaDAC();
+  // detecta número de artigo explícito
+  const mArt = String(pergunta || '').match(/art(?:igo)?\.?\s*(\d+(?:-[A-Z])?)/i);
+  const artNum = mArt ? mArt[1] : null;
+
+  const palavras = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS_DAC.has(w));
+
   const pontuados = itens.map(item => {
-    const textoNorm = normalizaBuscaDAC((item.texto || '') + ' ' + (item.referencia || ''));
+    const refNorm = normalizaBuscaDAC(item.referencia || '');
+    const texto = item.texto || '';
+    // caput: primeiros 220 chars ou até primeiro §/inciso "I -"
+    let caput = texto.slice(0, 220);
+    const idxPar = texto.search(/§\s*\d|I\s*-\s/);
+    if (idxPar > 0 && idxPar < 220) caput = texto.slice(0, idxPar);
+    const resto = texto.slice(caput.length);
+    const caputNorm = normalizaBuscaDAC(caput);
+    const restoNorm = normalizaBuscaDAC(resto);
+
     let pontos = 0;
+    // bônus por artigo explícito
+    if (artNum) {
+      const refMatch = (item.referencia || '').match(/Art\.?\s*(\d+(?:-[A-Z])?)/i);
+      if (refMatch && refMatch[1] === artNum) pontos += 15;
+    }
     for (const w of palavras) {
-      if (textoNorm.includes(w)) pontos += 1;
+      if (refNorm.includes(w)) pontos += 5;
+      if (caputNorm.includes(w)) pontos += 3;
+      if (restoNorm.includes(w)) pontos += 1;
+    }
+    // bônus para Questão de Ordem com >= 2 palavras-chave
+    if (item.fonte === 'Questão de Ordem') {
+      let coincidencias = 0;
+      for (const w of palavras) {
+        if (normalizaBuscaDAC((item.texto || '') + ' ' + (item.referencia || '')).includes(w)) coincidencias++;
+      }
+      if (coincidencias >= 2) pontos += 2;
     }
     return { item, pontos };
   }).filter(x => x.pontos > 0)
     .sort((a, b) => b.pontos - a.pontos)
-    .slice(0, 5)
+    .slice(0, limite)
     .map(x => x.item);
-  // se nada pontuou, devolve os 5 primeiros da base
+
+  // se nada pontuou, devolve os primeiros do limite
   if (!pontuados.length) {
-    return itens.slice(0, 5);
+    return itens.slice(0, limite);
   }
   return pontuados;
 }
@@ -426,7 +478,8 @@ async function consultarGeminiDAC(pergunta, trechos) {
 3. ESTILO E ESTRUTURA OBRIGATÓRIA: Adote tom formal, técnico e administrativo. Estruture TODA resposta nos blocos:
 **Resposta Objetiva** (resumo direto em 1 a 3 frases)
 **Fundamentação** (lista citando exatamente a fonte e o artigo/seção)
-**Atenção Prática** (prazos, quórum, exceções de urgência ou cuidados no Legis, se aplicável nas fontes).`;
+**Atenção Prática** (prazos, quórum, exceções de urgência ou cuidados no Legis, se aplicável nas fontes).
+4. PRECEDENTES: Quando houver Questão de Ordem vinculada ao dispositivo consultado, apresente primeiro a regra geral do Regimento Interno ou Constituição Estadual e, logo abaixo, informe como a Presidência interpretou o tema na respectiva Questão de Ordem.`;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${encodeURIComponent(chave)}`;
   let resp;
   try {
