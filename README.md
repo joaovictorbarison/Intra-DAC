@@ -8,15 +8,21 @@ Protótipo funcional da intranet da DAC (Alesp): um só lugar para o checklist d
 
 ## Como abrir
 
-Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página abre no seu navegador padrão — não precisa de servidor, senha nem instalação.
+Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página abre no seu navegador padrão — não precisa de servidor, senha nem instalação. Funciona quase tudo, **menos duas coisas**:
 
-Para ver a **agenda de reuniões convocadas ao vivo** (API do Legis), é preciso abrir por `http://` — aberta em `file://`, o navegador bloqueia a chamada e o bloco mostra o aviso de que não foi possível consultar a agenda. Para isso, rode o servidor local do projeto:
+- a **agenda de reuniões convocadas** (API do Legis) não carrega: aberta em `file://`, o navegador bloqueia a chamada, porque a API só libera origens `http`;
+- as **listas editáveis** (Telefones, Links, Despachos) não têm efeito, porque a página não consegue ler nem gravar `dados-editaveis.json`.
+
+Para ter tudo funcionando, rode um dos servidores do projeto (porta **8123**):
 
 ```bash
-node servidor.js
+node server.js       # Node: serve a página e a API das listas editáveis
+python3 server.py    # Python: a mesma coisa, para quem prefere Python
 ```
 
-Depois acesse <http://localhost:4173/index.html>. O servidor anota tudo em `servidor.log` e não cai por causa de uma requisição estranha; para encerrar, use Ctrl+C no terminal onde ele está rodando.
+Depois acesse <http://localhost:8123/index.html>.
+
+Há ainda o `servidor.js` (`node servidor.js` → <http://localhost:4173/index.html>), um servidor estático simples com log em `servidor.log`, útil só para conferir a página — ele **não** tem a API de edição. Para encerrar qualquer um deles, use Ctrl+C no terminal onde está rodando.
 
 Única observação: as fontes (Space Grotesk e Inter) vêm do Google Fonts, então a primeira abertura precisa de internet. Sem internet, a página continua funcionando, só com a fonte padrão do sistema.
 
@@ -140,7 +146,9 @@ A busca global também gera esses links: ao clicar em um resultado do checklist 
 | Arquivo | O que é | Quando mexer |
 |---|---|---|
 | `index.html` | Estrutura da página (as 8 abas, cabeçalho, rodapé) | Raramente — só para criar abas ou seções |
-| `servidor.js` | Servidor local (`node servidor.js` → localhost:4173), com log em `servidor.log` | Se a página for aberta por `http://` |
+| `server.js` | Servidor completo (`node server.js` → localhost:8123): páginas + API `/api/dados-editaveis` | Para rodar a intranet com as listas editáveis |
+| `server.py` | O mesmo servidor, em Python (`python3 server.py`) | Alternativa a quem prefere Python |
+| `servidor.js` | Servidor estático simples (`node servidor.js` → localhost:4173), com log em `servidor.log`; sem a API de edição | Só para conferir a página |
 | `style.css` | Visual: cores (no topo, em variáveis), espaçamentos, temas claro/escuro | Para mudar a aparência |
 | `guia.css` | Estilos específicos do checklist e do passo a passo | Para ajustar só as duas abas novas |
 | `app.js` | Comportamento: navegação, busca, botões de copiar, despachator | Para mudar o funcionamento |
@@ -148,6 +156,8 @@ A busca global também gera esses links: ao clicar em um resultado do checklist 
 | `dados.js` | Conteúdo geral: manuais, links, telefones, avisos e configuração da agenda do Legis | Sempre que trocar um texto |
 | `dados-checklist.js` | Itens do checklist e referências | Para editar o checklist |
 | `dados-manual.js` | Partes, procedimentos, passos e modelos de despacho | Para editar o manual |
+| `dados-regimento.js` | Texto do Manual Regimental (aba Regimento) | Para editar o Manual Regimental |
+| `regimento.js` | Comportamento da aba Regimento | Para mudar o funcionamento dela |
 | `test/app.test.js` | Testes da lógica geral | Se você programa e muda o `app.js` |
 | `test/guia.test.js` | Testes da lógica do checklist e do manual | Se você programa e muda o `guia.js` |
 
@@ -185,13 +195,13 @@ Para começar do zero, limpe os dados do site no navegador (F12 → Application 
 - **Temas claro/escuro:** todas as cores são variáveis CSS em `style.css`, no topo (`:root` = claro; o bloco `@media (prefers-color-scheme: dark)` = escuro). Para mudar uma cor, mude a variável — nunca escreva uma cor solta no meio do arquivo.
 - **Criar uma aba nova:** (1) adicione um botão em `nav.abas` no `index.html` com `data-aba="minha-aba"`; (2) crie uma `<section id="aba-minha-aba" hidden>`; (3) no `app.js`, some `'minha-aba'` em `ABAS_VALIDAS` e escreva uma função `renderizaMinhaAba()`; (4) chame-a em `inicializa()`.
 - **Busca:** a função `buscarTudo` em `app.js` define onde a busca olha (título, categoria, passos, descrição, ramal...). Para incluir um campo novo, adicione-o na lista de campos do tipo correspondente.
-- **Listas editáveis (Telefones úteis, Links úteis, Despachos Prontos):** nas respectivas abas há botões de edição que levam às páginas `telefones-editar.html`, `links-editar.html` e `despachos-editar.html`. Ao salvar, as listas são gravadas em `dados-editaveis.json` via `server.py` e ficam visíveis para todos os usuários.
+- **Listas editáveis (Telefones úteis, Links úteis, Despachos Prontos):** nas respectivas abas há botões de edição que levam às páginas `telefones-editar.html`, `links-editar.html` e `despachos-editar.html`. Ao salvar, as listas são gravadas em `dados-editaveis.json` pela API `/api/dados-editaveis` (`node server.js`, ou `python3 server.py`) e ficam visíveis para todos os usuários.
 
 
 ## Verificação rápida (depois de qualquer mudança)
 
 1. Duplo clique no `index.html` — a página abre sem erro no console (F12 no navegador → aba "Console" deve estar limpa).
-2. As 7 abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#despachos`, `#links`, `#telefones`.
+2. As 8 abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#regimento`, `#despachos`, `#links`, `#telefones`.
 3. O botão **voltar** do navegador volta para a aba anterior.
 4. A busca funciona com e sem acento (`vista` e `vísta` encontram o mesmo).
 5. O botão **Copiar** da tabela copia o ramal (ou mostra o número no próprio botão, se o navegador bloquear).
