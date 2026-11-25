@@ -36,6 +36,7 @@
     -->
     <button type="button" data-aba="passo-a-passo" data-editavel-texto="aba-passo">Passo a passo</button>
     <button type="button" data-aba="regimento">Manual Regimental</button>
+    <button type="button" data-aba="ferramentas">Ferramentas</button>
     <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
     <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
     <button type="button" data-aba="telefones" data-editavel-texto="aba-telefones">Telefones</button>
@@ -209,6 +210,72 @@
       </div>
     </section>
 
+    <!-- Aba: Ferramentas -->
+    <section id="aba-ferramentas" aria-labelledby="titulo-ferramentas" hidden>
+      <h2 id="titulo-ferramentas">Ferramentas</h2>
+
+      <!-- Despachator da DAC -->
+      <div class="bloco">
+        <h3>Despachator da DAC <span class="etiqueta etiqueta-ideia">Ideia</span></h3>
+        <form id="form-despacho">
+          <div class="campo">
+            <label for="despacho-tipo">Tipo de despacho</label>
+            <select id="despacho-tipo">
+              <option>Encaminhamento ao relator</option>
+              <option>Juntada de documento</option>
+              <option>Registro de pedido de vista</option>
+              <option>Inclusão em pauta</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="despacho-comissao">Comissão</label>
+            <input type="text" id="despacho-comissao" placeholder="Ex.: CCJR">
+          </div>
+          <div class="campo">
+            <label for="despacho-proposicao">Proposição</label>
+            <input type="text" id="despacho-proposicao" placeholder="Ex.: PL 123/2026">
+          </div>
+          <div class="campo">
+            <label for="despacho-obs">Observação</label>
+            <textarea id="despacho-obs" rows="2" placeholder="Observação (opcional)"></textarea>
+          </div>
+        </form>
+        <pre id="texto-despacho"></pre>
+        <button type="button" class="botao" id="btn-copiar-despacho">Copiar despacho</button>
+      </div>
+
+      <!-- Assistente Regimental da DAC -->
+      <div class="bloco">
+        <h3>Assistente Regimental da DAC <span class="etiqueta etiqueta-ideia">Protótipo IA</span></h3>
+
+        <!-- Configuração da chave API -->
+        <div class="assistente-config">
+          <label for="assistente-chave">Chave da API do Google AI Studio (Gemini)</label>
+          <div class="assistente-chave-linha">
+            <input type="password" id="assistente-chave" placeholder="Cole sua chave aqui" autocomplete="off">
+            <button type="button" class="botao" id="assistente-salvar-chave">Salvar chave</button>
+            <button type="button" class="botao botao-suave" id="assistente-remover-chave">Remover</button>
+          </div>
+          <span id="assistente-status-chave" class="assistente-status-chave"></span>
+        </div>
+
+        <!-- Área de consulta -->
+        <div class="campo">
+          <label for="assistente-pergunta">Pergunta</label>
+          <textarea id="assistente-pergunta" rows="3" placeholder="Ex.: Qual o prazo para pedido de vista em comissão permanente?"></textarea>
+        </div>
+        <button type="button" class="botao" id="assistente-consultar">Consultar</button>
+
+        <!-- Área de resposta -->
+        <div id="assistente-resposta" class="assistente-resposta" hidden>
+          <p id="assistente-carregando" class="assistente-carregando" hidden>Consultando base da DAC...</p>
+          <div id="assistente-texto" class="assistente-texto"></div>
+          <div id="assistente-fontes" class="assistente-fontes"></div>
+          <p class="assistente-aviso">Resposta sugerida por IA com base nos textos cadastrados. Confira sempre o texto oficial.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
     <section id="aba-manuais" aria-labelledby="titulo-manuais" hidden>
       <h2 id="titulo-manuais" data-editavel-texto="manuais-titulo">Manuais e rotinas</h2>
@@ -316,6 +383,7 @@
   <script src="guia.js" defer></script>
   <script src="dados-regimento.js" defer></script>
   <script src="regimento.js" defer></script>
+  <script src="base_conhecimento.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

@@ -80,7 +80,7 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas'];
 
 // Ícones copiados do portal da Alesp (reunião-view): comunicado e pauta.
 const ICONE_COMUNICADO = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
@@ -345,6 +345,113 @@ function renderizaTelefones() {
     </tr>`).join('');
 }
 
+/* ---------- Despachator da DAC (aba Ferramentas) ---------- */
+function atualizaDespachator() {
+  const tipo = document.getElementById('despacho-tipo');
+  const comissao = document.getElementById('despacho-comissao');
+  const proposicao = document.getElementById('despacho-proposicao');
+  const obs = document.getElementById('despacho-obs');
+  const saida = document.getElementById('texto-despacho');
+  if (!saida) return;
+  const texto = montaDespachoTexto({
+    tipo: tipo ? tipo.value : '',
+    comissao: comissao ? comissao.value : '',
+    proposicao: proposicao ? proposicao.value : '',
+    obs: obs ? obs.value : ''
+  });
+  saida.textContent = texto;
+}
+
+/* ---------- Assistente Regimental da DAC (chatbot) ---------- */
+const CHAVE_GEMINI = 'dac_gemini_api_key';
+
+function normalizaBuscaDAC(txt) {
+  return String(txt == null ? '' : txt)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ');
+}
+
+function buscarTrechosRelevantes(pergunta) {
+  const palavras = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3);
+  const itens = [];
+  if (typeof BASE_CONHECIMENTO_DAC !== 'undefined' && Array.isArray(BASE_CONHECIMENTO_DAC)) {
+    itens.push(...BASE_CONHECIMENTO_DAC);
+  }
+  // inclui os manuais do dados.js como fonte adicional
+  if (typeof MANUAIS !== 'undefined' && Array.isArray(MANUAIS)) {
+    itens.push(...MANUAIS.map(m => ({
+      id: 'manual-' + m.titulo,
+      fonte: 'Manual do Secretário',
+      referencia: m.titulo,
+      texto: [m.titulo, m.categoria, (m.passos || []).join(' ')].join(' ')
+    })));
+  }
+  const pontuados = itens.map(item => {
+    const textoNorm = normalizaBuscaDAC((item.texto || '') + ' ' + (item.referencia || ''));
+    let pontos = 0;
+    for (const w of palavras) {
+      if (textoNorm.includes(w)) pontos += 1;
+    }
+    return { item, pontos };
+  }).filter(x => x.pontos > 0)
+    .sort((a, b) => b.pontos - a.pontos)
+    .slice(0, 5)
+    .map(x => x.item);
+  // se nada pontuou, devolve os 5 primeiros da base
+  if (!pontuados.length) {
+    return itens.slice(0, 5);
+  }
+  return pontuados;
+}
+
+async function consultarGeminiDAC(pergunta, trechos) {
+  const chave = localStorage.getItem(CHAVE_GEMINI);
+  if (!chave) throw new Error('Chave da API não configurada. Salve sua chave do Google AI Studio na seção acima.');
+  const fontes = trechos.map(t => `- [${t.fonte}] ${t.referencia}: ${t.texto}`).join('\n');
+  const prompt = `FONTES RECUPERADAS:\n${fontes}\n\nPERGUNTA DO USUÁRIO:\n${pergunta}`;
+  const systemInstruction = `Você é o Assistente Técnico Regimental da Divisão de Apoio às Comissões Permanentes (DAC) da Assembleia Legislativa do Estado de São Paulo (ALESP). Seu público-alvo são os secretários de comissão e servidores da divisão.
+
+1. FONTES EXCLUSIVAS DE CONHECIMENTO: Responda EXCLUSIVAMENTE com base nos trechos fornecidos na seção "FONTES RECUPERADAS", que pertencem ao Regimento Interno da ALESP (XIV Consolidação), Constituição do Estado de São Paulo, Manual do Secretário de Comissão (DAC/ALESP) e, futuramente, Questões de Ordem da Presidência.
+2. REGRAS ANTI-ALUCINAÇÃO: Nunca utilize conhecimento prévio sobre o Regimento da Câmara dos Deputados, Senado Federal ou outras assembleias. Se os trechos fornecidos não contiverem elementos suficientes para responder com segurança, responda exatamente: "Não localizei fundamentação suficiente nas fontes da DAC para responder a esta questão. Recomendo consultar a Diretoria ou o texto integral."
+3. ESTILO E ESTRUTURA OBRIGATÓRIA: Adote tom formal, técnico e administrativo. Estruture TODA resposta nos blocos:
+**Resposta Objetiva** (resumo direto em 1 a 3 frases)
+**Fundamentação** (lista citando exatamente a fonte e o artigo/seção)
+**Atenção Prática** (prazos, quórum, exceções de urgência ou cuidados no Legis, se aplicável nas fontes).`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(chave)}`;
+  let resp;
+  try {
+    resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.1 }
+      })
+    });
+  } catch (e) {
+    throw new Error('Falha de rede ao contatar a API do Gemini. Verifique sua conexão.');
+  }
+  if (!resp.ok) {
+    if (resp.status === 400 || resp.status === 403) throw new Error('Chave da API inválida ou sem permissão. Verifique a chave salva.');
+    throw new Error('Erro na API do Gemini (HTTP ' + resp.status + '). Tente novamente.');
+  }
+  const dados = await resp.json();
+  const texto = dados && dados.candidates && dados.candidates[0] && dados.candidates[0].content && dados.candidates[0].content.parts && dados.candidates[0].content.parts[0] && dados.candidates[0].content.parts[0].text;
+  if (!texto) throw new Error('A API não retornou resposta. Tente novamente.');
+  return texto;
+}
+
+function atualizaStatusChave() {
+  const status = document.getElementById('assistente-status-chave');
+  if (!status) return;
+  const chave = localStorage.getItem(CHAVE_GEMINI);
+  status.textContent = chave ? 'Chave salva neste navegador.' : 'Nenhuma chave salva.';
+  status.classList.toggle('tem-chave', !!chave);
+}
+
 // Copia para a área de transferência; se falhar, mostra o próprio texto no botão.
 async function copiaTexto(texto, botao) {
   const original = botao.textContent;
@@ -423,6 +530,73 @@ function inicializa() {
   renderizaLinks();
   renderizaTelefones();
   if (typeof inicializaGuias === 'function') inicializaGuias();
+
+  // Despachator da DAC
+  ['despacho-tipo', 'despacho-comissao', 'despacho-proposicao', 'despacho-obs'].forEach(id => {
+    const campo = document.getElementById(id);
+    if (campo) campo.addEventListener('input', atualizaDespachator);
+    if (campo) campo.addEventListener('change', atualizaDespachator);
+  });
+  atualizaDespachator();
+  const btnCopiarDespacho = document.getElementById('btn-copiar-despacho');
+  if (btnCopiarDespacho) btnCopiarDespacho.addEventListener('click', () => {
+    const saida = document.getElementById('texto-despacho');
+    if (saida) copiaTexto(saida.textContent, btnCopiarDespacho);
+  });
+
+  // Assistente Regimental da DAC
+  atualizaStatusChave();
+  const btnSalvarChave = document.getElementById('assistente-salvar-chave');
+  if (btnSalvarChave) btnSalvarChave.addEventListener('click', () => {
+    const input = document.getElementById('assistente-chave');
+    const valor = input ? input.value.trim() : '';
+    if (!valor) { atualizaStatusChave(); return; }
+    localStorage.setItem(CHAVE_GEMINI, valor);
+    if (input) input.value = '';
+    atualizaStatusChave();
+  });
+  const btnRemoverChave = document.getElementById('assistente-remover-chave');
+  if (btnRemoverChave) btnRemoverChave.addEventListener('click', () => {
+    localStorage.removeItem(CHAVE_GEMINI);
+    const input = document.getElementById('assistente-chave');
+    if (input) input.value = '';
+    atualizaStatusChave();
+  });
+  const btnConsultar = document.getElementById('assistente-consultar');
+  if (btnConsultar) btnConsultar.addEventListener('click', async () => {
+    const perguntaEl = document.getElementById('assistente-pergunta');
+    const pergunta = perguntaEl ? perguntaEl.value.trim() : '';
+    const area = document.getElementById('assistente-resposta');
+    const carregando = document.getElementById('assistente-carregando');
+    const textoEl = document.getElementById('assistente-texto');
+    const fontesEl = document.getElementById('assistente-fontes');
+    if (!pergunta) {
+      if (textoEl) textoEl.textContent = 'Digite uma pergunta.';
+      if (area) area.hidden = false;
+      if (carregando) carregando.hidden = true;
+      if (fontesEl) fontesEl.innerHTML = '';
+      return;
+    }
+    if (area) area.hidden = false;
+    if (carregando) carregando.hidden = false;
+    if (textoEl) textoEl.textContent = '';
+    if (fontesEl) fontesEl.innerHTML = '';
+    const trechos = buscarTrechosRelevantes(pergunta);
+    // mostra fontes
+    if (fontesEl) {
+      fontesEl.innerHTML = '<span class="assistente-fonte-tag">' +
+        trechos.map(t => escHtml(t.referencia || t.fonte)).join('</span><span class="assistente-fonte-tag">') +
+        '</span>';
+    }
+    try {
+      const resposta = await consultarGeminiDAC(pergunta, trechos);
+      if (carregando) carregando.hidden = true;
+      if (textoEl) textoEl.textContent = resposta;
+    } catch (e) {
+      if (carregando) carregando.hidden = true;
+      if (textoEl) textoEl.textContent = e.message || 'Erro ao consultar.';
+    }
+  });
 
   // Botões de edição das listas (Telefones úteis, Links úteis, Despachos Prontos) levam às páginas de edição.
   document.querySelectorAll('[data-editavel]').forEach(botao => {

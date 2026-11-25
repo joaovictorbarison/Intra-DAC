@@ -198,6 +198,18 @@ Para começar do zero, limpe os dados do site no navegador (F12 → Application 
 - **Listas editáveis (Telefones úteis, Links úteis, Despachos Prontos):** nas respectivas abas há botões de edição que levam às páginas `telefones-editar.html`, `links-editar.html` e `despachos-editar.html`. Ao salvar, as listas são gravadas em `dados-editaveis.json` pela API `/api/dados-editaveis` (`node server.js`, ou `python3 server.py`) e ficam visíveis para todos os usuários.
 
 
+## Assistente Regimental da DAC (protótipo IA)
+
+A aba **Ferramentas** contém o “Assistente Regimental da DAC”, um chatbot que responde perguntas regimentais com base nos textos cadastrados localmente e na API do Google Gemini.
+
+### Como obter uma chave gratuita
+1. Acesse o Google AI Studio (https://aistudio.google.com/app/apikey) e crie uma chave de API (gratuita).
+2. Abra a intranet, vá em **Ferramentas** e cole a chave no campo “Chave da API do Google AI Studio (Gemini)”.
+3. Clique em **Salvar chave**. A chave fica gravada apenas neste navegador (`localStorage`), nunca no código. Use **Remover** para apagá-la.
+
+### Como alimentar a base de conhecimento
+Edite o arquivo `base_conhecimento.js` e acrescente objetos ao array `BASE_CONHECIMENTO_DAC` no formato `{ id, fonte, referencia, texto }`, onde `fonte` pode ser `"Regimento Interno"`, `"Constituição Estadual"` ou `"Manual do Secretário"`. No futuro, adicione também itens com fonte `"Questão de Ordem"` para cobrir entendimentos da Presidência.
+
 ## Verificação rápida (depois de qualquer mudança)
 
 1. Duplo clique no `index.html` — a página abre sem erro no console (F12 no navegador → aba "Console" deve estar limpa).
