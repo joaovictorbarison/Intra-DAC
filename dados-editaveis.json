@@ -7,19 +7,9 @@
       "url": "https://legis.pub.al.sp.gov.br"
     },
     {
-      "titulo": "Regimento Interno da Alesp",
-      "descricao": "Normas de funcionamento e processo legislativo da Assembleia.",
-      "url": "https://www.al.sp.gov.br/repositorio/legislacao/resolucao.alesp/1970/compilacao-resolucao.alesp-576-26.06.1970.html"
-    },
-    {
-      "titulo": "Constituição do Estado de São Paulo",
-      "descricao": "Texto constitucional estadual, referência para pareceres e questões.",
-      "url": "https://www.al.sp.gov.br/repositorio/legislacao/constituicao/1989/compilacao-constituicao-0-05.10.1989.html"
-    },
-    {
-      "titulo": "Portal da Alesp",
-      "descricao": "Site oficial da Assembleia Legislativa do Estado de São Paulo.",
-      "url": "https://www.al.sp.gov.br"
+      "titulo": "Sem Papel",
+      "descricao": "Tramitação eletrônica de Processo Legislativo",
+      "url": "https://sempapel.al.sp.gov.br/Sistema/"
     },
     {
       "titulo": "Pauta Horizontal",
@@ -32,19 +22,19 @@
       "url": "https://congressos-alesp.lovable.app/"
     },
     {
-      "titulo": "Equipe da DAC no Teams",
-      "descricao": "Canal da divisão para avisos, arquivos e conversa do dia a dia.",
-      "url": "endereço a definir"
+      "titulo": "Portal da Alesp",
+      "descricao": "Site oficial da Assembleia Legislativa do Estado de São Paulo.",
+      "url": "https://www.al.sp.gov.br"
     },
     {
-      "titulo": "Ementário de CPIs",
-      "descricao": "Relação das comissões parlamentares de inquérito e seus relatórios.",
-      "url": "endereço a definir"
+      "titulo": "Regimento Interno da Alesp",
+      "descricao": "Normas de funcionamento e processo legislativo da Assembleia.",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/resolucao.alesp/1970/compilacao-resolucao.alesp-576-26.06.1970.html"
     },
     {
-      "titulo": "Questões de ordem",
-      "descricao": "Respostas e precedentes sobre questões de ordem em comissões.",
-      "url": "endereço a definir"
+      "titulo": "Constituição do Estado de São Paulo",
+      "descricao": "Texto constitucional estadual, referência para pareceres e questões.",
+      "url": "https://www.al.sp.gov.br/repositorio/legislacao/constituicao/1989/compilacao-constituicao-0-05.10.1989.html"
     }
   ],
   "despachos": null
