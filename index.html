@@ -35,6 +35,7 @@
     <button type="button" data-aba="manuais" data-editavel-texto="aba-manuais">Manuais</button>
     -->
     <button type="button" data-aba="passo-a-passo" data-editavel-texto="aba-passo">Passo a passo</button>
+    <button type="button" data-aba="regimento">Manual Regimental</button>
     <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
     <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
     <button type="button" data-aba="telefones" data-editavel-texto="aba-telefones">Telefones</button>
@@ -65,8 +66,13 @@
         -->
         <button type="button" class="cartao-rapido cartao-guia" data-ir-para="passo-a-passo" data-card-id="passo-a-passo">
           <span class="contagem" data-contagem="passo-a-passo">0</span>
-          <span class="titulo-cartao" data-editavel-texto="card-passo-titulo">Passo a passo</span>
-          <span class="frase-cartao" data-editavel-texto="card-passo-frase">Manual do secretário por etapa, sistema e procedimento.</span>
+          <span class="titulo-cartao">Passo a passo</span>
+          <span class="frase-cartao">Manual do secretário por etapa, sistema e procedimento.</span>
+        </button>
+        <button type="button" class="cartao-rapido cartao-guia" data-ir-para="regimento">
+          <span class="contagem">0</span>
+          <span class="titulo-cartao">Manual Regimental</span>
+          <span class="frase-cartao">Conceitos, funcionamento e dúvidas regimentais.</span>
         </button>
         <!-- Guardado para futuramente:
         <button type="button" class="cartao-rapido" data-ir-para="manuais" data-card-id="manuais">
@@ -177,6 +183,32 @@
 
     </section>
 
+    <!-- Aba: Manual Regimental (conteúdo vem do dados-regimento.js) -->
+    <section id="aba-regimento" aria-labelledby="titulo-regimento" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Guia de consulta</p>
+        <h2 id="titulo-regimento">Manual do Secretário — Regimento Interno</h2>
+        <p class="lead">Conceitos, funcionamento das comissões e dúvidas regimentais mais comuns. Use a busca para chegar direto ao tema.</p>
+        <p class="fonte-guia">Fonte: <em>Manual do Secretário de Comissões — Regimento Interno</em> (versão 31/07/2024).</p>
+      </div>
+      <div class="barra-ferramentas-guia manual-barra">
+        <div class="campo busca-local">
+          <label for="regimento-busca">Buscar no regimento</label>
+          <input type="search" id="regimento-busca" placeholder="Ex.: vista, quórum, urgência, CPI" autocomplete="off">
+        </div>
+        <button type="button" id="regimento-expandir" class="botao botao-suave">Expandir tudo</button>
+      </div>
+      <p id="regimento-resultado-busca" class="resultado-busca" aria-live="polite"></p>
+      <div class="manual-layout">
+        <aside class="manual-indice" aria-label="Índice do regimento">
+          <nav id="regimento-indice-lista"></nav>
+        </aside>
+        <div class="manual-conteudo">
+          <div id="regimento-capitulos"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
     <section id="aba-manuais" aria-labelledby="titulo-manuais" hidden>
       <h2 id="titulo-manuais" data-editavel-texto="manuais-titulo">Manuais e rotinas</h2>
@@ -282,6 +314,8 @@
   <script src="dados-checklist.js" defer></script>
   <script src="dados-manual.js" defer></script>
   <script src="guia.js" defer></script>
+  <script src="dados-regimento.js" defer></script>
+  <script src="regimento.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
