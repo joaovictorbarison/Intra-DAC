@@ -34,23 +34,6 @@ const REGIMENTO = {
             "d) decreto legislativo a que se refere o artigo 239 do Regimento Interno (comunicação do Tribunal de Contas referente à ilegalidade de despesas decorrentes de contrato).",
           ]
         },
-        {
-          id: "qual-o-papel-das-comissoes-no-processo-legislativo-0",
-          titulo: "Qual o papel das Comissões no Processo Legislativo?",
-          paragrafos: [
-            "A principal função das Comissões Temáticas no fluxo do processo de legislar, a que chamamos de Processo Legislativo, é a de instruir as proposituras. Nessa fase de instrução as Comissões emitem sua opinião, restrita à sua temática específica, na forma de um parecer da Comissão que servirá para orientar a deliberação em plenário.",
-            "A fase de instrução ocorre passo-a-passo.",
-            "A propositura é distribuída pelo Presidente da ALESP às Comissões. Em geral, serão três comissões: CCJR, mérito e CFOP. A primeira Comissão, a CCJR, emitirá parecer sobre os aspectos constitucionais, legais e jurídicos da proposta. Após passar pela CCJR, a propositura segue para a Comissão de Mérito. E, por fim, a Comissão de Finanças emitirá parecer sobre a parte financeira da proposta. Concluída esta etapa, o projeto estará Pronto para a Ordem do Dia, ou seja, pronto para ser discutido e deliberado em plenário.",
-            "Nestes pareceres as Comissões devem se manifestar sobre a propositura e todos seus acessórios (emendas e substitutivos), bem como sobre eventuais proposituras tramitando conjuntamente, e podem também apresentar emendas ou substitutivos para adequar ou modificar as propostas.",
-            "As Comissões Permanentes são órgãos fracionários do Poder Legislativo, atuando com número reduzido de parlamentares. Os pareceres das Comissões servem de subsídio para a votação em Plenário. Mas o Plenário é soberano para decidir pela aprovação ou rejeição. Isso significa dizer que tais pareceres não vinculam o órgão máximo de deliberação parlamentar, visto que este poderá rejeitar projetos que receberam pareceres favoráveis das comissões e, da mesma forma, poderá aprovar proposições que tiveram pareceres contrários desses órgãos fracionários.",
-            "Além desta função principal de instrução, as Comissões Temáticas também podem iniciar o processo legislativo apresentando, como autoras, proposituras.",
-            "E, em alguns casos especiais, a Assembleia delega a função de deliberar para às Comissões. É o caso das votações conclusivas. Delibera-se conclusivamente nas Comissões Moções e Projetos de:",
-            "a) declaração de utilidade pública de associações civis;",
-            "b) denominação de estabelecimentos ou próprios públicos;",
-            "c) instituição de data comemorativa, ou oficialização de eventos festivos, assim como sua inclusão no calendário turístico;",
-            "d) decreto legislativo a que se refere o artigo 239 do Regimento Interno (comunicação do Tribunal de Contas referente à ilegalidade de despesas decorrentes de contrato).",
-          ]
-        },
       ]
     },
     {
@@ -88,16 +71,6 @@ const REGIMENTO = {
             "Ordem: Quando a matéria depender de pareceres das Comissões de Constituição, Justiça e Redação e de Finanças, Orçamento e Planejamento serão estas ouvidas, respectivamente, em primeiro e último lugar, salvo em se tratando de proposições cuja decisão couber às Comissões de mérito, caso em que o último pronunciamento caberá à Comissão competente para deliberar.",
             "Quantidade: Nenhuma proposição será distribuída a mais de 3 Comissões, salvo no caso em que a matéria envolva assuntos relativos a áreas metropolitanas, quando deverá falar, além da Comissão competente para analisar o mérito principal, a Comissão de Assuntos Metropolitanos e Municipais. (Artigo 70, Regimento Interno)",
             "Entretanto, existe a possibilidade de mais uma Comissão ser ouvida:§ 2º - Quando qualquer Deputada ou Deputado pretender que outra Comissão se manifeste sobre determinada matéria, apresentará requerimento escrito, nesse sentido, ao Presidente da Assembleia, indicando obrigatoriamente, e com precisão, a questão a ser apreciada.",
-          ]
-        },
-        {
-          id: "deliberacoes-conclusivas-mocoes-e-projetos-de-artigo-33-ii-regimento-interno-1",
-          titulo: "Deliberações Conclusivas – Moções e Projetos de (Artigo 33, II, Regimento Interno):",
-          paragrafos: [
-            "I - Declaração de utilidade pública de associações civis – CCJR (Lei 9.994/1967 e Lei 2.574/1980);",
-            "II - Denominação de estabelecimentos ou próprios públicos - (Lei 14.707/2012);",
-            "III - Instituição de data comemorativa, ou oficialização de eventos festivos, assim como sua inclusão no calendário turístico;",
-            "IV - Decreto legislativo sobre irregularidades de despesa decorrente de contrato - CFOP",
           ]
         },
         {
@@ -393,15 +366,6 @@ const REGIMENTO = {
             "Artigo 65 - Qualquer membro da Comissão poderá levantar questão de ordem, desde que ela se refira à matéria em deliberação, competindo ao seu Presidente decidi-la conclusivamente.",
           ]
         },
-        {
-          id: "analogia-ao-plenario-2",
-          titulo: "Analogia ao plenário",
-          paragrafos: [
-            "Entendimento: Os presidentes das Comissões podem interpretar o Regimento por analogia ao que ocorre no plenário.",
-            "Questões de Ordem relacionadas: 242/2007",
-            "Artigo 65 - Qualquer membro da Comissão poderá levantar questão de ordem, desde que ela se refira à matéria em deliberação, competindo ao seu Presidente decidi-la conclusivamente.",
-          ]
-        },
       ]
     },
     {
@@ -426,18 +390,6 @@ const REGIMENTO = {
             "IV - de um terço, no mínimo, dos membros da Assembleia.",
             "6.2. Pauta: Sendo concedido pelo Plenário regime de urgência para proposição que esteja em Pauta, nesta ela continuará por mais uma sessão, sem, contudo, ultrapassar, em nenhuma hipótese, o prazo de 5 sessões. (Art. 226, RI)",
             "6.3. Tramitação: Aprovado o requerimento de urgência, providenciará o Presidente da Assembleia a remessa da proposição às Comissões que ainda devam opinar a respeito. (Art. 227, RI).",
-          ]
-        },
-        {
-          id: "6-4-urgencia-constitucional-projetos-do-governador-3",
-          titulo: "6.4. Urgência Constitucional (Projetos do Governador):",
-          paragrafos: [
-            "Artigo 26, CE-SP - O Governador poderá solicitar que os projetos de sua iniciativa tramitem em regime de urgência.",
-            "Parágrafo único - Se a Assembleia Legislativa não deliberar em até quarenta e cinco dias, o projeto será incluído na ordem do dia até que se ultime sua votação.",
-            "Artigo 28, CE-SP - Aprovado o projeto de lei, na forma regimental, será ele enviado ao Governador que, aquiescendo, o sancionará e promulgará.§1º - Se o Governador julgar o projeto, no todo ou em parte, inconstitucional ou contrário ao interesse público, veta-lo-á, total ou parcialmente, dentro de quinze dias úteis, contados da data do recebimento, comunicando, dentro de quarenta e oito horas, ao Presidente da Assembleia Legislativa, o motivo do veto.§5º - A Assembleia Legislativa deliberará sobre a matéria vetada, em único turno de votação e discussão, no prazo de trinta dias de seu recebimento, considerando-se aprovada quando obtiver o voto favorável da maioria absoluta de seus membros.",
-            "§6º - Esgotado, sem deliberação, o prazo estabelecido no § 5º, o veto será incluído na ordem do dia da sessão imediata, até sua votação final. (NR)",
-            "Entendimento: A matéria em regime de urgência pode ser incluída a qualquer momento na pauta para deliberação. É possível, que proposições em regime de urgência ingressem em reuniões de Comissões, com pautas já prefixadas.",
-            "Questões de Ordem relacionadas: 231/2006",
           ]
         },
         {
@@ -490,22 +442,6 @@ const REGIMENTO = {
             "Questão de Ordem Relacionada: 337/2019",
           ]
         },
-        {
-          id: "em-relacao-a-esses-comparecimentos-trata-o-regimento-interno-4",
-          titulo: "Em relação a esses comparecimentos trata o Regimento Interno:",
-          paragrafos: [
-            "Artigo 31 (RI) - Caberá às Comissões Permanentes, observada a competência específica definida nos parágrafos:",
-            "V - Convocar Secretários de Estado, dirigentes de autarquias, empresas públicas, sociedades de economia mista e fundações instituídas ou mantidas pelo Poder Público, para prestar informações sobre assuntos de área de sua competência, no prazo de 30 dias, contados da data de sua convocação;",
-            "Artigo 142 (RI) - Tramitarão em regime de prioridade:IV - convocação de Secretários de Estado;",
-            "Artigo 170 (RI) - Será escrito, dependerá de deliberação do Plenário e sofrerá discussão o requerimento que solicite:",
-            "IV - Convocação de Secretário de Estado;",
-            "Artigo 268 (RI) - Os Secretários de Estado poderão ser convocados pela Assembleia, a requerimento de qualquer Deputada ou Deputado, ou Comissão§ 1º - O requerimento deverá ser escrito e indicar o objeto da convocação, ficando sujeito à deliberação do Plenário, nos termos do inciso IV do artigo 170.§ 2º - Resolvida a convocação, o 1º Secretário da Assembleia entender-se-á com o Secretário convocado, mediante ofício, em que indicará as informações pretendidas, para que escolha, dentro de prazo não superior a 30 dias, salvo deliberação do Plenário, o dia e a hora da sessão em que deva comparecer.Artigo 269 (RI) - Quando um Secretário de Estado desejar comparecer à Assembleia ou a qualquer de suas Comissões, para prestar espontaneamente esclarecimentos sobre matéria legislativa em andamento, a Mesa designará, para esse fim, o dia e a hora.Parágrafo único - O 1º Secretário da Assembleia comunicará ao Secretário de Estado, em ofício, o dia e a hora designados.Artigo 270 (RI) - Quando comparecer à Assembleia ou a qualquer de suas Comissões, o Secretário de Estado terá assento à direita do Presidente respectivo.Artigo 271 (RI) - Na sessão ou reunião a que comparecer, o Secretário de Estado fará, inicialmente, uma exposição do objeto de seu comparecimento, respondendo, a seguir, às interpelações de qualquer Deputada ou Deputado.Artigo 273 (RI) - Na sessão a que deva comparecer Secretário de Estado, não haverá Grande Expediente, Comunicações de Líderes, nem Ordem do Dia, podendo os trabalhos, entretanto, ter andamento ordinário até quando se verificar o comparecimento. (NR)",
-            "Entendimento Geral: Uma convocação formal do Secretário para tratar de tema específico conforme os Art. 13 e 20 da CE-SP, deve seguir os trâmites definidos nos artigos do Regimento Interno mencionados acima.",
-            "Já o comparecimento semestral/quadrimestral do Secretário citado no Art. 52-A da CE-SP, pode ser acordado entre a Comissão e o mesmo, sem seguir essas regras.",
-            "Entendimento relação Secretaria/Comissão correspondente: a natureza das atividades que constituem a finalidade desse comparecimento (prestação de contas do andamento da gestão, demonstração e a avaliação do desenvolvimento de ações, programas e metas da Secretaria) são feitas de forma global, e não específica. Desse modo, nos casos em que as atribuições da Secretaria digam respeito a temas que estejam inseridos nas áreas de competência de mais de uma Comissão Permanente, seria inviável pretender-se que a prestação de contas fosse realizada de forma cindida, vale dizer, enfocando, perante cada Comissão, tão somente os assuntos ligados aos temas relacionados à respectiva órbita de competência.",
-            "Questão de Ordem Relacionada: 337/2019",
-          ]
-        },
       ]
     },
     {
@@ -517,14 +453,6 @@ const REGIMENTO = {
           titulo: "Subcomissões (Artigo 31, XVII)",
           paragrafos: [
             "Objetivo: estudo de matéria relevante de sua competência específica; relatório final é encaminhado para deliberação do Plenário da Comissão.",
-          ]
-        },
-        {
-          id: "composicao-minimo-um-terco-dos-membros-da-comissao-5",
-          titulo: "Composição: mínimo um terço dos membros da Comissão",
-          paragrafos: [
-            "Presidente: Autor do requerimento de criação.",
-            "Entendimento: as subcomissões têm uma atuação mais livre, política, ou de estudos, etc. Dessa forma, não precisam respeitar a proporcionalidade, não tem reuniões no formato “ordinária, extraordinária” com convocação, publicação, portal, ata, etc. Em síntese, os trabalhos são organizados e acontecem por atuação direta dos membros sem envolvimento da DAC.",
           ]
         },
         {
@@ -569,13 +497,6 @@ const REGIMENTO = {
           paragrafos: [
             "Artigo 18. - O Presidente da Comissão Parlamentar de Inquérito encaminhará o relatório da Comissão, aprovado na forma regimental, ao Procurador-Geral de Justiça e ao Presidente do Tribunal de Justiça e, ainda, conforme o caso, a outras autoridades administrativas ou judiciais com poder de decisão, para a prática dos atos que lhes competirem.Artigo 19. - A autoridade a quem for encaminhado o relatório deverá informar ao Presidente da Comissão Parlamentar de Inquérito ou ao Presidente da Assembleia Legislativa, caso a Comissão tenha sido extinta, no prazo de 30 (trinta) dias, as providências adotadas ou a justificativa pela omissão.Parágrafo único - A autoridade que presidir o procedimento, administrativo ou judicial, instaurado em decorrência de conclusões de Comissão Parlamentar de Inquérito, deverá comunicar ao Presidente da Assembleia Legislativa, semestralmente, a fase em que se encontra, até a sua conclusão.Artigo 20. - O procedimento referido no Artigo 18 terá prioridade sobre qualquer outro, com exceção, na esfera judicial, dos pedidos de “habeas corpus”, “habeas data” e mandado de segurança, conforme previsto em lei federal.",
             "Questão de Ordem Relacionada: 176/1999",
-          ]
-        },
-        {
-          id: "voto-em-separado-6",
-          titulo: "Voto em separado",
-          paragrafos: [
-            "Questão de Ordem Relacionada: 182/2000",
           ]
         },
         {
