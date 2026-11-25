@@ -531,19 +531,6 @@ function inicializa() {
   renderizaTelefones();
   if (typeof inicializaGuias === 'function') inicializaGuias();
 
-  // Despachator da DAC
-  ['despacho-tipo', 'despacho-comissao', 'despacho-proposicao', 'despacho-obs'].forEach(id => {
-    const campo = document.getElementById(id);
-    if (campo) campo.addEventListener('input', atualizaDespachator);
-    if (campo) campo.addEventListener('change', atualizaDespachator);
-  });
-  atualizaDespachator();
-  const btnCopiarDespacho = document.getElementById('btn-copiar-despacho');
-  if (btnCopiarDespacho) btnCopiarDespacho.addEventListener('click', () => {
-    const saida = document.getElementById('texto-despacho');
-    if (saida) copiaTexto(saida.textContent, btnCopiarDespacho);
-  });
-
   // Assistente Regimental da DAC
   atualizaStatusChave();
   const btnSalvarChave = document.getElementById('assistente-salvar-chave');
