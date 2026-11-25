@@ -427,7 +427,7 @@ async function consultarGeminiDAC(pergunta, trechos) {
 **Resposta Objetiva** (resumo direto em 1 a 3 frases)
 **Fundamentação** (lista citando exatamente a fonte e o artigo/seção)
 **Atenção Prática** (prazos, quórum, exceções de urgência ou cuidados no Legis, se aplicável nas fontes).`;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(chave)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${encodeURIComponent(chave)}`;
   let resp;
   try {
     resp = await fetch(url, {
