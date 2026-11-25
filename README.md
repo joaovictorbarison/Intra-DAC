@@ -202,10 +202,11 @@ Para começar do zero, limpe os dados do site no navegador (F12 → Application 
 
 A aba **Ferramentas** contém o “Assistente Regimental da DAC”, um chatbot que responde perguntas regimentais com base nos textos cadastrados localmente e na API do Google Gemini.
 
-### Como obter uma chave gratuita
+### Como configurar a chave (administrador)
 1. Acesse o Google AI Studio (https://aistudio.google.com/app/apikey) e crie uma chave de API (gratuita).
-2. Abra a intranet, vá em **Ferramentas** e cole a chave no campo “Chave da API do Google AI Studio (Gemini)”.
-3. Clique em **Salvar chave**. A chave fica gravada apenas neste navegador (`localStorage`), nunca no código. Use **Remover** para apagá-la.
+2. Abra o arquivo `config.js` (na raiz do projeto) e substitua `"COLE_SUA_CHAVE_AQUI"` pela sua chave:
+   `const CONFIG_DAC = { GEMINI_API_KEY: "SUA_CHAVE_AQUI" };`
+3. Salve o arquivo. O `config.js` está no `.gitignore` e não deve ser enviado ao repositório, para evitar expor a chave.
 
 ### Como alimentar a base de conhecimento
 Edite o arquivo `base_conhecimento.js` e acrescente objetos ao array `BASE_CONHECIMENTO_DAC` no formato `{ id, fonte, referencia, texto }`, onde `fonte` pode ser `"Regimento Interno"`, `"Constituição Estadual"` ou `"Manual do Secretário"`. No futuro, adicione também itens com fonte `"Questão de Ordem"` para cobrir entendimentos da Presidência.

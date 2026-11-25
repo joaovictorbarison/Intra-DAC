@@ -406,9 +406,17 @@ function buscarTrechosRelevantes(pergunta) {
   return pontuados;
 }
 
+function obtemChaveGemini() {
+  if (typeof CONFIG_DAC !== 'undefined' && CONFIG_DAC && CONFIG_DAC.GEMINI_API_KEY) {
+    const v = String(CONFIG_DAC.GEMINI_API_KEY).trim();
+    if (v && v !== 'COLE_SUA_CHAVE_AQUI') return v;
+  }
+  return '';
+}
+
 async function consultarGeminiDAC(pergunta, trechos) {
-  const chave = localStorage.getItem(CHAVE_GEMINI);
-  if (!chave) throw new Error('Chave da API não configurada. Salve sua chave do Google AI Studio na seção acima.');
+  const chave = obtemChaveGemini();
+  if (!chave) throw new Error('Chave da API não configurada. O administrador deve preencher GEMINI_API_KEY em config.js.');
   const fontes = trechos.map(t => `- [${t.fonte}] ${t.referencia}: ${t.texto}`).join('\n');
   const prompt = `FONTES RECUPERADAS:\n${fontes}\n\nPERGUNTA DO USUÁRIO:\n${pergunta}`;
   const systemInstruction = `Você é o Assistente Técnico Regimental da Divisão de Apoio às Comissões Permanentes (DAC) da Assembleia Legislativa do Estado de São Paulo (ALESP). Seu público-alvo são os secretários de comissão e servidores da divisão.
@@ -532,23 +540,13 @@ function inicializa() {
   if (typeof inicializaGuias === 'function') inicializaGuias();
 
   // Assistente Regimental da DAC
-  atualizaStatusChave();
-  const btnSalvarChave = document.getElementById('assistente-salvar-chave');
-  if (btnSalvarChave) btnSalvarChave.addEventListener('click', () => {
-    const input = document.getElementById('assistente-chave');
-    const valor = input ? input.value.trim() : '';
-    if (!valor) { atualizaStatusChave(); return; }
-    localStorage.setItem(CHAVE_GEMINI, valor);
-    if (input) input.value = '';
-    atualizaStatusChave();
-  });
-  const btnRemoverChave = document.getElementById('assistente-remover-chave');
-  if (btnRemoverChave) btnRemoverChave.addEventListener('click', () => {
-    localStorage.removeItem(CHAVE_GEMINI);
-    const input = document.getElementById('assistente-chave');
-    if (input) input.value = '';
-    atualizaStatusChave();
-  });
+  // Aviso discreto se a chave não estiver configurada
+  const area = document.getElementById('assistente-resposta');
+  if (!obtemChaveGemini()) {
+    const textoEl = document.getElementById('assistente-texto');
+    if (textoEl) textoEl.textContent = 'Chave da API não configurada. O administrador deve preencher GEMINI_API_KEY em config.js.';
+    if (area) area.hidden = false;
+  }
   const btnConsultar = document.getElementById('assistente-consultar');
   if (btnConsultar) btnConsultar.addEventListener('click', async () => {
     const perguntaEl = document.getElementById('assistente-pergunta');

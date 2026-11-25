@@ -11,3 +11,6 @@ graphify-out/.graphify_root
 graphify-out/.graphify_*.json
 !graphify-out/.graphify_labels.json
 graphify-out/.needs_update
+
+# configuração local com chave de API (não versionar)
+config.js
