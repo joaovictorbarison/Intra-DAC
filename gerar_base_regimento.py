@@ -27,6 +27,9 @@ class BlocoParser(HTMLParser):
         if tag in ("p", "h1", "h2", "h3", "h4", "h5", "li"):
             self._atual = []
             self._tag = tag
+        # <br> vira espaço para não colar palavras
+        if tag == "br" and self._atual is not None:
+            self._atual.append(" ")
         # ignora script/style
         if tag in ("script", "style"):
             self._tag = None
@@ -41,7 +44,10 @@ class BlocoParser(HTMLParser):
             self._tag = None
 
     def handle_data(self, data):
-        if self._atual is not None:
+        if self._atual is not None and data:
+            # garante espaço entre runs adjacentes para não colar palavras
+            if self._atual and self._atual[-1] and not str(self._atual[-1]).endswith(" ") and not data.startswith(" "):
+                self._atual.append(" ")
             self._atual.append(data)
 
 def slug(s):
@@ -160,4 +166,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-node --version
