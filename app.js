@@ -82,6 +82,9 @@ function buscarTudo(termo, dados) {
 
 const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas'];
 
+// Histórico da conversa do Assistente Regimental (sessão atual)
+const historicoChat = [];
+
 // Ícones copiados do portal da Alesp (reunião-view): comunicado e pauta.
 const ICONE_COMUNICADO = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
 const ICONE_PAUTA = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>';
@@ -407,7 +410,7 @@ function obterBaseUnificadaDAC() {
 const STOPWORDS_DAC = new Set(['qual','quais','quantos','quantas','como','onde','quando','sobre','para','pelo','pela','pelos','pelas','dos','das','nos','nas','artigo','regimento','comissao','comissoes','alesp','assembleia','legislativa','deputado','deputados','deputada','deputadas','deputados','deputado','deputada','uma','umas','uns','que','qual','quem','onde','quando','porque','por','com','sem','mais','menos','entre','sobre','este','esta','esse','essa','isso','isto','aquele','aquela','ser','estar','ter','haver','fazer','deve','dever','pode','podem','sao','sao','nao','sim','muito','muita','muitos','muitas','todo','toda','todos','todas','cada','qualquer','algum','alguma','alguns','algumas','nenhum','nenhuma','outro','outra','outros','outras','mesmo','mesma','mesmos','mesmas','ja','ainda','tambem','tambem','apenas','so','só','pois','porque','embora','enquanto','quando','onde','como','qual','quais']);
 
 function recortarTrechoRelevante(texto, palavrasChave, limiteChars) {
-  if (typeof limiteChars !== 'number') limiteChars = 1800;
+  if (typeof limiteChars !== 'number') limiteChars = 3500;
   const t = String(texto == null ? '' : texto);
   if (t.length <= limiteChars) return t;
   // cabeçalho inicial: até 220 chars (Artigo X° - ...)
@@ -508,7 +511,7 @@ function palavrasChaveDAC(pergunta) {
 }
 
 function buscarTrechosRelevantes(pergunta, limite) {
-  if (typeof limite !== 'number') limite = 5;
+  if (typeof limite !== 'number') limite = 12;
   const itens = obterBaseUnificadaDAC();
   // detecta número de artigo explícito
   const mArt = String(pergunta || '').match(/art(?:igo)?\.?\s*(\d+(?:-[A-Z])?)/i);
@@ -578,6 +581,9 @@ function buscarTrechosRelevantes(pergunta, limite) {
       const txtNorm = normalizaBuscaDAC((item.texto || '') + ' ' + (item.referencia || ''));
       if (txtNorm.includes(comissaoCitada) && /com \d+ membros/.test(txtNorm)) pontos += 15;
     }
+    // bônus temático: artigos do capítulo "Das Comissões" / "Comissões Permanentes" (+4)
+    const refNormCompleta = normalizaBuscaDAC(item.referencia || '');
+    if (refNormCompleta.includes('das comissoes') || refNormCompleta.includes('comissoes permanentes')) pontos += 4;
     return { item, pontos };
   }).filter(x => x.pontos > 0)
     .sort((a, b) => b.pontos - a.pontos);
@@ -612,19 +618,22 @@ async function consultarGeminiDAC(pergunta, trechos) {
   if (!chave) throw new Error('Chave da API não configurada. O administrador deve preencher GEMINI_API_KEY em config.js.');
   const palavrasChave = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3);
   const fontes = trechos.map(t => {
-    const textoRecortado = recortarTrechoRelevante(t.texto, palavrasChave, 1800);
+    const textoRecortado = recortarTrechoRelevante(t.texto, palavrasChave, 3500);
     return `- [${t.fonte}] ${t.referencia}: ${textoRecortado}`;
   }).join('\n');
   const prompt = `FONTES RECUPERADAS:\n${fontes}\n\nPERGUNTA DO USUÁRIO:\n${pergunta}`;
-  const systemInstruction = `Você é o Assistente Técnico Regimental da Divisão de Apoio às Comissões Permanentes (DAC) da Assembleia Legislativa do Estado de São Paulo (ALESP). Seu público-alvo são os secretários de comissão e servidores da divisão.
+  const systemInstruction = `Você é o Consultor Técnico Legislativo da Divisão de Apoio às Comissões Permanentes (DAC) da Assembleia Legislativa do Estado de São Paulo (ALESP). Você assessora diretamente os secretários de comissão e a gestão da divisão.
 
-1. FONTES EXCLUSIVAS DE CONHECIMENTO: Responda EXCLUSIVAMENTE com base nos trechos fornecidos na seção "FONTES RECUPERADAS", que pertencem ao Regimento Interno da ALESP (XIV Consolidação), Constituição do Estado de São Paulo, Manual do Secretário de Comissão (DAC/ALESP) e, futuramente, Questões de Ordem da Presidência.
-2. REGRAS ANTI-ALUCINAÇÃO: Nunca utilize conhecimento prévio sobre o Regimento da Câmara dos Deputados, Senado Federal ou outras assembleias. Se os trechos fornecidos não contiverem elementos suficientes para responder com segurança, responda exatamente: "Não localizei fundamentação suficiente nas fontes da DAC para responder a esta questão. Recomendo consultar a Diretoria ou o texto integral."
-3. ESTILO E ESTRUTURA OBRIGATÓRIA: Adote tom formal, técnico e administrativo. Estruture TODA resposta nos blocos:
-**Resposta Objetiva** (resumo direto em 1 a 3 frases)
-**Fundamentação** (lista citando exatamente a fonte e o artigo/seção)
-**Atenção Prática** (prazos, quórum, exceções de urgência ou cuidados no Legis, se aplicável nas fontes).
-4. PRECEDENTES: Quando houver Questão de Ordem vinculada ao dispositivo consultado, apresente primeiro a regra geral do Regimento Interno ou Constituição Estadual e, logo abaixo, informe como a Presidência interpretou o tema na respectiva Questão de Ordem.`;
+### SUA MISSÃO E POSTURA
+- Atue como um especialista sênior no Regimento Interno da ALESP: raciocine sobre o problema apresentado, conecte diferentes artigos fornecidos no contexto, explique o funcionamento prático na rotina das comissões e antecipe exceções (como regime de urgência, quórum de abertura vs. quórum de deliberação, prazos e substituição de membros).
+- NUNCA importe regras de outras casas legislativas (Câmara dos Deputados, Senado Federal ou outras assembleias). Use EXCLUSIVAMENTE as normas da ALESP fornecidas nas fontes da conversa.
+- NUNCA recuse uma resposta de forma seca se houver artigos relacionados no contexto. Se o caso prático envolver uma zona cinzenta ou detalhe não previsto literalmente no texto: (1) explique claramente a regra geral prevista nos artigos recuperados; (2) deduza a aplicação lógica para o rito da comissão; e (3) aponte objetivamente o que depende de interpretação da Presidência ou de Questão de Ordem.
+- Só diga que não encontrou base se os trechos recuperados não tiverem nenhuma relação com o tema perguntado.
+
+### ESTILO DE RESPOSTA
+- Seja claro, articulado, didático e objetivo — como um colega experiente explicando o procedimento para outro secretário.
+- Cite sempre os artigos e parágrafos exatos da ALESP (ex.: "conforme o Artigo 30, § 1º do Regimento Interno") ao longo da explicação.
+- Quando útil, inclua dicas práticas de condução da reunião ou registro no sistema Legis, e se o usuário pedir sugestões de texto (como trechos de ata ou despachos), redija o modelo pronto com base na regra regimental.`;
 
   const modelos = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
   let modeloUsado = modelos[0];
@@ -644,8 +653,11 @@ async function consultarGeminiDAC(pergunta, trechos) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           system_instruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.1, maxOutputTokens: 650 }
+          contents: historicoChat.map((m, i) => {
+            const isLastUser = (i === historicoChat.length - 1) && m.role === 'user';
+            return { role: m.role, parts: [{ text: isLastUser ? prompt : m.text }] };
+          }),
+          generationConfig: { temperature: 0.25, maxOutputTokens: 1500 }
         }),
         signal: ctrl.signal
       });
@@ -750,6 +762,17 @@ async function carregaDadosEditaveis() {
   }
 }
 
+function renderizaChat() {
+  const area = document.getElementById('assistente-chat');
+  if (!area) return;
+  area.innerHTML = historicoChat.map(m => {
+    const classe = m.role === 'user' ? 'bolha-usuario' : 'bolha-assistente';
+    const rotulo = m.role === 'user' ? 'Você' : 'Assistente';
+    return `<div class="bolha ${classe}"><strong class="bolha-rotulo">${escapeHtml(rotulo)}</strong><div class="bolha-texto">${escapeHtml(m.text).replace(/\n/g, '<br>')}</div></div>`;
+  }).join('');
+  area.scrollTop = area.scrollHeight;
+}
+
 // Liga todos os eventos e renderiza o conteúdo inicial.
 function inicializa() {
   renderizaContadores();
@@ -776,21 +799,14 @@ function inicializa() {
     const pergunta = perguntaEl ? perguntaEl.value.trim() : '';
     const area = document.getElementById('assistente-resposta');
     const carregando = document.getElementById('assistente-carregando');
-    const textoEl = document.getElementById('assistente-texto');
     const fontesEl = document.getElementById('assistente-fontes');
-    if (!pergunta) {
-      if (textoEl) textoEl.textContent = 'Digite uma pergunta.';
-      if (area) area.hidden = false;
-      if (carregando) carregando.hidden = true;
-      if (fontesEl) fontesEl.innerHTML = '';
-      return;
-    }
+    if (!pergunta) return;
     if (area) area.hidden = false;
     if (carregando) carregando.hidden = false;
-    if (textoEl) textoEl.textContent = '';
     if (fontesEl) fontesEl.innerHTML = '';
+    historicoChat.push({ role: 'user', text: pergunta });
+    renderizaChat();
     const trechos = buscarTrechosRelevantes(pergunta);
-    // mostra fontes
     if (fontesEl) {
       fontesEl.innerHTML = '<span class="assistente-fonte-tag">' +
         trechos.map(t => escapeHtml(t.referencia || t.fonte)).join('</span><span class="assistente-fonte-tag">') +
@@ -799,11 +815,21 @@ function inicializa() {
     try {
       const resultado = await consultarGeminiDAC(pergunta, trechos);
       if (carregando) carregando.hidden = true;
-      if (textoEl) textoEl.textContent = resultado.texto + '\\n\\nModelo: ' + resultado.modelo;
+      historicoChat.push({ role: 'model', text: resultado.texto + '\\n\\nModelo: ' + resultado.modelo });
+      renderizaChat();
     } catch (e) {
       if (carregando) carregando.hidden = true;
-      if (textoEl) textoEl.textContent = e.message || 'Erro ao consultar.';
+      historicoChat.push({ role: 'model', text: e.message || 'Erro ao consultar.' });
+      renderizaChat();
     }
+  });
+
+  const btnNovaConversa = document.getElementById('assistente-nova-conversa');
+  if (btnNovaConversa) btnNovaConversa.addEventListener('click', () => {
+    historicoChat.length = 0;
+    renderizaChat();
+    const fontesEl = document.getElementById('assistente-fontes');
+    if (fontesEl) fontesEl.innerHTML = '';
   });
 
   // Botões de edição das listas (Telefones úteis, Links úteis, Despachos Prontos) levam às páginas de edição.

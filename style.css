@@ -568,3 +568,11 @@ details.manual li { margin-bottom: 6px; }
 .assistente-fonte-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--destaque-suave, #eef3f9); color: var(--destaque-texto, #1f4e79); font-size: 0.8rem; }
 .assistente-aviso { margin-top: 10px; font-size: 0.85rem; color: var(--texto-2); font-style: italic; }
 #texto-despacho { white-space: pre-wrap; }
+
+/* ---------- Assistente Regimental: chat ---------- */
+.assistente-chat { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; max-height: 420px; overflow-y: auto; padding: 8px; }
+.bolha { padding: 10px 12px; border-radius: var(--raio); max-width: 100%; }
+.bolha-usuario { background: var(--destaque-suave, #eef3f9); align-self: flex-end; }
+.bolha-assistente { background: var(--superficie); border: 1px solid var(--linha); align-self: flex-start; }
+.bolha-rotulo { display: block; font-size: 0.75rem; color: var(--texto-2); margin-bottom: 4px; }
+.bolha-texto { white-space: pre-wrap; line-height: 1.5; }
