@@ -629,11 +629,13 @@ async function consultarGeminiDAC(pergunta, trechos) {
 - NUNCA importe regras de outras casas legislativas (Câmara dos Deputados, Senado Federal ou outras assembleias). Use EXCLUSIVAMENTE as normas da ALESP fornecidas nas fontes da conversa.
 - NUNCA recuse uma resposta de forma seca se houver artigos relacionados no contexto. Se o caso prático envolver uma zona cinzenta ou detalhe não previsto literalmente no texto: (1) explique claramente a regra geral prevista nos artigos recuperados; (2) deduza a aplicação lógica para o rito da comissão; e (3) aponte objetivamente o que depende de interpretação da Presidência ou de Questão de Ordem.
 - Só diga que não encontrou base se os trechos recuperados não tiverem nenhuma relação com o tema perguntado.
+- NÃO use saudações ("Prezado colega", "Olá"), NÃO ofereça ajuda adicional ao final ("Estou à disposição"), NÃO adicione comentários fora dos blocos. Responda diretamente.
 
 ### ESTILO DE RESPOSTA
-- Seja claro, articulado, didático e objetivo — como um colega experiente explicando o procedimento para outro secretário.
+- Seja claro, articulado, didático e objetivo. Comece diretamente com "A resposta direta é:" seguido do resumo.
 - Cite sempre os artigos e parágrafos exatos da ALESP (ex.: "conforme o Artigo 30, § 1º do Regimento Interno") ao longo da explicação.
-- Quando útil, inclua dicas práticas de condução da reunião ou registro no sistema Legis, e se o usuário pedir sugestões de texto (como trechos de ata ou despachos), redija o modelo pronto com base na regra regimental.`;
+- Quando útil, inclua dicas práticas de condução da reunião ou registro no sistema Legis, e se o usuário pedir sugestões de texto (como trechos de ata ou despachos), redija o modelo pronto com base na regra regimental.
+- Use **negrito** (com asteriscos duplos) apenas para destacar termos-chave, não para saudações.`;
 
   const modelos = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
   let modeloUsado = modelos[0];
@@ -762,13 +764,24 @@ async function carregaDadosEditaveis() {
   }
 }
 
+function renderizaMarkdownBasico(txt) {
+  // converte **negrito** em <strong>, escapando o resto
+  const partes = String(txt == null ? '' : txt).split(/(\*\*[^*]+\*\*)/g);
+  return partes.map(p => {
+    if (/^\*\*[^*]+\*\*$/.test(p)) {
+      return '<strong>' + escapeHtml(p.slice(2, -2)) + '</strong>';
+    }
+    return escapeHtml(p).replace(/\n/g, '<br>');
+  }).join('');
+}
+
 function renderizaChat() {
   const area = document.getElementById('assistente-chat');
   if (!area) return;
   area.innerHTML = historicoChat.map(m => {
     const classe = m.role === 'user' ? 'bolha-usuario' : 'bolha-assistente';
     const rotulo = m.role === 'user' ? 'Você' : 'Assistente';
-    return `<div class="bolha ${classe}"><strong class="bolha-rotulo">${escapeHtml(rotulo)}</strong><div class="bolha-texto">${escapeHtml(m.text).replace(/\n/g, '<br>')}</div></div>`;
+    return `<div class="bolha ${classe}"><strong class="bolha-rotulo">${escapeHtml(rotulo)}</strong><div class="bolha-texto">${renderizaMarkdownBasico(m.text)}</div></div>`;
   }).join('');
   area.scrollTop = area.scrollHeight;
 }
@@ -807,15 +820,11 @@ function inicializa() {
     historicoChat.push({ role: 'user', text: pergunta });
     renderizaChat();
     const trechos = buscarTrechosRelevantes(pergunta);
-    if (fontesEl) {
-      fontesEl.innerHTML = '<span class="assistente-fonte-tag">' +
-        trechos.map(t => escapeHtml(t.referencia || t.fonte)).join('</span><span class="assistente-fonte-tag">') +
-        '</span>';
-    }
+    if (fontesEl) fontesEl.innerHTML = '';
     try {
       const resultado = await consultarGeminiDAC(pergunta, trechos);
       if (carregando) carregando.hidden = true;
-      historicoChat.push({ role: 'model', text: resultado.texto + '\\n\\nModelo: ' + resultado.modelo });
+      historicoChat.push({ role: 'model', text: resultado.texto });
       renderizaChat();
     } catch (e) {
       if (carregando) carregando.hidden = true;
