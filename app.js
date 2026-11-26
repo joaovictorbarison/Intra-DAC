@@ -632,7 +632,7 @@ async function consultarGeminiDAC(pergunta, trechos) {
 - NÃO use saudações ("Prezado colega", "Olá"), NÃO ofereça ajuda adicional ao final ("Estou à disposição"), NÃO adicione comentários fora dos blocos. Responda diretamente.
 
 ### ESTILO DE RESPOSTA
-- Seja claro, articulado, didático e objetivo. Comece diretamente com "A resposta direta é:" seguido do resumo.
+- Seja claro, articulado, didático e objetivo. Responda diretamente, sem saudações ou enrolação.
 - Cite sempre os artigos e parágrafos exatos da ALESP (ex.: "conforme o Artigo 30, § 1º do Regimento Interno") ao longo da explicação.
 - Quando útil, inclua dicas práticas de condução da reunião ou registro no sistema Legis, e se o usuário pedir sugestões de texto (como trechos de ata ou despachos), redija o modelo pronto com base na regra regimental.
 - Use **negrito** (com asteriscos duplos) apenas para destacar termos-chave, não para saudações.`;
