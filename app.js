@@ -90,8 +90,15 @@ const CRITERIOS_CHECKLIST_PARECER = [
   'Epígrafe e Identificação da Proposição',
   'Autoria e Fidelidade da Ementa',
   'Comissão e Relatoria',
+  'Fundamentação Regimental (Art. 31)',
+  'Manifestação sobre o Mérito',
+  'Documentação e Mérito (CCJR/CFOP)',
   'Emendas, Substitutivos e Apensados',
+  'Remissão de Emendas ao Artigo Correto',
   'Coerência entre Relatório, Voto e Conclusão',
+  'Deliberação Conclusiva',
+  'Projetos Anexados',
+  'Assinatura do Relator',
   'Completude Formal e Erros Materiais'
 ];
 
