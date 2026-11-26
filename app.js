@@ -431,7 +431,7 @@ function recortarTrechoRelevante(texto, palavrasChave, limiteChars) {
 }
 
 function buscarTrechosRelevantes(pergunta, limite) {
-  if (typeof limite !== 'number') limite = 4;
+  if (typeof limite !== 'number') limite = 3;
   const itens = obterBaseUnificadaDAC();
   // detecta número de artigo explícito
   const mArt = String(pergunta || '').match(/art(?:igo)?\.?\s*(\d+(?:-[A-Z])?)/i);
@@ -503,7 +503,7 @@ async function consultarGeminiDAC(pergunta, trechos) {
   if (!chave) throw new Error('Chave da API não configurada. O administrador deve preencher GEMINI_API_KEY em config.js.');
   const palavrasChave = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3);
   const fontes = trechos.map(t => {
-    const textoRecortado = recortarTrechoRelevante(t.texto, palavrasChave, 2000);
+    const textoRecortado = recortarTrechoRelevante(t.texto, palavrasChave, 1300);
     return `- [${t.fonte}] ${t.referencia}: ${textoRecortado}`;
   }).join('\n');
   const prompt = `FONTES RECUPERADAS:\n${fontes}\n\nPERGUNTA DO USUÁRIO:\n${pergunta}`;
@@ -517,17 +517,18 @@ async function consultarGeminiDAC(pergunta, trechos) {
 **Atenção Prática** (prazos, quórum, exceções de urgência ou cuidados no Legis, se aplicável nas fontes).
 4. PRECEDENTES: Quando houver Questão de Ordem vinculada ao dispositivo consultado, apresente primeiro a regra geral do Regimento Interno ou Constituição Estadual e, logo abaixo, informe como a Presidência interpretou o tema na respectiva Questão de Ordem.`;
 
-  const modelos = ['gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+  const modelos = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
   let modeloUsado = modelos[0];
   let resp;
   let tentativas = 0;
   while (tentativas < 2) {
     tentativas++;
     const ctrl = new AbortController();
-    const timeoutId = setTimeout(() => ctrl.abort(), 20000);
+    const timeoutId = setTimeout(() => ctrl.abort(), 40000);
     const modelo = tentativas === 1 ? modelos[0] : modelos[1];
     modeloUsado = modelo;
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${encodeURIComponent(chave)}`;
+    const inicio = Date.now();
     try {
       resp = await fetch(url, {
         method: 'POST',
@@ -535,7 +536,7 @@ async function consultarGeminiDAC(pergunta, trechos) {
         body: JSON.stringify({
           system_instruction: { parts: [{ text: systemInstruction }] },
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.1, maxOutputTokens: 900 }
+          generationConfig: { temperature: 0.1, maxOutputTokens: 650 }
         }),
         signal: ctrl.signal
       });
@@ -545,7 +546,9 @@ async function consultarGeminiDAC(pergunta, trechos) {
       throw new Error('Falha de rede ao contatar a API do Gemini. Verifique sua conexão.');
     }
     clearTimeout(timeoutId);
-    if ((resp.status === 503 || resp.status === 429) && tentativas < 2) {
+    const duracao = (Date.now() - inicio) / 1000;
+    console.log('Assistente Regimental — modelo:', modelo, '| status HTTP:', resp.status, '| tempo:', duracao.toFixed(2) + 's');
+    if ((resp.status === 404 || resp.status === 503 || resp.status === 429) && tentativas < 2) {
       await new Promise(r => setTimeout(r, 1500));
       continue;
     }
@@ -553,6 +556,7 @@ async function consultarGeminiDAC(pergunta, trechos) {
   }
   if (!resp.ok) {
     if (resp.status === 400 || resp.status === 403) throw new Error('Chave da API inválida ou sem permissão. Verifique a chave salva.');
+    if (resp.status === 404) throw new Error('Modelo não disponível. Tente novamente em instantes.');
     if (resp.status === 503 || resp.status === 429) throw new Error('Serviço do Gemini temporariamente indisponível (alta demanda). Tente novamente em instantes.');
     throw new Error('Erro na API do Gemini (HTTP ' + resp.status + '). Tente novamente.');
   }
