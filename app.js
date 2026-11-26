@@ -87,12 +87,12 @@ const historicoChat = [];
 
 // Critérios de conferência de pareceres (editável)
 const CRITERIOS_CHECKLIST_PARECER = [
-  'Identificação da proposição',
-  'Autoria e ementa',
-  'Identificação da Comissão',
-  'Coerência entre relatório e voto',
-  'Emendas, subemendas e apensados',
-  'Completude formal'
+  'Epígrafe e Identificação da Proposição',
+  'Autoria e Fidelidade da Ementa',
+  'Comissão e Relatoria',
+  'Emendas, Substitutivos e Apensados',
+  'Coerência entre Relatório, Voto e Conclusão',
+  'Completude Formal e Erros Materiais'
 ];
 
 // Ícones copiados do portal da Alesp (reunião-view): comunicado e pauta.
@@ -832,9 +832,15 @@ DADOS OFICIAIS PARA CONFRONTO (se informados):
 ${dadosLegis || '(não informados — avalie a consistência interna do parecer e sinalize como "atencao" os itens que dependem dos dados externos do Legis)'}
 
 Retorne EXCLUSIVAMENTE um JSON válido no formato:
-{ "resumo_geral": "Síntese objetiva da revisão em 1 ou 2 frases.", "itens": [ { "criterio": "Nome do critério", "status": "conforme | atencao | divergencia", "observacao": "Explicação objetiva apontando o trecho ou o que precisa de ajuste." } ] }`;
+{ "resumo_geral": "Síntese objetiva da revisão em 1 ou 2 frases.", "itens": [ { "criterio": "Nome do critério", "status": "conforme | atencao | divergencia", "observacao": "Explicação objetiva do achado.", "trecho_parecer": "Citação literal curta do que está escrito no parecer (ou string vazia se ausente).", "dado_legis": "Valor correspondente nos dados do Legis (ou string vazia se não aplicável)." } ] }
 
-  const systemInstruction = 'Você é um revisor técnico de pareceres de comissões da ALESP. Responda EXCLUSIVAMENTE em JSON válido conforme o formato solicitado. Não adicione texto fora do JSON.';
+INSTRUÇÕES ADICIONAIS:
+- Faça um confronto factual rigoroso entre o texto do parecer e os dados do Legis.
+- Para cada item, cite literalmente o trecho do parecer (trecho_parecer) e o valor correspondente nos dados do Legis (dado_legis).
+- Aponte divergências exatas com citação literal dos dois lados.
+- Se os dados do Legis estiverem vazios, avalie a consistência interna e sinalize como "atencao" os itens que dependem de dados externos.`;
+
+  const systemInstruction = 'Você é um revisor técnico de pareceres de comissões da ALESP. Responda EXCLUSIVAMENTE em JSON válido conforme o formato solicitado. Não adicione texto fora do JSON. Faça um confronto factual rigoroso entre o texto do parecer e os dados do Legis, apontando divergências exatas com citação literal dos dois lados. Use apenas as informações fornecidas; não invente dados.';
 
   try {
     const ctrl = new AbortController();
@@ -877,12 +883,16 @@ function renderizaRelatorioConferencia(resultado) {
     let classe = 'status-conforme', rotulo = 'Conforme';
     if (status === 'atencao') { classe = 'status-atencao'; rotulo = 'Atenção'; }
     else if (status === 'divergencia') { classe = 'status-divergencia'; rotulo = 'Divergência'; }
+    const trecho = it.trecho_parecer ? `<p class="conf-trecho"><strong>Parecer:</strong> ${escapeHtml(it.trecho_parecer)}</p>` : '';
+    const dado = it.dado_legis ? `<p class="conf-dado"><strong>Legis:</strong> ${escapeHtml(it.dado_legis)}</p>` : '';
     return `<div class="conf-item">
       <div class="conf-item-cabecalho">
         <span class="conf-criterio">${escapeHtml(it.criterio || '')}</span>
         <span class="conf-status ${classe}">${rotulo}</span>
       </div>
       <p class="conf-obs">${escapeHtml(it.observacao || '')}</p>
+      ${trecho}
+      ${dado}
     </div>`;
   }).join('');
   relatorio.innerHTML = `
@@ -898,6 +908,8 @@ function renderizaRelatorioConferencia(resultado) {
     for (const it of itens) {
       linhas.push(`[${String(it.status || '').toUpperCase()}] ${it.criterio || ''}`);
       linhas.push(it.observacao || '');
+      if (it.trecho_parecer) linhas.push('Parecer: ' + it.trecho_parecer);
+      if (it.dado_legis) linhas.push('Legis: ' + it.dado_legis);
       linhas.push('');
     }
     copiaTexto(linhas.join('\n'), btnCopiar);
