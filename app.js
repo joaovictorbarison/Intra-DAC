@@ -940,16 +940,24 @@ async function buscarProposicaoLegis() {
     }
     if (principais) Object.assign(detalhes, principais);
 
-    // tramitações (histórico)
+    // tramitações (histórico) — busca todas as páginas
     let tramitacoes = [];
     try {
-      console.log('Legis (Conferência) URL tramitações:', urlTramitacoes);
-      const respTram = await fetch(urlTramitacoes);
-      if (respTram.ok) {
+      let pagina = 0;
+      let ultimaPagina = false;
+      while (!ultimaPagina) {
+        const urlPag = urlTramitacoes + '?page=' + pagina + '&size=50';
+        console.log('Legis (Conferência) URL tramitações:', urlPag);
+        const respTram = await fetch(urlPag);
+        if (!respTram.ok) break;
         const dadosTram = await respTram.json();
-        tramitacoes = Array.isArray(dadosTram.content) ? dadosTram.content : (Array.isArray(dadosTram) ? dadosTram : []);
-        console.log('Legis (Conferência) JSON tramitações:', dadosTram);
+        const itens = Array.isArray(dadosTram.content) ? dadosTram.content : (Array.isArray(dadosTram) ? dadosTram : []);
+        tramitacoes = tramitacoes.concat(itens);
+        ultimaPagina = dadosTram.last === true || itens.length === 0;
+        pagina++;
+        if (pagina > 50) break; // segurança
       }
+      console.log('Legis (Conferência) tramitações totais:', tramitacoes.length);
     } catch (e) { /* ignora falha de tramitações */ }
 
     // documentos (emendas, pareceres, votos)
@@ -976,8 +984,8 @@ async function buscarProposicaoLegis() {
     linhas.push(`Situação atual: ${(detalhes.etapa || detalhes.ultimaTramitacao || 'Não informada').trim()}`);
     if (tramitacoes.length) {
       linhas.push('');
-      linhas.push('Histórico de tramitação:');
-      for (const t of tramitacoes.slice(0, 15)) {
+      linhas.push('Histórico de tramitação (' + tramitacoes.length + ' registros):');
+      for (const t of tramitacoes) {
         linhas.push(`- ${t.data || ''}: ${String(t.descricao || '').replace(/<[^>]+>/g, '')}`);
       }
     }
