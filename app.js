@@ -952,6 +952,19 @@ async function buscarProposicaoLegis() {
       }
     } catch (e) { /* ignora falha de tramitações */ }
 
+    // documentos (emendas, pareceres, votos)
+    let documentos = [];
+    try {
+      const urlDocs = `https://legis-api-portal-prd.al.sp.gov.br/processo/documentos/${sigla}/${ano}/${numero}`;
+      console.log('Legis (Conferência) URL documentos:', urlDocs);
+      const respDocs = await fetch(urlDocs);
+      if (respDocs.ok) {
+        const dadosDocs = await respDocs.json();
+        documentos = Array.isArray(dadosDocs.content) ? dadosDocs.content : (Array.isArray(dadosDocs) ? dadosDocs : []);
+        console.log('Legis (Conferência) JSON documentos:', dadosDocs);
+      }
+    } catch (e) { /* ignora falha de documentos */ }
+
     const autores = Array.isArray(detalhes.autores) ? detalhes.autores.map(a => a && a.nome).filter(Boolean) : [];
     const autor = autores.length ? autores.join(', ') : (detalhes.txNomeAutores || detalhes.autorPrincipal || 'Não informado');
     const linhas = [];
@@ -967,6 +980,17 @@ async function buscarProposicaoLegis() {
       for (const t of tramitacoes.slice(0, 15)) {
         linhas.push(`- ${t.data || ''}: ${String(t.descricao || '').replace(/<[^>]+>/g, '')}`);
       }
+    }
+    const emendas = documentos.filter(d => /emenda/i.test(d.tipo || d.descricao || ''));
+    if (emendas.length) {
+      linhas.push('');
+      linhas.push('Emendas apresentadas: ' + emendas.length);
+      for (const e of emendas) {
+        linhas.push(`- ${e.tipo || 'Emenda'}${e.numero ? ' nº ' + e.numero : ''}${e.ano ? '/' + e.ano : ''}: ${e.descricao || ''}`);
+      }
+    } else {
+      linhas.push('');
+      linhas.push('Emendas apresentadas: nenhuma (conforme a API do Legis).');
     }
     if (dadosEl) dadosEl.value = linhas.join('\n');
   } catch (e) {
