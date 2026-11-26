@@ -404,65 +404,117 @@ function obterBaseUnificadaDAC() {
   return itens;
 }
 
-const STOPWORDS_DAC = new Set(['qual','quais','quantos','quantas','como','para','pelo','pela','pelos','pelas','dos','das','nos','nas','sobre','artigo','regimento','comissao','alesp','deputados','deputado','deputada','uma','umas','uns','que','qual','quem','onde','quando','porque','por','com','sem','mais','menos','entre','sobre','este','esta','esse','essa','isso','isto','aquele','aquela','ser','estar','ter','haver','fazer','deve','dever','pode','podem','sao','sao','nao','sim','muito','muita','muitos','muitas','todo','toda','todos','todas','cada','qualquer','algum','alguma','alguns','algumas','nenhum','nenhuma','outro','outra','outros','outras','mesmo','mesma','mesmos','mesmas','ja','ainda','tambem','tambem','apenas','so','só','pois','porque','embora','enquanto','quando','onde','como','qual','quais']);
+const STOPWORDS_DAC = new Set(['qual','quais','quantos','quantas','como','onde','quando','sobre','para','pelo','pela','pelos','pelas','dos','das','nos','nas','artigo','regimento','comissao','comissoes','alesp','assembleia','legislativa','deputado','deputados','deputada','deputadas','deputados','deputado','deputada','uma','umas','uns','que','qual','quem','onde','quando','porque','por','com','sem','mais','menos','entre','sobre','este','esta','esse','essa','isso','isto','aquele','aquela','ser','estar','ter','haver','fazer','deve','dever','pode','podem','sao','sao','nao','sim','muito','muita','muitos','muitas','todo','toda','todos','todas','cada','qualquer','algum','alguma','alguns','algumas','nenhum','nenhuma','outro','outra','outros','outras','mesmo','mesma','mesmos','mesmas','ja','ainda','tambem','tambem','apenas','so','só','pois','porque','embora','enquanto','quando','onde','como','qual','quais']);
 
 function recortarTrechoRelevante(texto, palavrasChave, limiteChars) {
-  if (typeof limiteChars !== 'number') limiteChars = 2000;
+  if (typeof limiteChars !== 'number') limiteChars = 1800;
   const t = String(texto == null ? '' : texto);
   if (t.length <= limiteChars) return t;
-  // cabeçalho inicial: até 250 chars (Artigo X° - ...)
-  const cabecalho = t.slice(0, 250);
-  const corpo = t.slice(250);
-  const palavras = (palavrasChave || []).map(w => String(w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
-  // primeira palavra-chave encontrada no corpo
+  // cabeçalho inicial: até 220 chars (Artigo X° - ...)
+  const cabecalhoLen = 220;
+  const cabecalho = t.slice(0, cabecalhoLen);
+  const corpo = t.slice(cabecalhoLen);
+  const palavrasNorm = (palavrasChave || []).map(w => String(w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  // encontra a palavra-chave mais específica (menor df na base)
+  const itens = (typeof obterBaseUnificadaDAC === 'function') ? obterBaseUnificadaDAC() : [];
+  const N = itens.length || 1;
+  let maisEspecifica = null;
+  let menorDf = Infinity;
+  for (const w of palavrasNorm) {
+    let df = 0;
+    for (const it of itens) {
+      if (normalizaBuscaDAC((it.texto || '') + ' ' + (it.referencia || '')).includes(w)) df++;
+    }
+    if (df > 0 && df < menorDf) { menorDf = df; maisEspecifica = w; }
+  }
+  const alvo = maisEspecifica || palavrasNorm[0];
+  const corpoNorm = corpo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   let idx = -1;
-  for (const w of palavras) {
-    const pos = corpo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(w);
-    if (pos !== -1 && (idx === -1 || pos < idx)) idx = pos;
+  if (alvo) {
+    idx = corpoNorm.indexOf(alvo);
+    // prefixo de 5 letras
+    if (idx === -1 && alvo.length >= 5) {
+      const pref = alvo.slice(0, 5);
+      const palavrasCorpo = corpoNorm.split(/\s+/);
+      let pos = 0;
+      for (const pc of palavrasCorpo) {
+        if (pc.startsWith(pref)) { idx = corpoNorm.indexOf(pc); break; }
+        pos += pc.length + 1;
+      }
+    }
   }
   if (idx === -1) {
-    // sem palavra-chave: pega início do corpo
-    return cabecalho + corpo.slice(0, Math.max(0, limiteChars - 250));
+    return cabecalho + corpo.slice(0, Math.max(0, limiteChars - cabecalhoLen));
   }
-  const janela = 1750;
+  const janela = limiteChars - cabecalhoLen;
   const inicio = Math.max(0, idx - 200);
   const fim = Math.min(corpo.length, inicio + janela);
   return cabecalho + corpo.slice(inicio, fim);
 }
 
+// Correspondência por prefixo (radical) de pelo menos 5 letras, tolerando plurais/conjugações.
+function termoCorresponde(textoNorm, termoNorm) {
+  if (!termoNorm || termoNorm.length < 3) return false;
+  if (textoNorm.includes(termoNorm)) return true;
+  if (termoNorm.length >= 5) {
+    const prefixo = termoNorm.slice(0, 5);
+    // procura uma palavra no texto que comece com o mesmo prefixo
+    const palavrasTexto = textoNorm.split(/\s+/);
+    for (const pt of palavrasTexto) {
+      if (pt.startsWith(prefixo)) return true;
+    }
+  }
+  return false;
+}
+
+const SINONIMOS_DAC = {
+  'deputados': ['membros'],
+  'deputado': ['membro'],
+  'composicao': ['membros', 'quantos'],
+  'quantos': ['membros', 'composicao'],
+  'educacao': ['educacao', 'cultura'],
+  'vista': ['pedido', 'vista'],
+  'quorum': ['quorum', 'maioria', 'membros'],
+  'prazo': ['dias', 'prazo'],
+  'parecer': ['relator', 'voto'],
+  'relator': ['parecer', 'voto']
+};
+
+function palavrasChaveDAC(pergunta) {
+  const norm = normalizaBuscaDAC(pergunta);
+  let palavrasBase = norm.split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS_DAC.has(w));
+  // fallback: se nada sobrou, usa os termos originais >3 letras
+  if (!palavrasBase.length) {
+    palavrasBase = norm.split(/\s+/).filter(w => w.length >= 3);
+  }
+  const palavrasSet = new Set(palavrasBase);
+  if (/deputad/.test(norm)) palavrasSet.add('membros');
+  for (const w of palavrasBase) {
+    if (SINONIMOS_DAC[w]) for (const s of SINONIMOS_DAC[w]) if (s.length >= 3) palavrasSet.add(s);
+  }
+  const palavrasFiltradas = [...palavrasSet].filter(w => {
+    const wn = normalizaBuscaDAC(w);
+    return obterBaseUnificadaDAC().some(it => {
+      const txt = normalizaBuscaDAC((it.texto || '') + ' ' + (it.referencia || ''));
+      if (txt.includes(wn)) return true;
+      if (wn.length >= 5) {
+        const pref = wn.slice(0, 5);
+        return txt.split(/\s+/).some(p => p.startsWith(pref));
+      }
+      return false;
+    });
+  });
+  return palavrasFiltradas.length ? palavrasFiltradas : [...palavrasSet];
+}
+
 function buscarTrechosRelevantes(pergunta, limite) {
-  if (typeof limite !== 'number') limite = 3;
+  if (typeof limite !== 'number') limite = 5;
   const itens = obterBaseUnificadaDAC();
   // detecta número de artigo explícito
   const mArt = String(pergunta || '').match(/art(?:igo)?\.?\s*(\d+(?:-[A-Z])?)/i);
   const artNum = mArt ? mArt[1] : null;
 
-  const SINONIMOS_DAC = {
-    'deputados': ['membros'],
-    'deputado': ['membro'],
-    'composicao': ['membros', 'quantos'],
-    'quantos': ['membros', 'composicao'],
-    'educacao': ['educacao', 'cultura'],
-    'vista': ['pedido', 'vista'],
-    'quorum': ['quorum', 'maioria', 'membros'],
-    'prazo': ['dias', 'prazo'],
-    'parecer': ['relator', 'voto'],
-    'relator': ['parecer', 'voto']
-  };
-  const palavrasBase = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS_DAC.has(w));
-  // remove palavras que não aparecem em nenhum documento (evita ruído)
-  // (aplicado após expansão de sinônimos, abaixo)
-  const palavrasSet = new Set(palavrasBase);
-  if (/deputad/.test(normalizaBuscaDAC(pergunta))) palavrasSet.add('membros');
-  for (const w of palavrasBase) {
-    if (SINONIMOS_DAC[w]) for (const s of SINONIMOS_DAC[w]) if (s.length >= 3) palavrasSet.add(s);
-  }
-  // remove palavras que não aparecem em nenhum documento
-  const palavrasFiltradas = [...palavrasSet].filter(w => {
-    const wn = normalizaBuscaDAC(w);
-    return itens.some(it => normalizaBuscaDAC((it.texto || '') + ' ' + (it.referencia || '')).includes(wn));
-  });
-  const palavras = palavrasFiltradas.length ? palavrasFiltradas : [...palavrasSet];
+  const palavras = palavrasChaveDAC(pergunta);
 
   // IDF: palavras raras (ex.: "educação") pesam mais que comuns ("membros").
   const N = itens.length || 1;
@@ -473,7 +525,7 @@ function buscarTrechosRelevantes(pergunta, limite) {
     for (const it of itens) {
       if (normalizaBuscaDAC((it.texto || '') + ' ' + (it.referencia || '')).includes(wn)) df++;
     }
-    idf[w] = Math.log((N + 1) / (df + 1)) + 1;
+    idf[w] = (df === 0) ? 1 : (Math.log((N + 1) / (df + 1)) + 1);
   }
 
   const pontuados = itens.map(item => {
@@ -497,9 +549,18 @@ function buscarTrechosRelevantes(pergunta, limite) {
     }
     for (const w of palavras) {
       const peso = idf[w] || 1;
-      if (refNorm.includes(w)) pontos += 5 * peso;
-      if (caputNorm.includes(w)) pontos += 3 * peso;
-      if (restoNorm.includes(w)) pontos += 1 * peso;
+      // df exato (aparicoes reais) para decidir se é termo raro
+      let dfExato = 0;
+      const wn = normalizaBuscaDAC(w);
+      for (const it of itens) {
+        if (normalizaBuscaDAC((it.texto || '') + ' ' + (it.referencia || '')).includes(wn)) dfExato++;
+      }
+      const raro = dfExato >= 1 && (idf[w] || 1) >= 4;
+      const bonusRaro = raro ? 4 : 0;
+      const bonusTitulo = raro ? 6 : 0;
+      if (termoCorresponde(refNorm, w)) pontos += 5 * peso + bonusTitulo;
+      if (termoCorresponde(caputNorm, w)) pontos += 3 * peso + (raro ? 2 : 0);
+      if (termoCorresponde(restoNorm, w)) pontos += 1 * peso + bonusRaro;
     }
     // bônus para Questão de Ordem com >= 2 palavras-chave
     if (item.fonte === 'Questão de Ordem') {
@@ -543,7 +604,7 @@ async function consultarGeminiDAC(pergunta, trechos) {
   if (!chave) throw new Error('Chave da API não configurada. O administrador deve preencher GEMINI_API_KEY em config.js.');
   const palavrasChave = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3);
   const fontes = trechos.map(t => {
-    const textoRecortado = recortarTrechoRelevante(t.texto, palavrasChave, 1300);
+    const textoRecortado = recortarTrechoRelevante(t.texto, palavrasChave, 1800);
     return `- [${t.fonte}] ${t.referencia}: ${textoRecortado}`;
   }).join('\n');
   const prompt = `FONTES RECUPERADAS:\n${fontes}\n\nPERGUNTA DO USUÁRIO:\n${pergunta}`;
