@@ -85,6 +85,10 @@ const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manu
 // Histórico da conversa do Assistente Regimental (sessão atual)
 const historicoChat = [];
 
+// Links de PDF/Sem Papel capturados na Conferência
+let confLinksPdf = [];
+let confPdfsCarregados = [];
+
 // Critérios de conferência de pareceres (editável)
 const CRITERIOS_CHECKLIST_PARECER = [
   'Epígrafe e Identificação da Proposição',
@@ -959,6 +963,46 @@ async function buscarProposicaoLegis() {
     }
     if (principais) Object.assign(detalhes, principais);
 
+    // Extração recursiva de links do Sem Papel / PDF
+    confLinksPdf = [];
+    function extrairLinks(obj) {
+      if (!obj || typeof obj !== 'object') return;
+      if (Array.isArray(obj)) { obj.forEach(extrairLinks); return; }
+      for (const k of Object.keys(obj)) {
+        const v = obj[k];
+        const kl = k.toLowerCase();
+        if (typeof v === 'string' && /sempapel|spl|processo|url|link|arquivo|\.pdf/i.test(kl + ' ' + v)) {
+          if (/^https?:\/\//i.test(v)) confLinksPdf.push(v);
+        }
+        if (typeof v === 'object') extrairLinks(v);
+      }
+    }
+    extrairLinks(detalhes);
+    // dedup
+    confLinksPdf = [...new Set(confLinksPdf)];
+    console.log('[Legis Proposição]', detalhes);
+    // mostra link e status
+    const statusEl = document.getElementById('conf-busca-status');
+    const linkEl = document.getElementById('conf-link-pdf');
+    if (statusEl) statusEl.textContent = confLinksPdf.length ? 'Link do Sem Papel localizado.' : 'Nenhum link do Sem Papel retornado pela API.';
+    if (linkEl) {
+      linkEl.innerHTML = confLinksPdf.map(u => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener">${escapeHtml(u)}</a>`).join('<br>');
+    }
+    // cartão resumo compacto no topo
+    const resumoEl = document.getElementById('conf-resumo-proposicao');
+    if (resumoEl) {
+      resumoEl.hidden = false;
+      const autor = (Array.isArray(detalhes.autores) ? detalhes.autores.map(a => a && a.nome).filter(Boolean).join(', ') : '') || detalhes.txNomeAutores || detalhes.autorPrincipal || '';
+      resumoEl.innerHTML = `<strong>${escapeHtml(detalhes.descricao || sigla + ' ' + numero + '/' + ano)}</strong><br>` +
+        `<span>${escapeHtml(detalhes.resumo || '')}</span>` +
+        (autor ? `<br><small>Autoria: ${escapeHtml(autor)} · Situação: ${escapeHtml(detalhes.etapa || '')}</small>` : '');
+    }
+    // captura automática no modo Utilidade Pública
+    const modoUtil = document.getElementById('modo-utilidade');
+    if (modoUtil && !modoUtil.hidden && confLinksPdf.length) {
+      capturarPdfDoSemPapel(confLinksPdf[0], valor || 'processo');
+    }
+
     // tramitações (histórico) — busca todas as páginas
     let tramitacoes = [];
     try {
@@ -1027,6 +1071,100 @@ async function buscarProposicaoLegis() {
   }
 }
 
+async function capturarPdfDoSemPapel(urlDestino, nomeProposicao) {
+  const statusEl = document.getElementById('conf-status-pdf');
+  if (statusEl) statusEl.textContent = 'Localizando processo no ALESP Sem Papel...';
+  try {
+    const resp = await fetch(urlDestino);
+    const ct = resp.headers.get('Content-Type') || '';
+    if (resp.ok && /application\/pdf/i.test(ct)) {
+      const blob = await resp.blob();
+      const nomeArquivo = (nomeProposicao || 'processo') + '.pdf';
+      const file = new File([blob], nomeArquivo, { type: 'application/pdf' });
+      confPdfsCarregados.push(file);
+      renderizaListaPdfs();
+      if (statusEl) statusEl.textContent = 'PDF capturado automaticamente. Iniciando auditoria...';
+      await auditarPdfsUtilidade();
+      return;
+    }
+    // HTML ou bloqueio CORS
+    if (statusEl) statusEl.textContent = '';
+    const linkEl = document.getElementById('conf-link-pdf');
+    if (linkEl) {
+      linkEl.innerHTML = '<p class="assistente-aviso">O link do ALESP Sem Papel aponta para o visualizador web e não permite download direto pelo navegador. Abra o processo no link abaixo, baixe o PDF consolidado e solte na área abaixo:</p>' +
+        `<a href="${escapeHtml(urlDestino)}" target="_blank" rel="noopener">${escapeHtml(urlDestino)}</a>`;
+    }
+  } catch (e) {
+    if (statusEl) statusEl.textContent = '';
+    const linkEl = document.getElementById('conf-link-pdf');
+    if (linkEl) {
+      linkEl.innerHTML = '<p class="assistente-aviso">O link do ALESP Sem Papel aponta para o visualizador web e não permite download direto pelo navegador. Abra o processo no link abaixo, baixe o PDF consolidado e solte na área abaixo:</p>' +
+        `<a href="${escapeHtml(urlDestino)}" target="_blank" rel="noopener">${escapeHtml(urlDestino)}</a>`;
+    }
+  }
+}
+
+function renderizaListaPdfs() {
+  const area = document.getElementById('conf-lista-pdfs');
+  if (!area) return;
+  area.innerHTML = confPdfsCarregados.map((f, i) => `<div class="conf-pdf-item">${escapeHtml(f.name)} (${Math.round(f.size/1024)} KB) <button type="button" class="botao-compacto" data-remover-pdf="${i}">Remover</button></div>`).join('');
+  area.querySelectorAll('[data-remover-pdf]').forEach(b => {
+    b.addEventListener('click', () => {
+      confPdfsCarregados.splice(Number(b.dataset.removerPdf), 1);
+      renderizaListaPdfs();
+    });
+  });
+}
+
+async function auditarPdfsUtilidade() {
+  const statusEl = document.getElementById('conf-status-pdf');
+  if (!confPdfsCarregados.length) {
+    if (statusEl) statusEl.textContent = 'Nenhum PDF carregado.';
+    return;
+  }
+  const chave = obtemChaveGemini();
+  if (!chave) {
+    if (statusEl) statusEl.textContent = 'Chave da API não configurada.';
+    return;
+  }
+  if (statusEl) statusEl.textContent = 'Auditando PDF(s)...';
+  // Converte PDFs para base64 inline
+  const parts = [];
+  for (const f of confPdfsCarregados) {
+    const buf = await f.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    const b64 = btoa(binary);
+    parts.push({ inlineData: { mimeType: 'application/pdf', data: b64 } });
+  }
+  parts.push({ text: 'Analise os PDFs acima conforme a Lei nº 2.574/1980 (utilidade pública) e aponte conformidades e divergências.' });
+  const prompt = 'Audite os documentos PDF anexados conforme a Lei nº 2.574/1980 (utilidade pública de associações civis) e liste conformidades e divergências.';
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(chave)}`;
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: 'Você é um auditor de processos de utilidade pública da ALESP. Analise os PDFs conforme a Lei nº 2.574/1980 e aponte conformidades e divergências de forma objetiva.' }] },
+        contents: [{ parts }],
+        generationConfig: { temperature: 0.1, maxOutputTokens: 1500 }
+      })
+    });
+    if (!resp.ok) throw new Error('Erro na API (HTTP ' + resp.status + ').');
+    const dados = await resp.json();
+    const texto = dados && dados.candidates && dados.candidates[0] && dados.candidates[0].content && dados.candidates[0].content.parts && dados.candidates[0].content.parts[0] && dados.candidates[0].content.parts[0].text;
+    const relatorio = document.getElementById('conf-relatorio');
+    if (relatorio) {
+      relatorio.hidden = false;
+      relatorio.innerHTML = '<div class="conf-resumo"><strong>Resultado da auditoria:</strong></div><div class="conf-texto">' + escapeHtml(texto || 'Sem resposta.') + '</div>';
+    }
+    if (statusEl) statusEl.textContent = 'Auditoria concluída.';
+  } catch (e) {
+    if (statusEl) statusEl.textContent = e.message || 'Erro ao auditar.';
+  }
+}
+
 // Liga todos os eventos e renderiza o conteúdo inicial.
 function inicializa() {
   renderizaContadores();
@@ -1063,6 +1201,45 @@ function inicializa() {
   });
   const btnExecutar = document.getElementById('conf-executar');
   if (btnExecutar) btnExecutar.addEventListener('click', executarConferencia);
+
+  // Modo Utilidade Pública: seletor
+  document.querySelectorAll('.conferencia-modos button[data-modo]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.conferencia-modos button[data-modo]').forEach(x => x.classList.remove('modo-ativo'));
+      b.classList.add('modo-ativo');
+      const modo = b.dataset.modo;
+      const p = document.getElementById('modo-parecer');
+      const u = document.getElementById('modo-utilidade');
+      if (p) p.hidden = (modo !== 'parecer');
+      if (u) u.hidden = (modo !== 'utilidade');
+    });
+  });
+  // Dropzone
+  const dropzone = document.getElementById('conf-dropzone');
+  const fileInput = document.getElementById('conf-file-pdf');
+  if (dropzone && fileInput) {
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files.length) {
+        for (const f of fileInput.files) if (f.type === 'application/pdf') confPdfsCarregados.push(f);
+        renderizaListaPdfs();
+      }
+    });
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('arrastando-sobre'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('arrastando-sobre'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('arrastando-sobre');
+      if (e.dataTransfer && e.dataTransfer.files) {
+        for (const f of e.dataTransfer.files) if (f.type === 'application/pdf') confPdfsCarregados.push(f);
+        renderizaListaPdfs();
+      }
+    });
+  }
+  const btnAuditar = document.getElementById('conf-auditar-pdf');
+  if (btnAuditar) btnAuditar.addEventListener('click', auditarPdfsUtilidade);
+
+
 
   // Buscar no Legis (Conferência)
   const btnBuscarLegis = document.getElementById('conf-buscar-legis');
