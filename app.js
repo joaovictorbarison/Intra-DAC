@@ -447,15 +447,23 @@ function buscarTrechosRelevantes(pergunta, limite) {
     }
     return { item, pontos };
   }).filter(x => x.pontos > 0)
-    .sort((a, b) => b.pontos - a.pontos)
-    .slice(0, limite)
-    .map(x => x.item);
-
+    .sort((a, b) => b.pontos - a.pontos);
+  // dedup por id/referência
+  const vistos = new Set();
+  const unicos = [];
+  for (const x of pontuados) {
+    const chave = x.item.id || x.item.referencia;
+    if (vistos.has(chave)) continue;
+    vistos.add(chave);
+    unicos.push(x.item);
+    if (unicos.length >= limite) break;
+  }
+  const pontuadosFinal = unicos.length ? unicos : pontuados.slice(0, limite).map(x => x.item);
   // se nada pontuou, devolve os primeiros do limite
-  if (!pontuados.length) {
+  if (!pontuadosFinal.length) {
     return itens.slice(0, limite);
   }
-  return pontuados;
+  return pontuadosFinal;
 }
 
 function obtemChaveGemini() {
@@ -482,21 +490,38 @@ async function consultarGeminiDAC(pergunta, trechos) {
 4. PRECEDENTES: Quando houver Questão de Ordem vinculada ao dispositivo consultado, apresente primeiro a regra geral do Regimento Interno ou Constituição Estadual e, logo abaixo, informe como a Presidência interpretou o tema na respectiva Questão de Ordem.`;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${encodeURIComponent(chave)}`;
   let resp;
-  try {
-    resp = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemInstruction }] },
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.1 }
-      })
-    });
-  } catch (e) {
-    throw new Error('Falha de rede ao contatar a API do Gemini. Verifique sua conexão.');
+  let tentativas = 0;
+  while (tentativas < 2) {
+    tentativas++;
+    const ctrl = new AbortController();
+    const timeoutId = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.1 }
+        }),
+        signal: ctrl.signal
+      });
+    } catch (e) {
+      clearTimeout(timeoutId);
+      if (e.name === 'AbortError') throw new Error('A consulta demorou demais. Tente novamente.');
+      throw new Error('Falha de rede ao contatar a API do Gemini. Verifique sua conexão.');
+    }
+    clearTimeout(timeoutId);
+    if (resp.status === 503 && tentativas < 2) {
+      // aguarda 2s e tenta novamente
+      await new Promise(r => setTimeout(r, 2000));
+      continue;
+    }
+    break;
   }
   if (!resp.ok) {
     if (resp.status === 400 || resp.status === 403) throw new Error('Chave da API inválida ou sem permissão. Verifique a chave salva.');
+    if (resp.status === 503) throw new Error('Serviço do Gemini temporariamente indisponível (alta demanda). Tente novamente em instantes.');
     throw new Error('Erro na API do Gemini (HTTP ' + resp.status + '). Tente novamente.');
   }
   const dados = await resp.json();
@@ -623,7 +648,7 @@ function inicializa() {
     // mostra fontes
     if (fontesEl) {
       fontesEl.innerHTML = '<span class="assistente-fonte-tag">' +
-        trechos.map(t => escHtml(t.referencia || t.fonte)).join('</span><span class="assistente-fonte-tag">') +
+        trechos.map(t => escapeHtml(t.referencia || t.fonte)).join('</span><span class="assistente-fonte-tag">') +
         '</span>';
     }
     try {
