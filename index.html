@@ -37,6 +37,7 @@
     <button type="button" data-aba="passo-a-passo" data-editavel-texto="aba-passo">Passo a passo</button>
     <button type="button" data-aba="regimento">Manual Regimental</button>
     <button type="button" data-aba="ferramentas">Ferramentas</button>
+    <button type="button" data-aba="conferencia">Conferência</button>
     <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
     <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
     <button type="button" data-aba="telefones" data-editavel-texto="aba-telefones">Telefones</button>
@@ -230,6 +231,43 @@
           <button type="button" class="botao botao-suave" id="assistente-nova-conversa">Nova conversa</button>
         </div>
       </div>
+    </section>
+
+    <!-- Aba: Conferência de Pareceres -->
+    <section id="aba-conferencia" aria-labelledby="titulo-conferencia" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Revisão assistida</p>
+        <h2 id="titulo-conferencia">Conferência de Pareceres</h2>
+        <p class="lead">Cole o texto do parecer e, opcionalmente, os dados oficiais do Legis para confronto automático. O assistente analisa o texto com base nos critérios do checklist da DAC.</p>
+      </div>
+
+      <div class="conferencia-grade">
+        <div class="bloco">
+          <h3>Texto do Parecer (Obrigatório)</h3>
+          <label for="conf-texto-parecer">Cole o texto completo do parecer</label>
+          <textarea id="conf-texto-parecer" rows="12" placeholder="Abra o parecer no Word ou no ALESP Sem Papel, selecione tudo (Ctrl+A), copie (Ctrl+C) e cole aqui (Ctrl+V)..."></textarea>
+          <div class="conferencia-contador"><span id="conf-contador">0</span> caracteres</div>
+          <button type="button" class="botao botao-suave" id="conf-limpar-texto">Limpar texto</button>
+        </div>
+
+        <div class="bloco">
+          <h3>Dados da Proposição para Confronto</h3>
+          <div class="conferencia-busca">
+            <input type="text" id="conf-num-proposicao" placeholder="Ex.: PL 407/2026">
+            <!-- PONTO DE INTEGRACAO FUTURA: API DO LEGIS -->
+            <button type="button" class="botao botao-suave" id="conf-buscar-legis" disabled title="Integração automática com Legis na próxima etapa">Buscar no Legis</button>
+          </div>
+          <label for="conf-dados-legis">Dados oficiais para confronto (opcional nesta etapa)</label>
+          <textarea id="conf-dados-legis" rows="8" placeholder="Cole aqui a ementa, autoria, regime de tramitação, emendas ou histórico copiados do Legis/SPL para confronto automático..."></textarea>
+        </div>
+      </div>
+
+      <div class="conferencia-acoes">
+        <button type="button" class="botao" id="conf-executar">Executar conferência</button>
+        <button type="button" class="botao botao-suave" id="conf-limpar-tudo">Limpar tudo</button>
+      </div>
+
+      <div id="conf-relatorio" class="conferencia-relatorio" hidden></div>
     </section>
 
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->

@@ -576,3 +576,23 @@ details.manual li { margin-bottom: 6px; }
 .bolha-assistente { background: var(--superficie); border: 1px solid var(--linha); align-self: flex-start; }
 .bolha-rotulo { display: block; font-size: 0.75rem; color: var(--texto-2); margin-bottom: 4px; }
 .bolha-texto { white-space: pre-wrap; line-height: 1.5; }
+
+/* ---------- Conferência de Pareceres ---------- */
+.conferencia-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 768px) { .conferencia-grade { grid-template-columns: 1fr; } }
+.conferencia-grade textarea { width: 100%; min-height: 260px; }
+#conf-dados-legis { min-height: 180px; }
+.conferencia-contador { font-size: 0.85rem; color: var(--texto-2); margin: 4px 0 8px; }
+.conferencia-busca { display: flex; gap: 8px; margin-bottom: 8px; }
+.conferencia-busca input { flex: 1; }
+.conferencia-acoes { display: flex; gap: 8px; margin: 12px 0; }
+.conferencia-relatorio { margin-top: 12px; }
+.conf-resumo { padding: 10px 12px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--destaque-suave); margin-bottom: 10px; }
+.conf-item { border: 1px solid var(--linha); border-radius: var(--raio); padding: 10px 12px; margin-bottom: 8px; }
+.conf-item-cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.conf-criterio { font-weight: 600; }
+.conf-status { padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.status-conforme { background: var(--destaque-suave); color: var(--destaque-texto, #1f4e79); }
+.status-atencao { background: var(--aviso-fundo); color: var(--aviso-texto); }
+.status-divergencia { background: #fdecea; color: #b00020; }
+.conf-obs { margin: 0; color: var(--texto-2); font-size: 0.92rem; }
