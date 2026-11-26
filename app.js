@@ -80,10 +80,20 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas', 'conferencia'];
 
 // Histórico da conversa do Assistente Regimental (sessão atual)
 const historicoChat = [];
+
+// Critérios de conferência de pareceres (editável)
+const CRITERIOS_CHECKLIST_PARECER = [
+  'Identificação da proposição',
+  'Autoria e ementa',
+  'Identificação da Comissão',
+  'Coerência entre relatório e voto',
+  'Emendas, subemendas e apensados',
+  'Completude formal'
+];
 
 // Ícones copiados do portal da Alesp (reunião-view): comunicado e pauta.
 const ICONE_COMUNICADO = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
@@ -786,6 +796,114 @@ function renderizaChat() {
   area.scrollTop = area.scrollHeight;
 }
 
+async function executarConferencia() {
+  const textoParecer = (document.getElementById('conf-texto-parecer') || {}).value || '';
+  const dadosLegis = (document.getElementById('conf-dados-legis') || {}).value || '';
+  const relatorio = document.getElementById('conf-relatorio');
+  if (!textoParecer.trim()) {
+    if (relatorio) {
+      relatorio.hidden = false;
+      relatorio.innerHTML = '<p class="assistente-aviso">Cole o texto do parecer antes de executar a conferência.</p>';
+    }
+    return;
+  }
+  const chave = obtemChaveGemini();
+  if (!chave) {
+    if (relatorio) {
+      relatorio.hidden = false;
+      relatorio.innerHTML = '<p class="assistente-aviso">Chave da API não configurada. O administrador deve preencher GEMINI_API_KEY em config.js.</p>';
+    }
+    return;
+  }
+  if (relatorio) {
+    relatorio.hidden = false;
+    relatorio.innerHTML = '<p class="assistente-carregando">Consultando base da DAC (pode levar alguns segundos)...</p>';
+  }
+  const criterios = CRITERIOS_CHECKLIST_PARECER.join(', ');
+  const prompt = `Você é um revisor técnico de pareceres de comissões da ALESP.
+
+CRITÉRIOS A VERIFICAR:
+${CRITERIOS_CHECKLIST_PARECER.map((c, i) => (i + 1) + '. ' + c).join('\n')}
+
+TEXTO DO PARECER:
+${textoParecer}
+
+DADOS OFICIAIS PARA CONFRONTO (se informados):
+${dadosLegis || '(não informados — avalie a consistência interna do parecer e sinalize como "atencao" os itens que dependem dos dados externos do Legis)'}
+
+Retorne EXCLUSIVAMENTE um JSON válido no formato:
+{ "resumo_geral": "Síntese objetiva da revisão em 1 ou 2 frases.", "itens": [ { "criterio": "Nome do critério", "status": "conforme | atencao | divergencia", "observacao": "Explicação objetiva apontando o trecho ou o que precisa de ajuste." } ] }`;
+
+  const systemInstruction = 'Você é um revisor técnico de pareceres de comissões da ALESP. Responda EXCLUSIVAMENTE em JSON válido conforme o formato solicitado. Não adicione texto fora do JSON.';
+
+  try {
+    const ctrl = new AbortController();
+    const timeoutId = setTimeout(() => ctrl.abort(), 40000);
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(chave)}`;
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.1, maxOutputTokens: 1500, responseMimeType: 'application/json' }
+      }),
+      signal: ctrl.signal
+    });
+    clearTimeout(timeoutId);
+    if (!resp.ok) {
+      if (resp.status === 503 || resp.status === 429) throw new Error('Serviço do Gemini temporariamente indisponível (alta demanda). Tente novamente em instantes.');
+      throw new Error('Erro na API do Gemini (HTTP ' + resp.status + '). Tente novamente.');
+    }
+    const dados = await resp.json();
+    const texto = dados && dados.candidates && dados.candidates[0] && dados.candidates[0].content && dados.candidates[0].content.parts && dados.candidates[0].content.parts[0] && dados.candidates[0].content.parts[0].text;
+    if (!texto) throw new Error('A API não retornou resposta. Tente novamente.');
+    let resultado;
+    try { resultado = JSON.parse(texto); } catch (e) { throw new Error('Resposta inválida da IA. Tente novamente.'); }
+    renderizaRelatorioConferencia(resultado);
+  } catch (e) {
+    if (relatorio) relatorio.innerHTML = '<p class="assistente-aviso">' + escapeHtml(e.message || 'Erro ao consultar.') + '</p>';
+  }
+}
+
+function renderizaRelatorioConferencia(resultado) {
+  const relatorio = document.getElementById('conf-relatorio');
+  if (!relatorio) return;
+  relatorio.hidden = false;
+  const resumo = escapeHtml(resultado.resumo_geral || '');
+  const itens = Array.isArray(resultado.itens) ? resultado.itens : [];
+  const htmlItens = itens.map(it => {
+    const status = String(it.status || '').toLowerCase();
+    let classe = 'status-conforme', rotulo = 'Conforme';
+    if (status === 'atencao') { classe = 'status-atencao'; rotulo = 'Atenção'; }
+    else if (status === 'divergencia') { classe = 'status-divergencia'; rotulo = 'Divergência'; }
+    return `<div class="conf-item">
+      <div class="conf-item-cabecalho">
+        <span class="conf-criterio">${escapeHtml(it.criterio || '')}</span>
+        <span class="conf-status ${classe}">${rotulo}</span>
+      </div>
+      <p class="conf-obs">${escapeHtml(it.observacao || '')}</p>
+    </div>`;
+  }).join('');
+  relatorio.innerHTML = `
+    <div class="conf-resumo"><strong>Resumo geral:</strong> ${resumo}</div>
+    <div class="conf-lista">${htmlItens}</div>
+    <button type="button" class="botao botao-suave" id="conf-copiar">Copiar relatório de revisão</button>
+  `;
+  const btnCopiar = document.getElementById('conf-copiar');
+  if (btnCopiar) btnCopiar.addEventListener('click', () => {
+    const linhas = [];
+    linhas.push('RESUMO GERAL: ' + (resultado.resumo_geral || ''));
+    linhas.push('');
+    for (const it of itens) {
+      linhas.push(`[${String(it.status || '').toUpperCase()}] ${it.criterio || ''}`);
+      linhas.push(it.observacao || '');
+      linhas.push('');
+    }
+    copiaTexto(linhas.join('\n'), btnCopiar);
+  });
+}
+
 // Liga todos os eventos e renderiza o conteúdo inicial.
 function inicializa() {
   renderizaContadores();
@@ -797,6 +915,31 @@ function inicializa() {
   renderizaLinks();
   renderizaTelefones();
   if (typeof inicializaGuias === 'function') inicializaGuias();
+
+  // Conferência de Pareceres
+  const confTexto = document.getElementById('conf-texto-parecer');
+  const confContador = document.getElementById('conf-contador');
+  if (confTexto && confContador) {
+    confTexto.addEventListener('input', () => { confContador.textContent = confTexto.value.length; });
+  }
+  const btnLimparTexto = document.getElementById('conf-limpar-texto');
+  if (btnLimparTexto && confTexto && confContador) {
+    btnLimparTexto.addEventListener('click', () => { confTexto.value = ''; confContador.textContent = '0'; });
+  }
+  const btnLimparTudo = document.getElementById('conf-limpar-tudo');
+  if (btnLimparTudo) btnLimparTudo.addEventListener('click', () => {
+    const t = document.getElementById('conf-texto-parecer');
+    const d = document.getElementById('conf-dados-legis');
+    const n = document.getElementById('conf-num-proposicao');
+    if (t) t.value = '';
+    if (d) d.value = '';
+    if (n) n.value = '';
+    if (confContador) confContador.textContent = '0';
+    const rel = document.getElementById('conf-relatorio');
+    if (rel) { rel.hidden = true; rel.innerHTML = ''; }
+  });
+  const btnExecutar = document.getElementById('conf-executar');
+  if (btnExecutar) btnExecutar.addEventListener('click', executarConferencia);
 
   // Assistente Regimental da DAC
   // Aviso discreto se a chave não estiver configurada
