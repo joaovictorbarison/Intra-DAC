@@ -406,8 +406,32 @@ function obterBaseUnificadaDAC() {
 
 const STOPWORDS_DAC = new Set(['qual','quais','como','para','pelo','pela','pelos','pelas','dos','das','nos','nas','sobre','artigo','regimento','comissao','alesp','uma','umas','uns','que','qual','quem','onde','quando','porque','por','com','sem','mais','menos','entre','sobre','este','esta','esse','essa','isso','isto','aquele','aquela','ser','estar','ter','haver','fazer','deve','dever','pode','podem','sao','sao','nao','sim','muito','muita','muitos','muitas','todo','toda','todos','todas','cada','qualquer','algum','alguma','alguns','algumas','nenhum','nenhuma','outro','outra','outros','outras','mesmo','mesma','mesmos','mesmas','ja','ainda','tambem','tambem','apenas','so','só','pois','porque','embora','enquanto','quando','onde','como','qual','quais']);
 
+function recortarTrechoRelevante(texto, palavrasChave, limiteChars) {
+  if (typeof limiteChars !== 'number') limiteChars = 2000;
+  const t = String(texto == null ? '' : texto);
+  if (t.length <= limiteChars) return t;
+  // cabeçalho inicial: até 250 chars (Artigo X° - ...)
+  const cabecalho = t.slice(0, 250);
+  const corpo = t.slice(250);
+  const palavras = (palavrasChave || []).map(w => String(w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+  // primeira palavra-chave encontrada no corpo
+  let idx = -1;
+  for (const w of palavras) {
+    const pos = corpo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(w);
+    if (pos !== -1 && (idx === -1 || pos < idx)) idx = pos;
+  }
+  if (idx === -1) {
+    // sem palavra-chave: pega início do corpo
+    return cabecalho + corpo.slice(0, Math.max(0, limiteChars - 250));
+  }
+  const janela = 1750;
+  const inicio = Math.max(0, idx - 200);
+  const fim = Math.min(corpo.length, inicio + janela);
+  return cabecalho + corpo.slice(inicio, fim);
+}
+
 function buscarTrechosRelevantes(pergunta, limite) {
-  if (typeof limite !== 'number') limite = 7;
+  if (typeof limite !== 'number') limite = 4;
   const itens = obterBaseUnificadaDAC();
   // detecta número de artigo explícito
   const mArt = String(pergunta || '').match(/art(?:igo)?\.?\s*(\d+(?:-[A-Z])?)/i);
@@ -477,7 +501,11 @@ function obtemChaveGemini() {
 async function consultarGeminiDAC(pergunta, trechos) {
   const chave = obtemChaveGemini();
   if (!chave) throw new Error('Chave da API não configurada. O administrador deve preencher GEMINI_API_KEY em config.js.');
-  const fontes = trechos.map(t => `- [${t.fonte}] ${t.referencia}: ${t.texto}`).join('\n');
+  const palavrasChave = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3);
+  const fontes = trechos.map(t => {
+    const textoRecortado = recortarTrechoRelevante(t.texto, palavrasChave, 2000);
+    return `- [${t.fonte}] ${t.referencia}: ${textoRecortado}`;
+  }).join('\n');
   const prompt = `FONTES RECUPERADAS:\n${fontes}\n\nPERGUNTA DO USUÁRIO:\n${pergunta}`;
   const systemInstruction = `Você é o Assistente Técnico Regimental da Divisão de Apoio às Comissões Permanentes (DAC) da Assembleia Legislativa do Estado de São Paulo (ALESP). Seu público-alvo são os secretários de comissão e servidores da divisão.
 
@@ -488,13 +516,18 @@ async function consultarGeminiDAC(pergunta, trechos) {
 **Fundamentação** (lista citando exatamente a fonte e o artigo/seção)
 **Atenção Prática** (prazos, quórum, exceções de urgência ou cuidados no Legis, se aplicável nas fontes).
 4. PRECEDENTES: Quando houver Questão de Ordem vinculada ao dispositivo consultado, apresente primeiro a regra geral do Regimento Interno ou Constituição Estadual e, logo abaixo, informe como a Presidência interpretou o tema na respectiva Questão de Ordem.`;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${encodeURIComponent(chave)}`;
+
+  const modelos = ['gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+  let modeloUsado = modelos[0];
   let resp;
   let tentativas = 0;
   while (tentativas < 2) {
     tentativas++;
     const ctrl = new AbortController();
     const timeoutId = setTimeout(() => ctrl.abort(), 20000);
+    const modelo = tentativas === 1 ? modelos[0] : modelos[1];
+    modeloUsado = modelo;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${encodeURIComponent(chave)}`;
     try {
       resp = await fetch(url, {
         method: 'POST',
@@ -502,7 +535,7 @@ async function consultarGeminiDAC(pergunta, trechos) {
         body: JSON.stringify({
           system_instruction: { parts: [{ text: systemInstruction }] },
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.1 }
+          generationConfig: { temperature: 0.1, maxOutputTokens: 900 }
         }),
         signal: ctrl.signal
       });
@@ -512,22 +545,21 @@ async function consultarGeminiDAC(pergunta, trechos) {
       throw new Error('Falha de rede ao contatar a API do Gemini. Verifique sua conexão.');
     }
     clearTimeout(timeoutId);
-    if (resp.status === 503 && tentativas < 2) {
-      // aguarda 2s e tenta novamente
-      await new Promise(r => setTimeout(r, 2000));
+    if ((resp.status === 503 || resp.status === 429) && tentativas < 2) {
+      await new Promise(r => setTimeout(r, 1500));
       continue;
     }
     break;
   }
   if (!resp.ok) {
     if (resp.status === 400 || resp.status === 403) throw new Error('Chave da API inválida ou sem permissão. Verifique a chave salva.');
-    if (resp.status === 503) throw new Error('Serviço do Gemini temporariamente indisponível (alta demanda). Tente novamente em instantes.');
+    if (resp.status === 503 || resp.status === 429) throw new Error('Serviço do Gemini temporariamente indisponível (alta demanda). Tente novamente em instantes.');
     throw new Error('Erro na API do Gemini (HTTP ' + resp.status + '). Tente novamente.');
   }
   const dados = await resp.json();
   const texto = dados && dados.candidates && dados.candidates[0] && dados.candidates[0].content && dados.candidates[0].content.parts && dados.candidates[0].content.parts[0] && dados.candidates[0].content.parts[0].text;
   if (!texto) throw new Error('A API não retornou resposta. Tente novamente.');
-  return texto;
+  return { texto, modelo: modeloUsado };
 }
 
 function atualizaStatusChave() {
@@ -652,9 +684,9 @@ function inicializa() {
         '</span>';
     }
     try {
-      const resposta = await consultarGeminiDAC(pergunta, trechos);
+      const resultado = await consultarGeminiDAC(pergunta, trechos);
       if (carregando) carregando.hidden = true;
-      if (textoEl) textoEl.textContent = resposta;
+      if (textoEl) textoEl.textContent = resultado.texto + '\\n\\nModelo: ' + resultado.modelo;
     } catch (e) {
       if (carregando) carregando.hidden = true;
       if (textoEl) textoEl.textContent = e.message || 'Erro ao consultar.';
