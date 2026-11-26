@@ -404,7 +404,7 @@ function obterBaseUnificadaDAC() {
   return itens;
 }
 
-const STOPWORDS_DAC = new Set(['qual','quais','como','para','pelo','pela','pelos','pelas','dos','das','nos','nas','sobre','artigo','regimento','comissao','alesp','uma','umas','uns','que','qual','quem','onde','quando','porque','por','com','sem','mais','menos','entre','sobre','este','esta','esse','essa','isso','isto','aquele','aquela','ser','estar','ter','haver','fazer','deve','dever','pode','podem','sao','sao','nao','sim','muito','muita','muitos','muitas','todo','toda','todos','todas','cada','qualquer','algum','alguma','alguns','algumas','nenhum','nenhuma','outro','outra','outros','outras','mesmo','mesma','mesmos','mesmas','ja','ainda','tambem','tambem','apenas','so','só','pois','porque','embora','enquanto','quando','onde','como','qual','quais']);
+const STOPWORDS_DAC = new Set(['qual','quais','quantos','quantas','como','para','pelo','pela','pelos','pelas','dos','das','nos','nas','sobre','artigo','regimento','comissao','alesp','deputados','deputado','deputada','uma','umas','uns','que','qual','quem','onde','quando','porque','por','com','sem','mais','menos','entre','sobre','este','esta','esse','essa','isso','isto','aquele','aquela','ser','estar','ter','haver','fazer','deve','dever','pode','podem','sao','sao','nao','sim','muito','muita','muitos','muitas','todo','toda','todos','todas','cada','qualquer','algum','alguma','alguns','algumas','nenhum','nenhuma','outro','outra','outros','outras','mesmo','mesma','mesmos','mesmas','ja','ainda','tambem','tambem','apenas','so','só','pois','porque','embora','enquanto','quando','onde','como','qual','quais']);
 
 function recortarTrechoRelevante(texto, palavrasChave, limiteChars) {
   if (typeof limiteChars !== 'number') limiteChars = 2000;
@@ -437,10 +437,49 @@ function buscarTrechosRelevantes(pergunta, limite) {
   const mArt = String(pergunta || '').match(/art(?:igo)?\.?\s*(\d+(?:-[A-Z])?)/i);
   const artNum = mArt ? mArt[1] : null;
 
-  const palavras = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS_DAC.has(w));
+  const SINONIMOS_DAC = {
+    'deputados': ['membros'],
+    'deputado': ['membro'],
+    'composicao': ['membros', 'quantos'],
+    'quantos': ['membros', 'composicao'],
+    'educacao': ['educacao', 'cultura'],
+    'vista': ['pedido', 'vista'],
+    'quorum': ['quorum', 'maioria', 'membros'],
+    'prazo': ['dias', 'prazo'],
+    'parecer': ['relator', 'voto'],
+    'relator': ['parecer', 'voto']
+  };
+  const palavrasBase = normalizaBuscaDAC(pergunta).split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS_DAC.has(w));
+  // remove palavras que não aparecem em nenhum documento (evita ruído)
+  // (aplicado após expansão de sinônimos, abaixo)
+  const palavrasSet = new Set(palavrasBase);
+  if (/deputad/.test(normalizaBuscaDAC(pergunta))) palavrasSet.add('membros');
+  for (const w of palavrasBase) {
+    if (SINONIMOS_DAC[w]) for (const s of SINONIMOS_DAC[w]) if (s.length >= 3) palavrasSet.add(s);
+  }
+  // remove palavras que não aparecem em nenhum documento
+  const palavrasFiltradas = [...palavrasSet].filter(w => {
+    const wn = normalizaBuscaDAC(w);
+    return itens.some(it => normalizaBuscaDAC((it.texto || '') + ' ' + (it.referencia || '')).includes(wn));
+  });
+  const palavras = palavrasFiltradas.length ? palavrasFiltradas : [...palavrasSet];
+
+  // IDF: palavras raras (ex.: "educação") pesam mais que comuns ("membros").
+  const N = itens.length || 1;
+  const idf = {};
+  for (const w of palavras) {
+    let df = 0;
+    const wn = normalizaBuscaDAC(w);
+    for (const it of itens) {
+      if (normalizaBuscaDAC((it.texto || '') + ' ' + (it.referencia || '')).includes(wn)) df++;
+    }
+    idf[w] = Math.log((N + 1) / (df + 1)) + 1;
+  }
 
   const pontuados = itens.map(item => {
-    const refNorm = normalizaBuscaDAC(item.referencia || '');
+    // referencia: pontua apenas a parte do número do artigo (antes do "—"), evitando falsos positivos do título do capítulo
+    const refRaw = item.referencia || '';
+    const refNorm = normalizaBuscaDAC(refRaw.split('—')[0] || refRaw);
     const texto = item.texto || '';
     // caput: primeiros 220 chars ou até primeiro §/inciso "I -"
     let caput = texto.slice(0, 220);
@@ -457,9 +496,10 @@ function buscarTrechosRelevantes(pergunta, limite) {
       if (refMatch && refMatch[1] === artNum) pontos += 15;
     }
     for (const w of palavras) {
-      if (refNorm.includes(w)) pontos += 5;
-      if (caputNorm.includes(w)) pontos += 3;
-      if (restoNorm.includes(w)) pontos += 1;
+      const peso = idf[w] || 1;
+      if (refNorm.includes(w)) pontos += 5 * peso;
+      if (caputNorm.includes(w)) pontos += 3 * peso;
+      if (restoNorm.includes(w)) pontos += 1 * peso;
     }
     // bônus para Questão de Ordem com >= 2 palavras-chave
     if (item.fonte === 'Questão de Ordem') {
