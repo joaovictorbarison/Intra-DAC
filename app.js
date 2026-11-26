@@ -904,6 +904,78 @@ function renderizaRelatorioConferencia(resultado) {
   });
 }
 
+async function buscarProposicaoLegis() {
+  const input = document.getElementById('conf-num-proposicao');
+  const btn = document.getElementById('conf-buscar-legis');
+  const dadosEl = document.getElementById('conf-dados-legis');
+  const valor = input ? input.value.trim() : '';
+  const m = valor.match(/^([A-Za-z\.]+)\s*(\d+)\s*\/\s*(\d{4})$/);
+  if (!m) {
+    alert('Informe a proposição no formato "PL 407/2026".');
+    return;
+  }
+  const sigla = m[1].toUpperCase().replace(/\./g, '');
+  const numero = m[2];
+  const ano = m[3];
+  const urlDetalhes = `https://legis-api-portal-prd.al.sp.gov.br/processo/detalhes/${sigla}/${ano}/${numero}`;
+  const urlTramitacoes = `https://legis-api-portal-prd.al.sp.gov.br/processo/tramitacoes/${sigla}/${ano}/${numero}`;
+  if (btn) { btn.disabled = true; btn.textContent = 'Buscando...'; }
+  try {
+    console.log('Legis (Conferência) URL detalhes:', urlDetalhes);
+    const respDet = await fetch(urlDetalhes);
+    if (!respDet.ok) throw new Error('Proposição não encontrada (HTTP ' + respDet.status + ').');
+    const detalhes = await respDet.json();
+    console.log('Legis (Conferência) JSON detalhes:', detalhes);
+
+    // busca detalhes principais (com autores preenchidos)
+    let principais = null;
+    if (detalhes && detalhes.idProcesso) {
+      try {
+        const respPrinc = await fetch(`https://legis-api-portal-prd.al.sp.gov.br/processo/detalhes/principais/${detalhes.idProcesso}`);
+        if (respPrinc.ok) {
+          principais = await respPrinc.json();
+          console.log('Legis (Conferência) JSON principais:', principais);
+        }
+      } catch (e) { /* ignora */ }
+    }
+    if (principais) Object.assign(detalhes, principais);
+
+    // tramitações (histórico)
+    let tramitacoes = [];
+    try {
+      console.log('Legis (Conferência) URL tramitações:', urlTramitacoes);
+      const respTram = await fetch(urlTramitacoes);
+      if (respTram.ok) {
+        const dadosTram = await respTram.json();
+        tramitacoes = Array.isArray(dadosTram.content) ? dadosTram.content : (Array.isArray(dadosTram) ? dadosTram : []);
+        console.log('Legis (Conferência) JSON tramitações:', dadosTram);
+      }
+    } catch (e) { /* ignora falha de tramitações */ }
+
+    const autores = Array.isArray(detalhes.autores) ? detalhes.autores.map(a => a && a.nome).filter(Boolean) : [];
+    const autor = autores.length ? autores.join(', ') : (detalhes.txNomeAutores || detalhes.autorPrincipal || 'Não informado');
+    const linhas = [];
+    linhas.push(`Proposição: ${sigla} ${numero}/${ano}`);
+    linhas.push(`Tipo: ${detalhes.tipoProcesso || sigla}`);
+    linhas.push(`Autoria: ${autor}`);
+    linhas.push(`Ementa: ${detalhes.resumo || detalhes.descricao || 'Não informada'}`);
+    linhas.push(`Regime de tramitação: ${detalhes.regimeTramitacao || 'Não informado'}`);
+    linhas.push(`Situação atual: ${(detalhes.etapa || detalhes.ultimaTramitacao || 'Não informada').trim()}`);
+    if (tramitacoes.length) {
+      linhas.push('');
+      linhas.push('Histórico de tramitação:');
+      for (const t of tramitacoes.slice(0, 15)) {
+        linhas.push(`- ${t.data || ''}: ${String(t.descricao || '').replace(/<[^>]+>/g, '')}`);
+      }
+    }
+    if (dadosEl) dadosEl.value = linhas.join('\n');
+  } catch (e) {
+    alert('Não foi possível consultar o Legis: ' + (e.message || 'erro de conexão.'));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Buscar no Legis'; }
+  }
+}
+
 // Liga todos os eventos e renderiza o conteúdo inicial.
 function inicializa() {
   renderizaContadores();
@@ -940,6 +1012,14 @@ function inicializa() {
   });
   const btnExecutar = document.getElementById('conf-executar');
   if (btnExecutar) btnExecutar.addEventListener('click', executarConferencia);
+
+  // Buscar no Legis (Conferência)
+  const btnBuscarLegis = document.getElementById('conf-buscar-legis');
+  const inputNumProp = document.getElementById('conf-num-proposicao');
+  if (btnBuscarLegis) btnBuscarLegis.addEventListener('click', buscarProposicaoLegis);
+  if (inputNumProp) inputNumProp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); buscarProposicaoLegis(); }
+  });
 
   // Assistente Regimental da DAC
   // Aviso discreto se a chave não estiver configurada
