@@ -570,6 +570,14 @@ function buscarTrechosRelevantes(pergunta, limite) {
       }
       if (coincidencias >= 2) pontos += 2;
     }
+    // bônus para composição de comissão: se a pergunta cita uma comissão específica,
+    // prioriza artigos que listam membros/composição dessa comissão (ex.: Art. 30)
+    const comissoesChave = ['educacao','financas','saude','infraestrutura','transportes','desportivos','metropolitanos','cultura'];
+    const comissaoCitada = comissoesChave.find(c => normalizaBuscaDAC(pergunta).includes(c));
+    if (comissaoCitada) {
+      const txtNorm = normalizaBuscaDAC((item.texto || '') + ' ' + (item.referencia || ''));
+      if (txtNorm.includes(comissaoCitada) && /com \d+ membros/.test(txtNorm)) pontos += 15;
+    }
     return { item, pontos };
   }).filter(x => x.pontos > 0)
     .sort((a, b) => b.pontos - a.pontos);
