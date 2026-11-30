@@ -80,7 +80,7 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas', 'conferencia'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas', 'conferencia', 'congresso'];
 
 // Histórico da conversa do Assistente Regimental (sessão atual)
 const historicoChat = [];
@@ -88,6 +88,10 @@ const historicoChat = [];
 // Links de PDF/Sem Papel capturados na Conferência
 let confLinksPdf = [];
 let confPdfsCarregados = [];
+
+// Pauta de Congresso de Comissões
+const PAUTA_ITENS = [];
+let pautaSeq = 0;
 
 // Critérios de conferência de pareceres (editável)
 const CRITERIOS_CHECKLIST_PARECER = [
@@ -1166,6 +1170,520 @@ async function auditarPdfsUtilidade() {
 }
 
 // Liga todos os eventos e renderiza o conteúdo inicial.
+/* ---------- Pauta de Congresso de Comissões ---------- */
+
+function parseProposicaoPauta(valor) {
+  const m = String(valor || '').trim().match(/^([A-Za-z\.]+)\s*(\d+)\s*\/\s*(\d{4})$/);
+  if (!m) return null;
+  return { sigla: m[1].toUpperCase().replace(/\./g, ''), numero: m[2], ano: m[3] };
+}
+
+async function fetchAllPagesPauta(baseUrl) {
+  const itens = [];
+  let page = 0;
+  let last = false;
+  while (!last) {
+    const sep = baseUrl.includes('?') ? '&' : '?';
+    const url = baseUrl + sep + 'page=' + page + '&size=100';
+    const resp = await fetch(url);
+    if (!resp.ok) break;
+    const data = await resp.json();
+    const chunk = Array.isArray(data.content) ? data.content : (Array.isArray(data) ? data : []);
+    itens.push(...chunk);
+    last = data.last === true || chunk.length === 0 || (data.totalPages && page >= data.totalPages - 1);
+    page++;
+    if (page > 200) break;
+  }
+  return itens;
+}
+
+function limparNomeComissaoPauta(nome) {
+  const delibMatch = String(nome || '').match(/(deliberaç[aã]o conclusiva)/i);
+  const delib = delibMatch ? ' (' + delibMatch[1] + ')' : '';
+  let n = String(nome || '').trim();
+  n = n.replace(/\s*\(.*$/g, '').trim();
+  n = n.replace(/,\s*(deliberaç[aã]o|art\.|nos termos).*$/i, '').trim();
+  n = n.replace(/,?\s*Nos termos.*$/i, '').trim();
+  n = n.replace(/\.$/, '').trim();
+  n = n.replace(/,\s*$/, '').trim();
+  return n + delib;
+}
+
+function comissaoPassouPauta(sigla, tramitacoes) {
+  const mapa = mapaSiglasComissoesPauta(tramitacoes || []);
+  let nomeCompletoNorm = null;
+  for (const [nome, sg] of mapa.entries()) {
+    if (sg === sigla) { nomeCompletoNorm = nome; break; }
+  }
+  return (tramitacoes || []).some(t => {
+    const desc = String(t.descricao || '').replace(/<[^>]+>/g, '');
+    const descNorm = normalizarNomeComissaoPauta(desc);
+    const contemSigla = desc.includes(sigla);
+    const contemNome = nomeCompletoNorm ? descNorm.includes(nomeCompletoNorm) : false;
+    if (!contemSigla && !contemNome) return false;
+    return /Publicado o Parecer|Aprovado como parecer|Devolvido/i.test(desc);
+  });
+}
+
+function extrairComissoesPauta(tramitacoes) {
+  const resultados = new Map();
+  const tDist = (tramitacoes || []).find(t => /Distribu[ií]do:/i.test(String(t.descricao || '')));
+  const linhasDist = tDist ? [tDist] : [];
+  for (const t of linhasDist) {
+    const desc = String(t.descricao || '').replace(/<[^>]+>/g, '');
+    const distMatch = desc.match(/Distribu[ií]do:(.+)/i);
+    if (!distMatch) continue;
+    const bloco = distMatch[1];
+    const conclusivoGlobal = /conclusiv/i.test(desc);
+    const re = /([A-Z]{2,})\s*-\s*(Comiss[aã]o .*?)(?=\s+[A-Z]{2,}\s*-\s*Comiss[aã]o|$)/g;
+    let mm, encontrou = false;
+    const segmentos = [];
+    while ((mm = re.exec(bloco)) !== null) {
+      encontrou = true;
+      segmentos.push({ sigla: mm[1], nome: mm[2] });
+    }
+    const ultimoIdx = segmentos.length - 1;
+    segmentos.forEach((seg, idx) => {
+      const temDelib = /deliberaç[aã]o conclusiva/i.test(seg.nome);
+      let label = seg.sigla;
+      if (temDelib || (conclusivoGlobal && idx === ultimoIdx)) {
+        label += ' (deliberação conclusiva)';
+      }
+      resultados.set(seg.sigla, label);
+    });
+    if (!encontrou) {
+      const m = desc.match(/Distribu[ií]do:\s*(Comiss[aã]o .+?)(?=,?\s*Nos termos|\.\s*\(|$)/i);
+      if (m) {
+        const siglaMatch = desc.match(/([A-Z]{2,})\s*:\s*Distribu/i);
+        const sigla = siglaMatch ? siglaMatch[1] : (m[1].match(/([A-Z]{2,})/) || [''])[0];
+        let label = sigla;
+        if (conclusivoGlobal) label += ' (deliberação conclusiva)';
+        resultados.set(sigla, label);
+      }
+    }
+  }
+  for (const t of tramitacoes) {
+    const desc = String(t.descricao || '').replace(/<[^>]+>/g, '');
+    const m = desc.match(/Entrada na (?:Comiss[aã]o )?([A-Z]{2,})/);
+    if (m) {
+      const sigla = m[1].toUpperCase();
+      if (!resultados.has(sigla)) {
+        let label = sigla;
+        resultados.set(sigla, label);
+      }
+    }
+  }
+  return [...resultados.values()];
+}
+
+function normalizarNomeComissaoPauta(nome) {
+  return String(nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function mapaSiglasComissoesPauta(tramitacoes) {
+  const map = new Map();
+  for (const t of (tramitacoes || [])) {
+    const desc = String(t.descricao || '').replace(/<[^>]+>/g, '');
+    const distMatch = desc.match(/Distribu[ií]do:(.+)/i);
+    if (!distMatch) continue;
+    const re = /([A-Z]{2,})\s*-\s*(Comiss[aã]o .*?)(?=\s+[A-Z]{2,}\s*-\s*Comiss[aã]o|$)/g;
+    let mm;
+    while ((mm = re.exec(distMatch[1])) !== null) {
+      const sigla = mm[1];
+      const nome = mm[2].replace(/\s*\(.*$/g, '').replace(/\.$/, '').trim();
+      map.set(normalizarNomeComissaoPauta(nome), sigla);
+    }
+  }
+  return map;
+}
+
+function extrairPareceresPauta(tramitacoes) {
+  const lista = [];
+  const vistos = new Set();
+  const mapa = mapaSiglasComissoesPauta(tramitacoes);
+  for (const t of tramitacoes) {
+    const desc = String(t.descricao || '').replace(/<[^>]+>/g, '');
+    if (!/Publicado o Parecer/i.test(desc)) continue;
+    const cm = desc.match(/Comiss[aã]o .*?(?=,\s*(?:favor[aá]vel|contr[aá]rio|desfavor[aá]vel|propondo|na forma)|\.|:)/i);
+    const nomeCompleto = cm ? cm[0].trim() : '';
+    const sigla = mapa.get(normalizarNomeComissaoPauta(nomeCompleto)) || (nomeCompleto.match(/^(\S+)/) || [''])[0];
+    const rm = desc.match(/(Favor[aá]vel|Contr[aá]rio|Desfavor[aá]vel|Pela inadmissibilidade|Pela prejudicialidade)/i);
+    let resultado = rm ? rm[1].toLowerCase() : '';
+    if (/substitut/i.test(desc)) {
+      if (resultado) resultado += ' com substitutivo';
+      else resultado = 'com substitutivo';
+    } else if (/redaç[aã]o final/i.test(desc)) {
+      if (resultado) resultado += ' (redação final)';
+      else resultado = 'redação final';
+    }
+    if (!resultado) {
+      const rm2 = desc.match(/propondo ([^.]+)/i);
+      resultado = rm2 ? rm2[1].trim().slice(0, 80).toLowerCase() : 'publicado';
+    }
+    const chave = sigla + '|' + resultado;
+    if (vistos.has(chave)) continue;
+    vistos.add(chave);
+    lista.push({ comissao: sigla, resultado: resultado });
+  }
+  return lista;
+}
+
+function limparNomeAutorPauta(nome) {
+  let n = String(nome || '').trim();
+  let prev;
+  do { prev = n; n = n.replace(/^(deputad[oa]s?|do|da|dos|das)\s+/i, '').trim(); } while (n !== prev);
+  return n;
+}
+
+function formatarNomePessoaPauta(nome) {
+  const minusculas = new Set(['de','da','do','dos','das','e','di','du','del']);
+  const palavras = String(nome || '').trim().split(/\s+/);
+  return palavras.map((w, i) => {
+    if (!w) return '';
+    const low = w.toLowerCase();
+    if (i > 0 && minusculas.has(low)) return low;
+    return low.charAt(0).toUpperCase() + low.slice(1);
+  }).join(' ');
+}
+
+function extrairEmendasTramitacao(tramitacoes) {
+  const linhas = (tramitacoes || []).map(t => String(t.descricao || '').replace(/<[^>]+>/g, ''));
+  const alvo = linhas.filter(l => /Publicadas? as? Emendas?/i.test(l) || /Publicada a Emenda/i.test(l));
+  const autores = new Set();
+  let count = 0;
+  for (const l of alvo) {
+    const segs = l.split(/(?=n[°º])/);
+    for (const seg of segs) {
+      const rm = seg.match(/n[°º]s?\s*(\d+)(?:\s*a\s*(\d+))?/);
+      if (!rm) continue;
+      const a = parseInt(rm[1], 10);
+      const b = rm[2] ? parseInt(rm[2], 10) : a;
+      if (!isNaN(a) && !isNaN(b) && b >= a) count += (b - a + 1);
+      const am = seg.match(/de autoria (?:do|da|dos|das) (.+)/i);
+      if (am) {
+        let part = am[1].replace(/\(D\.A\..*$/i, '').replace(/\(D\.O\..*$/i, '').trim();
+        part = part.replace(/^Deputados?\s*/i, '');
+        for (const name of part.split(/,|\se\s/)) {
+          const n = formatarNomePessoaPauta(limparNomeAutorPauta(name));
+          if (n && n.length > 2) autores.add(n);
+        }
+      }
+    }
+  }
+  for (const l of linhas.filter(l => /Publicada a Emenda/i.test(l))) {
+    const m = l.match(/de autoria (?:do|da|dos|das) ([^.]+)/i);
+    if (m) autores.add(formatarNomePessoaPauta(limparNomeAutorPauta(m[1])));
+  }
+  return { count, autores: [...autores] };
+}
+
+async function carregarDadosPauta(sigla, numero, ano) {
+  const urlDetalhes = 'https://legis-api-portal-prd.al.sp.gov.br/processo/detalhes/' + sigla + '/' + ano + '/' + numero;
+  const urlTramitacoes = 'https://legis-api-portal-prd.al.sp.gov.br/processo/tramitacoes/' + sigla + '/' + ano + '/' + numero;
+  const urlDocs = 'https://legis-api-portal-prd.al.sp.gov.br/processo/documentos/' + sigla + '/' + ano + '/' + numero;
+
+  const respDet = await fetch(urlDetalhes);
+  if (!respDet.ok) throw new Error('Proposição não encontrada (HTTP ' + respDet.status + ').');
+  const detalhes = await respDet.json();
+
+  let principais = null;
+  if (detalhes && detalhes.idProcesso) {
+    try {
+      const respPrinc = await fetch('https://legis-api-portal-prd.al.sp.gov.br/processo/detalhes/principais/' + detalhes.idProcesso);
+      if (respPrinc.ok) principais = await respPrinc.json();
+    } catch (e) { /* ignora */ }
+  }
+  if (principais) Object.assign(detalhes, principais);
+
+  const tramitacoes = await fetchAllPagesPauta(urlTramitacoes);
+
+  const autores = Array.isArray(detalhes.autores)
+    ? detalhes.autores.map(a => (a && a.nome) ? { nome: formatarNomePessoaPauta(a.nome), partido: a.partido || '' } : null).filter(Boolean)
+    : [];
+  const autorPrincipal = autores.length ? autores[0].nome : (detalhes.txNomeAutores || detalhes.autorPrincipal || 'Não informado');
+  const autorPartido = autores.length ? (autores[0].partido || '') : '';
+  const coautores = autores.slice(1);
+
+  const urlProcesso = detalhes.urlProcesso
+    ? ('https://www.al.sp.gov.br' + detalhes.urlProcesso)
+    : ('https://www.al.sp.gov.br/processo/' + (detalhes.idProcesso || ''));
+  const regime = detalhes.regimeTramitacao || '';
+  const regimeUrgencia = /urg/i.test(regime) || tramitacoes.some(t => {
+    const d = String(t.descricao || '');
+    return /Alterado o regime de tramita/i.test(d) && /urg/i.test(d);
+  });
+  const regimeTexto = regime || (regimeUrgencia ? 'Urgência' : 'Não informado');
+  const etapa = detalhes.etapa || 'Não informada';
+  const analisesAtuais = Array.isArray(detalhes.analisesAtuais) ? detalhes.analisesAtuais : [];
+  const analisesSiglas = analisesAtuais.map(a => a && a.siglaColegiado).filter(Boolean);
+
+  let comissoes = extrairComissoesPauta(tramitacoes);
+  const pareceres = extrairPareceresPauta(tramitacoes);
+
+  // Emendas via tramitação (rápido, fallback para processos grandes)
+  const emendasTram = extrairEmendasTramitacao(tramitacoes);
+
+  // Documentos (emendas/substitutivos) - busca completa apenas se não for muito grande
+  let emendasCount = emendasTram.count;
+  let substitutivosCount = 0;
+  let autoresEmendas = (emendasTram.autores || []).map(formatarNomePessoaPauta);
+  let parecerLinks = [];
+  let parecerSiglas = [];
+  try {
+    const resp0 = await fetch(urlDocs + '?page=0&size=100');
+    if (resp0.ok) {
+      const data0 = await resp0.json();
+      const totalPages = data0.totalPages || 1;
+      const coletarParecerLinks = (docs) => [...new Set((docs || [])
+        .filter(d => /parecer/i.test(d.tipo || d.descricao || ''))
+        .map(d => d.linkArquivo || d.linkArquivoPDF || d.urlDocumento)
+        .filter(Boolean))];
+      if (totalPages <= 5) {
+        const docs = await fetchAllPagesPauta(urlDocs);
+        const emendasOnly = docs.filter(d => /emenda/i.test(d.tipo || d.descricao || '') && !/substitut/i.test(d.tipo || d.descricao || ''));
+        const substitutivos = docs.filter(d => /substitut/i.test(d.tipo || d.descricao || ''));
+        emendasCount = emendasOnly.length;
+        substitutivosCount = substitutivos.length;
+        autoresEmendas = [...new Set([...emendasOnly, ...substitutivos].flatMap(d =>
+          Array.isArray(d.autores) ? d.autores.map(a => a && a.nome ? formatarNomePessoaPauta(a.nome) : null).filter(Boolean) : []
+        ))];
+        parecerLinks = coletarParecerLinks(docs);
+        parecerSiglas = [...new Set((docs || [])
+          .filter(d => /parecer/i.test(d.tipo || d.descricao || ''))
+          .map(d => (d.autores && d.autores[0] && d.autores[0].nome ? d.autores[0].nome.split(' - ')[0].trim() : ''))
+          .filter(Boolean))];
+      } else {
+        const subs = (data0.content || []).filter(d => /substitut/i.test(d.tipo || d.descricao || ''));
+        substitutivosCount = subs.length;
+        const subsAutores = subs.flatMap(d => Array.isArray(d.autores) ? d.autores.map(a => a && a.nome ? formatarNomePessoaPauta(a.nome) : null).filter(Boolean) : []);
+        if (subsAutores.length) autoresEmendas = [...new Set(autoresEmendas.concat(subsAutores))];
+        parecerLinks = coletarParecerLinks(data0.content || []);
+        parecerSiglas = [...new Set((data0.content || [])
+          .filter(d => /parecer/i.test(d.tipo || d.descricao || ''))
+          .map(d => (d.autores && d.autores[0] && d.autores[0].nome ? d.autores[0].nome.split(' - ')[0].trim() : ''))
+          .filter(Boolean))];
+      }
+    }
+  } catch (e) { /* mantém valores da tramitação */ }
+
+
+  // Marca comissões concluídas (double-check):
+  // 1) parecer publicado (documentos estruturados)
+  // 2) não está em analisesAtuais (análise em curso) e há evidência de conclusão na tramitação
+  comissoes = (comissoes || []).map(c => {
+    const siglaComm = String(c).split(/[\s(]/)[0].trim();
+    if (analisesSiglas.includes(siglaComm)) return c; // ainda em análise -> não OK
+    if (String(c).includes('- OK')) return c;
+    if (parecerSiglas.includes(siglaComm) || comissaoPassouPauta(siglaComm, tramitacoes)) {
+      return String(c) + ' - OK';
+    }
+    return c;
+  });
+
+  return {
+    entrada: sigla + ' ' + numero + '/' + ano,
+    sigla, numero, ano,
+    descricao: detalhes.descricao || (sigla + ' ' + numero + '/' + ano),
+    ementa: detalhes.resumo || detalhes.descricao || '',
+    autor: autorPrincipal,
+    autorPartido: autorPartido,
+    coautores: coautores,
+    regime: regimeTexto,
+    regimeUrgencia: regimeUrgencia,
+    emendasCount: emendasCount,
+    substitutivosCount: substitutivosCount,
+    emendaAutores: autoresEmendas,
+    comissoes: comissoes,
+    pareceres: pareceres,
+    urlProcesso: urlProcesso,
+    parecerLinks: parecerLinks,
+    etapa: etapa,
+    analisesAtuais: analisesAtuais,
+    analisesSiglas: analisesSiglas
+  };
+}
+
+function renderizaPauta() {
+  const tbody = document.getElementById('pauta-tabela-corpo');
+  const vazio = document.getElementById('pauta-vazio');
+  if (!tbody) return;
+  if (!PAUTA_ITENS.length) {
+    tbody.innerHTML = '';
+    if (vazio) vazio.hidden = false;
+    return;
+  }
+  if (vazio) vazio.hidden = true;
+  tbody.innerHTML = PAUTA_ITENS.map((item, idx) => {
+    const autorTxt = item.carregando
+      ? 'Carregando...'
+      : escapeHtml(item.autor || 'Não informado') + (item.autorPartido ? ' (' + escapeHtml(item.autorPartido) + ')' : '');
+    const coaut = (item.coautores && item.coautores.length)
+      ? '<br><small>Coautores: ' + item.coautores.map(c => escapeHtml(c.nome || c) + (c.partido ? ' (' + escapeHtml(c.partido) + ')' : '')).join(', ') + '</small>'
+      : '';
+    const regimeTxt = item.carregando ? '...' : (item.regimeUrgencia ? 'Sim' : 'Não') + (item.regime && item.regime !== 'Não informado' ? ' (' + escapeHtml(item.regime) + ')' : '');
+    let emendasTxt = '...';
+    if (!item.carregando) {
+      const partes = [];
+      if (item.emendasCount) partes.push('Emendas: ' + item.emendasCount);
+      if (item.substitutivosCount) partes.push('Substitutivos: ' + item.substitutivosCount);
+      const temParecerEmenda = (item.pareceres || []).some(p => /emenda/i.test(p.resultado || ''));
+      const temParecerSubs = (item.pareceres || []).some(p => /substitut/i.test(p.resultado || ''));
+      if (!partes.length && !temParecerEmenda && !temParecerSubs) partes.push('Sem emendas de pauta');
+      emendasTxt = partes.join('<br>');
+      const parecerEmendas = (item.pareceres || []).filter(p => /emenda/i.test(p.resultado || ''));
+      const parecerSubs = (item.pareceres || []).filter(p => /substitut/i.test(p.resultado || ''));
+      const linhasEmendas = partes.slice();
+      if (item.emendaAutores && item.emendaAutores.length) {
+        linhasEmendas.push('<small>Autores: ' + item.emendaAutores.map(escapeHtml).join(', ') + '</small>');
+      }
+      if (parecerEmendas.length) linhasEmendas.push('<small>Emenda citada em parecer: ' + parecerEmendas.map(p => escapeHtml(p.comissao)).join(', ') + '</small>');
+      if (parecerSubs.length) linhasEmendas.push('<small>Substitutivo citado em parecer: ' + parecerSubs.map(p => escapeHtml(p.comissao)).join(', ') + '</small>');
+      emendasTxt = linhasEmendas.join('<br>');
+    }
+    const comissoesTxt = item.carregando ? '...' : (item.comissoes && item.comissoes.length ? item.comissoes.map(escapeHtml).join('<br>') : 'Não identificadas');
+    let pareceresTxt = item.carregando ? '...' : (item.pareceres && item.pareceres.length
+      ? item.pareceres.map(p => escapeHtml(p.comissao) + ' - ' + escapeHtml(p.resultado)).join('<br>')
+      : 'Nenhum');
+    if (!item.carregando && item.parecerLinks && item.parecerLinks.length) {
+      pareceresTxt += '<br><small>Documentos: ' + item.parecerLinks.map((u, i) => '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">parecer ' + (i + 1) + '</a>').join(' ') + '</small>';
+    }
+    const erroTxt = item.erro ? '<br><small style="color:#b00">Erro: ' + escapeHtml(item.erro) + '</small>' : '';
+    const linkProp = item.urlProcesso
+      ? '<a href="' + escapeHtml(item.urlProcesso) + '" target="_blank" rel="noopener">' + escapeHtml(item.entrada) + '</a>'
+      : escapeHtml(item.entrada);
+    return '<tr>' +
+      '<td>' + (idx + 1) + '</td>' +
+      '<td><strong>' + linkProp + '</strong>' + (item.carregando ? '' : (item.regime && item.regime !== 'Não informado' ? '<br><small>(' + escapeHtml(item.regime) + ')</small>' : '')) + erroTxt + '</td>' +
+      '<td><small>' + escapeHtml(item.ementa || item.descricao || '') + '</small></td>' +
+      '<td>' + autorTxt + coaut + '</td>' +
+      '<td>' + emendasTxt + '</td>' +
+      '<td>' + (item.carregando ? '...' : escapeHtml(item.etapa || 'Não informada')) + '</td>' +
+      '<td>' + comissoesTxt + '</td>' +
+      '<td>' + pareceresTxt + '</td>' +
+      '<td class="pauta-acoes-celula">' +
+        '<button type="button" class="botao botao-suave" data-acao="cima" data-id="' + item.id + '" title="Mover para cima">↑</button> ' +
+        '<button type="button" class="botao botao-suave" data-acao="baixo" data-id="' + item.id + '" title="Mover para baixo">↓</button> ' +
+        '<button type="button" class="botao botao-suave" data-acao="excluir" data-id="' + item.id + '" title="Excluir">✕</button>' +
+      '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+async function adicionarPauta() {
+  const input = document.getElementById('pauta-input');
+  const status = document.getElementById('pauta-status');
+  const btn = document.getElementById('pauta-adicionar');
+  const parsed = parseProposicaoPauta(input ? input.value : '');
+  if (!parsed) {
+    alert('Informe a proposição no formato "PL 407/2026".');
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = 'Buscando...'; }
+  if (status) status.textContent = 'Consultando o Legis...';
+  const placeholder = { id: ++pautaSeq, entrada: parsed.sigla + ' ' + parsed.numero + '/' + parsed.ano, carregando: true };
+  PAUTA_ITENS.push(placeholder);
+  renderizaPauta();
+  try {
+    const dados = await carregarDadosPauta(parsed.sigla, parsed.numero, parsed.ano);
+    const idx = PAUTA_ITENS.findIndex(x => x.id === placeholder.id);
+    if (idx >= 0) PAUTA_ITENS[idx] = Object.assign({ id: placeholder.id }, dados);
+    if (status) status.textContent = 'Proposição adicionada.';
+  } catch (e) {
+    const idx = PAUTA_ITENS.findIndex(x => x.id === placeholder.id);
+    if (idx >= 0) PAUTA_ITENS[idx] = Object.assign(placeholder, { carregando: false, erro: e.message || 'erro' });
+    if (status) status.textContent = 'Falha ao consultar.';
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Adicionar à pauta'; }
+    renderizaPauta();
+    if (input) input.value = '';
+  }
+}
+
+function imprimirPauta() {
+  const win = window.open('', '_blank');
+  if (!win) return;
+
+  function ordenarComissoesPauta(lista) {
+    const sigla = c => String(c).split(/[\s(]/)[0].trim();
+    return (lista || []).slice().sort((a, b) => {
+      const sa = sigla(a), sb = sigla(b);
+      const rank = x => x === 'CCJR' ? 0 : x === 'CFOP' ? 2 : 1;
+      const ra = rank(sa), rb = rank(sb);
+      if (ra !== rb) return ra - rb;
+      return sa.localeCompare(sb);
+    });
+  }
+
+  // Determina as comissões pendentes (sem "- OK") de um item
+  function pendentes(item) {
+    const lista = [];
+    for (const c of (item.comissoes || [])) {
+      const sigla = String(c).split(/[\s(]/)[0].trim();
+      if (!sigla) continue;
+      if (!/\bOK\b/.test(c)) lista.push(sigla);
+    }
+    return lista;
+  }
+
+  // Monta o texto de emendas de um item
+  function textoEmendas(item) {
+    const partes = [];
+    if (item.emendasCount) partes.push('Emendas: ' + item.emendasCount);
+    if (item.substitutivosCount) partes.push('Substitutivos: ' + item.substitutivosCount);
+    const temParecerEmenda = (item.pareceres || []).some(p => /emenda/i.test(p.resultado || ''));
+    const temParecerSubs = (item.pareceres || []).some(p => /substitut/i.test(p.resultado || ''));
+    if (!partes.length && !temParecerEmenda && !temParecerSubs) partes.push('Sem emendas de pauta');
+    const linhas = partes.slice();
+    if (item.emendaAutores && item.emendaAutores.length) {
+      linhas.push('Autores: ' + item.emendaAutores.join(', '));
+    }
+    const parecerEmendas = (item.pareceres || []).filter(p => /emenda/i.test(p.resultado || ''));
+    const parecerSubs = (item.pareceres || []).filter(p => /substitut/i.test(p.resultado || ''));
+    if (parecerEmendas.length) linhas.push('Emenda citada em parecer: ' + parecerEmendas.map(p => p.comissao).join(', '));
+    if (parecerSubs.length) linhas.push('Substitutivo citado em parecer: ' + parecerSubs.map(p => p.comissao).join(', '));
+    return linhas.join('; ');
+  }
+
+  // Agrupa itens por conjunto de comissões pendentes
+  const grupos = new Map();
+  for (const item of PAUTA_ITENS) {
+    const pens = ordenarComissoesPauta(pendentes(item));
+    const chave = pens.length ? pens.join(', ') : 'Itens já analisados por todas as comissões';
+    if (!grupos.has(chave)) grupos.set(chave, { comissoes: pens.slice(), itens: [] });
+    grupos.get(chave).itens.push(item);
+  }
+
+  let corpo = '';
+  for (const [chave, grupo] of grupos) {
+    const cabecalhoComissoes = grupo.comissoes.length ? grupo.comissoes.join(', ') : '—';
+    const tituloReuniao = grupo.comissoes.length <= 1 ? 'Reunião extraordinária: ' : 'Reunião conjunta: ';
+    corpo += '<h2>' + tituloReuniao + escapeHtml(cabecalhoComissoes) + '</h2>';
+    corpo += '<table><colgroup><col style="width:4%"><col style="width:10%"><col style="width:12%"><col style="width:25%"><col style="width:12%"><col style="width:13%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>Item</th><th>Proposição</th><th>Autor(es)</th><th>Ementa</th><th>Emendas</th><th>Pareceres</th><th>Relator</th><th>Voto</th><th>Decisão</th></tr></thead><tbody>';
+    grupo.itens.forEach((item, idx) => {
+      const autor = escapeHtml(item.autor || '') + (item.autorPartido ? ' (' + escapeHtml(item.autorPartido) + ')' : '') +
+        (item.coautores && item.coautores.length ? '<br><small>Coautores: ' + item.coautores.map(c => escapeHtml(c.nome || c) + (c.partido ? ' (' + escapeHtml(c.partido) + ')' : '')).join(', ') + '</small>' : '');
+      const pareceres = (item.pareceres || []).map(p => p.comissao + ' - ' + p.resultado).join('; ') || 'Nenhum';
+      corpo += '<tr>' +
+        '<td>' + (idx + 1) + '</td>' +
+        '<td>' + escapeHtml(item.entrada) + (item.regime && item.regime !== 'Não informado' ? '<br><small>(' + escapeHtml(item.regime) + ')</small>' : '') + ((item.comissoes || []).some(c => /deliberaç[aã]o conclusiva/i.test(c)) ? '<br><small>(deliberação conclusiva)</small>' : '') + '</td>' +
+        '<td>' + autor + '</td>' +
+        '<td>' + escapeHtml(item.ementa || '') + '</td>' +
+        '<td>' + escapeHtml(textoEmendas(item)) + '</td>' +
+        '<td>' + escapeHtml(pareceres) + '</td>' +
+        '<td></td><td></td><td></td>' +
+      '</tr>';
+    });
+    corpo += '</tbody></table>';
+  }
+
+  win.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Pauta de Congresso de Comissões</title><style>@page{size:landscape;margin:12mm}body{font-family:Arial,sans-serif;margin:0}h1{font-size:16px;margin:0 0 8px}h2{font-size:13px;margin:12px 0 6px}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #999;padding:4px;font-size:9px;vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}th{background:#eee}@media print{button{display:none}}</style></head><body>');
+  win.document.write('<h1>Pauta de Congresso de Comissões</h1>');
+  win.document.write(corpo);
+  win.document.write('</body></html>');
+  win.document.close();
+  setTimeout(() => win.print(), 300);
+}
+
 function inicializa() {
   renderizaContadores();
   renderizaMaisConsultados();
@@ -1337,6 +1855,32 @@ function inicializa() {
   // Ao abrir um resultado da busca, limpa o campo para a aba de destino aparecer limpa.
   el('grupos-resultados').addEventListener('click', e => {
     if (e.target.closest('a[href^="#"]')) el('busca').value = '';
+  });
+
+  // Pauta de Congresso de Comissões
+  const btnAddPauta = document.getElementById('pauta-adicionar');
+  if (btnAddPauta) btnAddPauta.addEventListener('click', adicionarPauta);
+  const inputPauta = document.getElementById('pauta-input');
+  if (inputPauta) inputPauta.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); adicionarPauta(); }
+  });
+  const btnImprimirPauta = document.getElementById('pauta-imprimir');
+  if (btnImprimirPauta) btnImprimirPauta.addEventListener('click', imprimirPauta);
+  const btnLimparPauta = document.getElementById('pauta-limpar');
+  if (btnLimparPauta) btnLimparPauta.addEventListener('click', () => {
+    if (confirm('Limpar toda a pauta?')) { PAUTA_ITENS.length = 0; renderizaPauta(); }
+  });
+  const corpoPauta = document.getElementById('pauta-tabela-corpo');
+  if (corpoPauta) corpoPauta.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-acao]');
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const acao = btn.dataset.acao;
+    const idx = PAUTA_ITENS.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    if (acao === 'excluir') { PAUTA_ITENS.splice(idx, 1); renderizaPauta(); }
+    if (acao === 'cima' && idx > 0) { [PAUTA_ITENS[idx - 1], PAUTA_ITENS[idx]] = [PAUTA_ITENS[idx], PAUTA_ITENS[idx - 1]]; renderizaPauta(); }
+    if (acao === 'baixo' && idx < PAUTA_ITENS.length - 1) { [PAUTA_ITENS[idx], PAUTA_ITENS[idx + 1]] = [PAUTA_ITENS[idx + 1], PAUTA_ITENS[idx]]; renderizaPauta(); }
   });
 
   aplicarRota();

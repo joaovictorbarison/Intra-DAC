@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=45">
   <link rel="stylesheet" href="guia.css">
 </head>
 <body>
@@ -38,6 +38,7 @@
     <button type="button" data-aba="regimento">Manual Regimental</button>
     <button type="button" data-aba="ferramentas">Ferramentas</button>
     <button type="button" data-aba="conferencia">Conferência</button>
+    <button type="button" data-aba="congresso">Pauta de Congresso</button>
     <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
     <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
     <button type="button" data-aba="telefones" data-editavel-texto="aba-telefones">Telefones</button>
@@ -241,33 +242,100 @@
         <p class="lead">Cole o texto do parecer e, opcionalmente, os dados oficiais do Legis para confronto automático. O assistente analisa o texto com base nos critérios do checklist da DAC.</p>
       </div>
 
-      <div class="conferencia-grade">
-        <div class="bloco">
-          <h3>Texto do Parecer (Obrigatório)</h3>
-          <label for="conf-texto-parecer">Cole o texto completo do parecer</label>
-          <textarea id="conf-texto-parecer" rows="12" placeholder="Abra o parecer no Word ou no ALESP Sem Papel, selecione tudo (Ctrl+A), copie (Ctrl+C) e cole aqui (Ctrl+V)..."></textarea>
-          <div class="conferencia-contador"><span id="conf-contador">0</span> caracteres</div>
-          <button type="button" class="botao botao-suave" id="conf-limpar-texto">Limpar texto</button>
+      <!-- Barra de busca unificada do Legis -->
+      <div class="conferencia-busca-topo">
+        <input type="text" id="conf-num-proposicao" placeholder="Ex.: PL 407/2026">
+        <!-- PONTO DE INTEGRACAO FUTURA: API DO LEGIS -->
+        <button type="button" class="botao botao-suave" id="conf-buscar-legis">Buscar no Legis</button>
+        <span id="conf-busca-status" class="assistente-status-chave"></span>
+      </div>
+      <div id="conf-resumo-proposicao" class="conf-resumo-proposicao" hidden></div>
+
+      <!-- Seletor de modo -->
+      <div class="conferencia-modos">
+        <button type="button" class="botao botao-suave modo-ativo" data-modo="parecer">Parecer Geral</button>
+        <button type="button" class="botao botao-suave" data-modo="utilidade">Utilidade Pública (PDF do Processo)</button>
+      </div>
+
+      <!-- Modo: Parecer Geral -->
+      <div id="modo-parecer" class="conferencia-modo">
+        <div class="conferencia-grade">
+          <div class="bloco">
+            <h3>Texto do Parecer (Obrigatório)</h3>
+            <label for="conf-texto-parecer">Cole o texto completo do parecer</label>
+            <textarea id="conf-texto-parecer" rows="12" placeholder="Abra o parecer no Word ou no ALESP Sem Papel, selecione tudo (Ctrl+A), copie (Ctrl+C) e cole aqui (Ctrl+V)..."></textarea>
+            <div class="conferencia-contador"><span id="conf-contador">0</span> caracteres</div>
+            <button type="button" class="botao botao-suave" id="conf-limpar-texto">Limpar texto</button>
+          </div>
+
+          <div class="bloco">
+            <h3>Dados da Proposição para Confronto</h3>
+            <label for="conf-dados-legis">Dados oficiais para confronto (opcional nesta etapa)</label>
+            <textarea id="conf-dados-legis" rows="8" placeholder="Cole aqui a ementa, autoria, regime de tramitação, emendas ou histórico copiados do Legis/SPL para confronto automático..."></textarea>
+          </div>
         </div>
 
-        <div class="bloco">
-          <h3>Dados da Proposição para Confronto</h3>
-          <div class="conferencia-busca">
-            <input type="text" id="conf-num-proposicao" placeholder="Ex.: PL 407/2026">
-            <!-- PONTO DE INTEGRACAO FUTURA: API DO LEGIS -->
-            <button type="button" class="botao botao-suave" id="conf-buscar-legis" disabled title="Integração automática com Legis na próxima etapa">Buscar no Legis</button>
-          </div>
-          <label for="conf-dados-legis">Dados oficiais para confronto (opcional nesta etapa)</label>
-          <textarea id="conf-dados-legis" rows="8" placeholder="Cole aqui a ementa, autoria, regime de tramitação, emendas ou histórico copiados do Legis/SPL para confronto automático..."></textarea>
+        <div class="conferencia-acoes">
+          <button type="button" class="botao" id="conf-executar">Executar conferência</button>
+          <button type="button" class="botao botao-suave" id="conf-limpar-tudo">Limpar tudo</button>
         </div>
       </div>
 
-      <div class="conferencia-acoes">
-        <button type="button" class="botao" id="conf-executar">Executar conferência</button>
-        <button type="button" class="botao botao-suave" id="conf-limpar-tudo">Limpar tudo</button>
+      <!-- Modo: Utilidade Pública (PDF do Processo) -->
+      <div id="modo-utilidade" class="conferencia-modo" hidden>
+        <div class="bloco">
+          <h3>Auditoria da Lei nº 2.574/1980 (Utilidade Pública)</h3>
+          <p class="assistente-aviso">Busque a proposição acima para tentar capturar o PDF do ALESP Sem Papel automaticamente. Se não for possível, arraste e solte o PDF consolidado abaixo.</p>
+          <div id="conf-status-pdf" class="assistente-status-chave"></div>
+          <div id="conf-link-pdf" class="conf-link-pdf"></div>
+          <div id="conf-dropzone" class="conf-dropzone">Arraste e solte o PDF do processo aqui, ou clique para selecionar.</div>
+          <input type="file" id="conf-file-pdf" accept="application/pdf" hidden>
+          <div id="conf-lista-pdfs" class="conf-lista-pdfs"></div>
+          <button type="button" class="botao" id="conf-auditar-pdf">Auditar PDF</button>
+        </div>
       </div>
 
       <div id="conf-relatorio" class="conferencia-relatorio" hidden></div>
+    </section>
+
+    <!-- Aba: Pauta de Congresso de Comissões -->
+    <section id="aba-congresso" aria-labelledby="titulo-congresso" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Montagem de pauta</p>
+        <h2 id="titulo-congresso">Pauta de Congresso de Comissões</h2>
+        <p class="lead">Adicione as proposições (PL, PLC, PR, PDL, PEC) que serão deliberadas em regime de urgência. O sistema consulta o Legis e preenche as informações necessárias para a pauta.</p>
+      </div>
+
+      <div class="pauta-busca-topo">
+        <input type="text" id="pauta-input" placeholder="Ex.: PL 407/2026">
+        <button type="button" class="botao botao-suave" id="pauta-adicionar">Adicionar à pauta</button>
+        <span id="pauta-status" class="assistente-status-chave"></span>
+      </div>
+
+      <div class="pauta-acoes">
+        <button type="button" class="botao" id="pauta-imprimir">Imprimir pauta</button>
+        <button type="button" class="botao botao-suave" id="pauta-limpar">Limpar pauta</button>
+      </div>
+
+      <div class="tabela-rolante pauta-tabela-wrap">
+        <table id="tabela-pauta" class="tabela-pauta">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Proposição</th>
+              <th scope="col">Ementa</th>
+              <th scope="col">Autor(es)</th>
+              <th scope="col">Emendas</th>
+              <th scope="col">Etapa atual</th>
+              <th scope="col">Comissões</th>
+              <th scope="col">Pareceres</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="pauta-tabela-corpo"></tbody>
+        </table>
+      </div>
+      <p id="pauta-vazio" class="sem-reunioes">Nenhuma proposição adicionada à pauta.</p>
     </section>
 
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
@@ -380,6 +448,6 @@
   <script src="base_conhecimento.js" defer></script>
   <!-- Futuros (opcionais): <script src="base_constituicao.js" defer></script> <script src="base_manual.js" defer></script> <script src="base_questoes_ordem.js" defer></script> -->
   <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=45" defer></script>
 </body>
 </html>
