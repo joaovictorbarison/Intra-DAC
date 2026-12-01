@@ -577,7 +577,7 @@ details.manual li { margin-bottom: 6px; }
 .bolha-rotulo { display: block; font-size: 0.75rem; color: var(--texto-2); margin-bottom: 4px; }
 .bolha-texto { white-space: pre-wrap; line-height: 1.5; }
 
-/* ---------- Conferência de Pareceres ---------- */
+/* ---------- Conferï¿½ncia de Pareceres ---------- */
 .conferencia-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 768px) { .conferencia-grade { grid-template-columns: 1fr; } }
 .conferencia-grade textarea { width: 100%; min-height: 260px; }
@@ -599,3 +599,36 @@ details.manual li { margin-bottom: 6px; }
 
 .conf-trecho, .conf-dado { margin: 4px 0 0; font-size: 0.88rem; color: var(--texto-2); }
 .conf-trecho strong, .conf-dado strong { color: var(--texto-1, var(--texto-2)); }
+
+/* ---------- Conferï¿½ncia: modos, busca topo, dropzone ---------- */
+.conferencia-busca-topo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.conferencia-busca-topo input { flex: 1; min-width: 200px; }
+.conferencia-modos { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.conferencia-modos button.modo-ativo { background: var(--destaque, #1f4e79); color: #fff; }
+.conf-link-pdf { margin: 8px 0; font-size: 0.85rem; word-break: break-all; }
+.conf-dropzone { border: 2px dashed var(--linha); border-radius: var(--raio); padding: 20px; text-align: center; color: var(--texto-2); cursor: pointer; margin: 8px 0; }
+.conf-dropzone.arrastando-sobre { border-color: var(--destaque); background: var(--destaque-suave); }
+.conf-lista-pdfs { margin: 8px 0; }
+.conf-pdf-item { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border: 1px solid var(--linha); border-radius: var(--raio); margin-bottom: 4px; font-size: 0.9rem; }
+.conf-texto { white-space: pre-wrap; margin-top: 8px; }
+
+/* ---------- Pauta de Congresso ---------- */
+.pauta-busca-topo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.pauta-busca-topo input { flex: 1; min-width: 220px; }
+.pauta-acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.pauta-tabela-wrap { overflow: visible; }
+.tabela-pauta { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: var(--fonte-texto); table-layout: fixed; }
+.tabela-pauta th, .tabela-pauta td { border: 1px solid var(--linha, #ddd); padding: 4px 6px; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
+.tabela-pauta th { background: var(--destaque-suave, #eef3f8); text-align: left; white-space: nowrap; }
+.tabela-pauta th:nth-child(1) { width: 3%; }
+.tabela-pauta th:nth-child(2) { width: 9%; }
+.tabela-pauta th:nth-child(3) { width: 16%; }
+.tabela-pauta th:nth-child(4) { width: 13%; }
+.tabela-pauta th:nth-child(5) { width: 11%; }
+.tabela-pauta th:nth-child(6) { width: 9%; }
+.tabela-pauta th:nth-child(7) { width: 13%; }
+.tabela-pauta th:nth-child(8) { width: 13%; }
+.tabela-pauta th:nth-child(9) { width: 13%; }
+.tabela-pauta td small { color: var(--texto-2, #555); }
+.pauta-acoes-celula { white-space: normal; }
+.pauta-acoes-celula button { margin: 0 2px 4px 0; padding: 2px 4px; font-size: 0.75rem; }
