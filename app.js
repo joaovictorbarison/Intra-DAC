@@ -259,6 +259,36 @@ function normalizaReuniao(r) {
   };
 }
 
+function dataMidnightReuniao(r) {
+  if (!r.data) return Number.POSITIVE_INFINITY;
+  const parts = String(r.data).split('/');
+  if (parts.length < 3) return Number.POSITIVE_INFINITY;
+  const d = parseInt(parts[0], 10);
+  const m = parseInt(parts[1], 10);
+  const y = parseInt(parts[2], 10);
+  if (!d || !m || !y) return Number.POSITIVE_INFINITY;
+  return new Date(y, m - 1, d).getTime();
+}
+
+function horarioMinutosReuniao(r) {
+  if (!r.horario) return 0;
+  const t = String(r.horario).split(':');
+  return (parseInt(t[0], 10) || 0) * 60 + (parseInt(t[1], 10) || 0);
+}
+
+function sortReunioesConvocadas(lista) {
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const hojeMs = hoje.getTime();
+  return (lista || []).slice().sort((a, b) => {
+    const da = dataMidnightReuniao(a);
+    const db = dataMidnightReuniao(b);
+    const distA = Math.abs(da - hojeMs);
+    const distB = Math.abs(db - hojeMs);
+    if (distA !== distB) return distA - distB;
+    return horarioMinutosReuniao(a) - horarioMinutosReuniao(b);
+  });
+}
+
 // Desenha o bloco: 'carregando', 'erro', lista vazia (sem reuniões) ou os cards.
 function renderizaReunioesConvocadas(lista, estado) {
   const alvo = el('reunioes-convocadas');
@@ -277,7 +307,7 @@ function renderizaReunioesConvocadas(lista, estado) {
     return;
   }
 
-  alvo.innerHTML = lista.map(r => {
+  alvo.innerHTML = sortReunioesConvocadas(lista).map(r => {
     const partes = [];
     if (r.dia || r.data) partes.push(`${r.dia ? r.dia + ', ' : ''}${r.data}`.trim());
     if (r.horario) partes.push(`às ${r.horario}`);
@@ -1625,6 +1655,20 @@ function imprimirPauta() {
     return lista;
   }
 
+  function ordenarProposicoesPauta(itens) {
+    return (itens || []).slice().sort((a, b) => {
+      const sa = String(a.sigla || '').toUpperCase();
+      const sb = String(b.sigla || '').toUpperCase();
+      if (sa !== sb) return sa.localeCompare(sb);
+      const aa = parseInt(a.ano, 10) || 0;
+      const ab = parseInt(b.ano, 10) || 0;
+      if (aa !== ab) return aa - ab;
+      const na = parseInt(a.numero, 10) || 0;
+      const nb = parseInt(b.numero, 10) || 0;
+      return na - nb;
+    });
+  }
+
   // Monta o texto de emendas de um item
   function textoEmendas(item) {
     const partes = [];
@@ -1654,12 +1698,19 @@ function imprimirPauta() {
   }
 
   let corpo = '';
-  for (const [chave, grupo] of grupos) {
+  const gruposOrdenados = [...grupos.values()].sort((a, b) => {
+    const na = a.comissoes.length, nb = b.comissoes.length;
+    if (na !== nb) return nb - na; // 4, 3, 2, 1
+    if (na === 0) return 0;
+    const merito = g => (g.comissoes.find(s => s !== 'CCJR' && s !== 'CFOP') || g.comissoes[0] || '').toLowerCase();
+    return merito(a).localeCompare(merito(b));
+  });
+  for (const grupo of gruposOrdenados) {
     const cabecalhoComissoes = grupo.comissoes.length ? grupo.comissoes.join(', ') : '—';
     const tituloReuniao = grupo.comissoes.length <= 1 ? 'Reunião extraordinária: ' : 'Reunião conjunta: ';
     corpo += '<h2>' + tituloReuniao + escapeHtml(cabecalhoComissoes) + '</h2>';
     corpo += '<table><colgroup><col style="width:4%"><col style="width:10%"><col style="width:12%"><col style="width:25%"><col style="width:12%"><col style="width:13%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>Item</th><th>Proposição</th><th>Autor(es)</th><th>Ementa</th><th>Emendas</th><th>Pareceres</th><th>Relator</th><th>Voto</th><th>Decisão</th></tr></thead><tbody>';
-    grupo.itens.forEach((item, idx) => {
+    ordenarProposicoesPauta(grupo.itens).forEach((item, idx) => {
       const autor = escapeHtml(item.autor || '') + (item.autorPartido ? ' (' + escapeHtml(item.autorPartido) + ')' : '') +
         (item.coautores && item.coautores.length ? '<br><small>Coautores: ' + item.coautores.map(c => escapeHtml(c.nome || c) + (c.partido ? ' (' + escapeHtml(c.partido) + ')' : '')).join(', ') + '</small>' : '');
       const pareceres = (item.pareceres || []).map(p => p.comissao + ' - ' + p.resultado).join('; ') || 'Nenhum';
