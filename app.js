@@ -80,7 +80,7 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas', 'conferencia', 'congresso'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'manuais', 'despachos', 'links', 'telefones', 'congresso'];
 
 // Histórico da conversa do Assistente Regimental (sessão atual)
 const historicoChat = [];
