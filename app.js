@@ -1688,6 +1688,39 @@ function exportarPauta() {
   URL.revokeObjectURL(url);
 }
 
+async function atualizarPautaDoLegis() {
+  const itensValidos = PAUTA_ITENS.filter(i => !i.carregando && !i.erro && i.sigla && i.numero && i.ano);
+  if (!itensValidos.length) {
+    alert('Não há itens válidos para atualizar.');
+    return;
+  }
+  const btn = document.getElementById('pauta-atualizar-legis');
+  const status = document.getElementById('pauta-status');
+  if (btn) { btn.disabled = true; btn.textContent = 'Atualizando...'; }
+  let atualizados = 0;
+  let falhados = 0;
+  for (let i = 0; i < itensValidos.length; i++) {
+    const item = itensValidos[i];
+    if (status) status.textContent = 'Atualizando ' + item.entrada + ' (' + (i + 1) + '/' + itensValidos.length + ')...';
+    try {
+      const dados = await carregarDadosPauta(item.sigla, item.numero, item.ano);
+      const idx = PAUTA_ITENS.findIndex(x => x.id === item.id);
+      if (idx >= 0) {
+        PAUTA_ITENS[idx] = Object.assign({ id: item.id }, dados);
+        atualizados++;
+      }
+    } catch (e) {
+      falhados++;
+    }
+    renderizaPauta();
+  }
+  if (btn) { btn.disabled = false; btn.textContent = 'Atualizar do Legis'; }
+  let msg = atualizados + ' item(ns) atualizado(s)';
+  if (falhados) msg += ', ' + falhados + ' falhou(ram)';
+  if (status) status.textContent = msg + '.';
+  alert(msg + '.');
+}
+
 function importarPauta(arquivo) {
   const leitor = new FileReader();
   leitor.onload = (e) => {
@@ -2015,6 +2048,8 @@ function inicializa() {
   });
   const btnSalvarPauta = document.getElementById('pauta-salvar');
   if (btnSalvarPauta) btnSalvarPauta.addEventListener('click', exportarPauta);
+  const btnAtualizarLegis = document.getElementById('pauta-atualizar-legis');
+  if (btnAtualizarLegis) btnAtualizarLegis.addEventListener('click', atualizarPautaDoLegis);
   const btnImportarPauta = document.getElementById('pauta-importar');
   const inputImportarPauta = document.getElementById('pauta-importar-arquivo');
   if (btnImportarPauta && inputImportarPauta) {
