@@ -424,10 +424,13 @@ function listaDespachos() {
 function renderizaDespachos() {
   const select = elGuia('despacho-modelo');
   if (!select) return;
+  const modeloAnterior = select.value;
   select.innerHTML = listaDespachos().map(m =>
     `<option value="${escHtml(m.id)}" ${m.id === estadoDespachos.modelo ? 'selected' : ''}>${escHtml(m.titulo)}</option>`
   ).join('');
-  atualizaDespachos();
+  // Ao voltar para a aba, preserva o texto que o usuário editou à mão.
+  const preview = elGuia('despacho-preview-texto');
+  if (!preview || !preview.value || modeloAnterior !== estadoDespachos.modelo) atualizaDespachos();
 }
 
 function modeloAtual() {
@@ -446,7 +449,7 @@ function atualizaDespachos() {
   if (quando) quando.textContent = modelo.quando || '';
   const texto = preencheModelo(modelo.texto, estadoDespachos.valores);
   const preview = elGuia('despacho-preview-texto');
-  if (preview) preview.textContent = texto;
+  if (preview) preview.value = texto;
   salvaEstado(CHAVE_DESPACHOS, estadoDespachos);
 }
 
@@ -540,7 +543,7 @@ function ligaEventosDespachos() {
   const copiar = elGuia('despacho-copiar');
   if (copiar) copiar.addEventListener('click', () => {
     const preview = elGuia('despacho-preview-texto');
-    copiaTextoGuia(preview ? preview.textContent : '', copiar);
+    copiaTextoGuia(preview ? preview.value : '', copiar);
   });
   const limpar = elGuia('despacho-limpar');
   if (limpar) limpar.addEventListener('click', () => {
