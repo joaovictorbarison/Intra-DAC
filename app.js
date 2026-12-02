@@ -1870,7 +1870,14 @@ function inicializa() {
   if (typeof inicializaRegimento === 'function') inicializaRegimento();
   renderizaLinks();
   renderizaTelefones();
-  if (typeof inicializaGuias === 'function') inicializaGuias();
+  // Os guias são opcionais: uma falha neles não pode derrubar a navegação.
+  if (typeof inicializaGuias === 'function') {
+    try {
+      inicializaGuias();
+    } catch (erro) {
+      console.error('Falha ao inicializar os guias:', erro);
+    }
+  }
 
   // Conferência de Pareceres
   const confTexto = document.getElementById('conf-texto-parecer');

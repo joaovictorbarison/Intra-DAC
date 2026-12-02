@@ -258,6 +258,8 @@ function renderizaReferenciasChecklist() {
 /* ---------- Manual: renderização ---------- */
 
 function renderizaManual() {
+  // A página do manual pode não existir em versões enxutas do site.
+  if (!elGuia('manual-partes')) return;
   const partes = filtraProcedimentos(MANUAL_SECRETARIO.partes, estadoManual.termo, estadoManual.mostrarSpl);
   const total = partes.reduce((n, p) => n + p.procedimentos.length, 0);
   const resultado = elGuia('manual-resultado-busca');
