@@ -1599,34 +1599,42 @@ function renderizaPauta() {
   }).join('');
 }
 
+function parseProposicoesPautaMultiplas(valor) {
+  const matches = String(valor || '').match(/[A-Za-z\.]+\s*\d+\s*\/\s*\d{4}/g) || [];
+  return matches.map(m => parseProposicaoPauta(m)).filter(Boolean);
+}
+
 async function adicionarPauta() {
   const input = document.getElementById('pauta-input');
   const status = document.getElementById('pauta-status');
   const btn = document.getElementById('pauta-adicionar');
-  const parsed = parseProposicaoPauta(input ? input.value : '');
-  if (!parsed) {
-    alert('Informe a proposição no formato "PL 407/2026".');
+  const lista = parseProposicoesPautaMultiplas(input ? input.value : '');
+  if (!lista.length) {
+    alert('Informe a proposição no formato "PL 407/2026". Pode incluir várias separadas por espaço.');
     return;
   }
   if (btn) { btn.disabled = true; btn.textContent = 'Buscando...'; }
-  if (status) status.textContent = 'Consultando o Legis...';
-  const placeholder = { id: ++pautaSeq, entrada: parsed.sigla + ' ' + parsed.numero + '/' + parsed.ano, carregando: true };
-  PAUTA_ITENS.push(placeholder);
-  renderizaPauta();
-  try {
-    const dados = await carregarDadosPauta(parsed.sigla, parsed.numero, parsed.ano);
-    const idx = PAUTA_ITENS.findIndex(x => x.id === placeholder.id);
-    if (idx >= 0) PAUTA_ITENS[idx] = Object.assign({ id: placeholder.id }, dados);
-    if (status) status.textContent = 'Proposição adicionada.';
-  } catch (e) {
-    const idx = PAUTA_ITENS.findIndex(x => x.id === placeholder.id);
-    if (idx >= 0) PAUTA_ITENS[idx] = Object.assign(placeholder, { carregando: false, erro: e.message || 'erro' });
-    if (status) status.textContent = 'Falha ao consultar.';
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = 'Adicionar à pauta'; }
+  let concluidas = 0;
+  for (let i = 0; i < lista.length; i++) {
+    const parsed = lista[i];
+    if (status) status.textContent = 'Consultando o Legis (' + (i + 1) + '/' + lista.length + ')...';
+    const placeholder = { id: ++pautaSeq, entrada: parsed.sigla + ' ' + parsed.numero + '/' + parsed.ano, carregando: true };
+    PAUTA_ITENS.push(placeholder);
     renderizaPauta();
-    if (input) input.value = '';
+    try {
+      const dados = await carregarDadosPauta(parsed.sigla, parsed.numero, parsed.ano);
+      const idx = PAUTA_ITENS.findIndex(x => x.id === placeholder.id);
+      if (idx >= 0) PAUTA_ITENS[idx] = Object.assign({ id: placeholder.id }, dados);
+      concluidas++;
+    } catch (e) {
+      const idx = PAUTA_ITENS.findIndex(x => x.id === placeholder.id);
+      if (idx >= 0) PAUTA_ITENS[idx] = Object.assign(placeholder, { carregando: false, erro: e.message || 'erro' });
+    }
+    renderizaPauta();
   }
+  if (status) status.textContent = concluidas + ' proposição(ões) adicionada(s).';
+  if (btn) { btn.disabled = false; btn.textContent = 'Adicionar à pauta'; }
+  if (input) input.value = '';
 }
 
 function imprimirPauta() {
