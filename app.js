@@ -147,6 +147,7 @@ function aplicarRota() {
   if (campoBusca) campoBusca.value = '';
   trocaAba(nome);
   if (ancora && typeof irParaAncoraGuia === 'function') irParaAncoraGuia(nome, ancora);
+  if (nome === 'despachos' && typeof renderizaDespachos === 'function') renderizaDespachos();
 }
 
 function renderizaContadores() {
