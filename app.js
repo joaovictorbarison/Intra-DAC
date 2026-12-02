@@ -1618,7 +1618,7 @@ async function adicionarPauta() {
     const jaExiste = PAUTA_ITENS.some(x => !x.carregando && !x.erro &&
       x.sigla === parsed.sigla && x.numero === parsed.numero && x.ano === parsed.ano);
     if (jaExiste) {
-      if (status) status.textContent = parsed.sigla + ' ' + parsed.numero + '/' + parsed.ano + ' já está na pauta.';
+      alert(parsed.sigla + ' ' + parsed.numero + '/' + parsed.ano + ' já está na pauta.');
       continue;
     }
     if (status) status.textContent = 'Consultando o Legis (' + (i + 1) + '/' + lista.length + ')...';
