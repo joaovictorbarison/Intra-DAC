@@ -81,7 +81,7 @@ h1 { font-size: 1.5rem; margin: 0; }
 h2 { font-size: 1.75rem; margin: 8px 0 12px; }
 h3 { font-size: 1.1rem; margin: 0 0 8px; }
 
-.lead { color: var(--texto-2); max-width: 60ch; margin: 0 0 20px; }
+.lead { color: var(--texto-2); margin: 0 0 20px; text-align: justify; width: 100%; }
 
 /* Foco visível no teclado */
 :focus-visible {
@@ -621,14 +621,14 @@ details.manual li { margin-bottom: 6px; }
 .tabela-pauta th, .tabela-pauta td { border: 1px solid var(--linha, #ddd); padding: 4px 6px; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
 .tabela-pauta th { background: var(--destaque-suave, #eef3f8); text-align: left; white-space: nowrap; }
 .tabela-pauta th:nth-child(1) { width: 3%; }
-.tabela-pauta th:nth-child(2) { width: 9%; }
-.tabela-pauta th:nth-child(3) { width: 16%; }
-.tabela-pauta th:nth-child(4) { width: 13%; }
+.tabela-pauta th:nth-child(2) { width: 10%; }
+.tabela-pauta th:nth-child(3) { width: 19%; }
+.tabela-pauta th:nth-child(4) { width: 14%; }
 .tabela-pauta th:nth-child(5) { width: 11%; }
 .tabela-pauta th:nth-child(6) { width: 9%; }
-.tabela-pauta th:nth-child(7) { width: 13%; }
-.tabela-pauta th:nth-child(8) { width: 13%; }
-.tabela-pauta th:nth-child(9) { width: 13%; }
+.tabela-pauta th:nth-child(7) { width: 14%; }
+.tabela-pauta th:nth-child(8) { width: 14%; }
+.tabela-pauta th:nth-child(9) { width: 6%; }
 .tabela-pauta td small { color: var(--texto-2, #555); }
 .pauta-acoes-celula { white-space: normal; }
 .pauta-acoes-celula button { margin: 0 2px 4px 0; padding: 2px 4px; font-size: 0.75rem; }
