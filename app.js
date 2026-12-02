@@ -1591,8 +1591,6 @@ function renderizaPauta() {
       '<td>' + comissoesTxt + '</td>' +
       '<td>' + pareceresTxt + '</td>' +
       '<td class="pauta-acoes-celula">' +
-        '<button type="button" class="botao botao-suave" data-acao="cima" data-id="' + item.id + '" title="Mover para cima">↑</button> ' +
-        '<button type="button" class="botao botao-suave" data-acao="baixo" data-id="' + item.id + '" title="Mover para baixo">↓</button> ' +
         '<button type="button" class="botao botao-suave" data-acao="excluir" data-id="' + item.id + '" title="Excluir">✕</button>' +
       '</td>' +
     '</tr>';
@@ -1617,6 +1615,12 @@ async function adicionarPauta() {
   let concluidas = 0;
   for (let i = 0; i < lista.length; i++) {
     const parsed = lista[i];
+    const jaExiste = PAUTA_ITENS.some(x => !x.carregando && !x.erro &&
+      x.sigla === parsed.sigla && x.numero === parsed.numero && x.ano === parsed.ano);
+    if (jaExiste) {
+      if (status) status.textContent = parsed.sigla + ' ' + parsed.numero + '/' + parsed.ano + ' já está na pauta.';
+      continue;
+    }
     if (status) status.textContent = 'Consultando o Legis (' + (i + 1) + '/' + lista.length + ')...';
     const placeholder = { id: ++pautaSeq, entrada: parsed.sigla + ' ' + parsed.numero + '/' + parsed.ano, carregando: true };
     PAUTA_ITENS.push(placeholder);
@@ -1673,7 +1677,11 @@ function exportarPauta() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'pauta-congresso-' + new Date().toISOString().slice(0, 16).replace(/:/g, '-') + '.json';
+  const agora = new Date();
+  const dd = String(agora.getDate()).padStart(2, '0');
+  const mm = String(agora.getMonth() + 1).padStart(2, '0');
+  const aaaa = agora.getFullYear();
+  a.download = 'pauta-congresso-' + dd + '-' + mm + '-' + aaaa + '.json';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
