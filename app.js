@@ -1716,7 +1716,7 @@ function imprimirPauta() {
   for (const grupo of gruposOrdenados) {
     const cabecalhoComissoes = grupo.comissoes.length ? grupo.comissoes.join(', ') : '—';
     const tituloReuniao = grupo.comissoes.length <= 1 ? 'Reunião extraordinária: ' : 'Reunião conjunta: ';
-    corpo += '<h2>' + tituloReuniao + escapeHtml(cabecalhoComissoes) + '</h2>';
+    corpo += '<div class="reuniao-bloco"><h2>' + tituloReuniao + escapeHtml(cabecalhoComissoes) + '</h2>';
     corpo += '<table><colgroup><col style="width:4%"><col style="width:10%"><col style="width:12%"><col style="width:25%"><col style="width:12%"><col style="width:13%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>Item</th><th>Proposição</th><th>Autor(es)</th><th>Ementa</th><th>Emendas</th><th>Pareceres</th><th>Relator</th><th>Voto</th><th>Decisão</th></tr></thead><tbody>';
     ordenarProposicoesPauta(grupo.itens).forEach((item, idx) => {
       const autor = escapeHtml(item.autor || '') + (item.autorPartido ? ' (' + escapeHtml(item.autorPartido) + ')' : '') +
@@ -1732,10 +1732,10 @@ function imprimirPauta() {
         '<td></td><td></td><td></td>' +
       '</tr>';
     });
-    corpo += '</tbody></table>';
+    corpo += '</tbody></table></div>';
   }
 
-  win.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Pauta de Congresso de Comissões</title><style>@page{size:landscape;margin:12mm}body{font-family:Arial,sans-serif;margin:0}h1{font-size:16px;margin:0 0 8px}h2{font-size:13px;margin:12px 0 6px}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #999;padding:4px;font-size:9px;vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}th{background:#eee}@media print{button{display:none}}</style></head><body>');
+  win.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Pauta de Congresso de Comissões</title><style>@page{size:landscape;margin:12mm}body{font-family:Arial,sans-serif;margin:0}h1{font-size:16px;margin:0 0 8px}h2{font-size:13px;margin:12px 0 6px}table{width:100%;border-collapse:collapse;table-layout:fixed}tr{page-break-inside:avoid}th,td{border:1px solid #999;padding:4px;font-size:9px;vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}th{background:#eee}.reuniao-bloco{page-break-inside:avoid}@media print{button{display:none}}</style></head><body>');
   win.document.write('<h1>Pauta de Congresso de Comissões</h1>');
   win.document.write(corpo);
   win.document.write('</body></html>');
