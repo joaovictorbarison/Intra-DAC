@@ -1637,6 +1637,82 @@ async function adicionarPauta() {
   if (input) input.value = '';
 }
 
+function exportarPauta() {
+  const itensValidos = PAUTA_ITENS.filter(i => !i.carregando && !i.erro);
+  if (!itensValidos.length) {
+    alert('Não há itens para salvar.');
+    return;
+  }
+  const exportavel = {
+    salvoEm: new Date().toISOString(),
+    versao: 1,
+    itens: itensValidos.map(i => ({
+      entrada: i.entrada,
+      sigla: i.sigla,
+      numero: i.numero,
+      ano: i.ano,
+      descricao: i.descricao || '',
+      ementa: i.ementa || '',
+      autor: i.autor || '',
+      autorPartido: i.autorPartido || '',
+      coautores: i.coautores || [],
+      regime: i.regime || '',
+      regimeUrgencia: i.regimeUrgencia || false,
+      emendasCount: i.emendasCount || 0,
+      substitutivosCount: i.substitutivosCount || 0,
+      emendaAutores: i.emendaAutores || [],
+      comissoes: i.comissoes || [],
+      pareceres: i.pareceres || [],
+      parecerLinks: i.parecerLinks || [],
+      etapa: i.etapa || '',
+      urlProcesso: i.urlProcesso || '',
+      analisesAtuais: i.analisesAtuais || []
+    }))
+  };
+  const blob = new Blob([JSON.stringify(exportavel, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pauta-congresso-' + new Date().toISOString().slice(0, 16).replace(/:/g, '-') + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function importarPauta(arquivo) {
+  const leitor = new FileReader();
+  leitor.onload = (e) => {
+    try {
+      const dados = JSON.parse(e.target.result);
+      if (!dados || (!Array.isArray(dados.itens) && !Array.isArray(dados))) {
+        throw new Error('Formato de arquivo inválido.');
+      }
+      const itens = Array.isArray(dados.itens) ? dados.itens : dados;
+      if (!itens.length) {
+        alert('O arquivo não contém itens.');
+        return;
+      }
+      let substituir = true;
+      if (PAUTA_ITENS.length > 0) {
+        substituir = confirm('Há itens na pauta. Clique em OK para substituir tudo pelo arquivo, ou Cancelar para adicionar aos itens existentes.');
+      }
+      if (substituir) {
+        PAUTA_ITENS.length = 0;
+      }
+      itens.forEach(src => {
+        const novo = Object.assign({ id: ++pautaSeq, carregando: false }, src);
+        PAUTA_ITENS.push(novo);
+      });
+      renderizaPauta();
+    } catch (err) {
+      alert('Falha ao importar: ' + (err.message || 'arquivo inválido'));
+    }
+  };
+  leitor.onerror = () => alert('Não foi possível ler o arquivo.');
+  leitor.readAsText(arquivo);
+}
+
 function imprimirPauta() {
   const win = window.open('', '_blank');
   if (!win) return;
@@ -1929,6 +2005,18 @@ function inicializa() {
   if (btnLimparPauta) btnLimparPauta.addEventListener('click', () => {
     if (confirm('Limpar toda a pauta?')) { PAUTA_ITENS.length = 0; renderizaPauta(); }
   });
+  const btnSalvarPauta = document.getElementById('pauta-salvar');
+  if (btnSalvarPauta) btnSalvarPauta.addEventListener('click', exportarPauta);
+  const btnImportarPauta = document.getElementById('pauta-importar');
+  const inputImportarPauta = document.getElementById('pauta-importar-arquivo');
+  if (btnImportarPauta && inputImportarPauta) {
+    btnImportarPauta.addEventListener('click', () => inputImportarPauta.click());
+    inputImportarPauta.addEventListener('change', (e) => {
+      const arquivo = e.target.files && e.target.files[0];
+      if (arquivo) importarPauta(arquivo);
+      e.target.value = '';
+    });
+  }
   const corpoPauta = document.getElementById('pauta-tabela-corpo');
   if (corpoPauta) corpoPauta.addEventListener('click', e => {
     const btn = e.target.closest('button[data-acao]');
