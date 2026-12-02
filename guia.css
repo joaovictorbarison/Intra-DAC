@@ -396,6 +396,12 @@
 .despacho-preview { display: flex; flex-direction: column; gap: 10px; }
 #despacho-preview-texto {
   margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--texto);
+  resize: vertical;
   white-space: pre-wrap;
   background: var(--destaque-suave);
   border: 1px solid var(--linha);

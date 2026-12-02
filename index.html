@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=45">
-  <link rel="stylesheet" href="guia.css">
+  <link rel="stylesheet" href="style.css?v=48">
+  <link rel="stylesheet" href="guia.css?v=48">
 </head>
 <body>
 
@@ -197,7 +197,7 @@
       <div class="acoes-aba">
         <button type="button" class="botao botao-editar" data-editavel="despachos-editar.html">Editar despachos prontos</button>
       </div>
-      <p class="lead" data-editavel-texto="despachos-lead">Seleção de modelos de despacho para preenchimento rápido. Escolha o modelo, preencha os campos e copie o texto.</p>
+      <p class="lead" data-editavel-texto="despachos-lead">Seleção de modelos de despacho para preenchimento rápido. Escolha o modelo, preencha os campos, complete o texto se necessário e copie.</p>
       <div class="despacho-layout">
         <div class="despacho-form">
           <div class="campo">
@@ -216,13 +216,12 @@
             <label for="despacho-data">Data</label>
             <input type="text" id="despacho-data" data-despacho-campo="data" placeholder="dd/mm/aaaa" autocomplete="off">
           </div>
-          <div class="campo" data-despacho-campo="observacao">
-            <label for="despacho-observacao">Observação</label>
-            <input type="text" id="despacho-observacao" data-despacho-campo="observacao" placeholder="Texto correto do item" autocomplete="off">
-          </div>
         </div>
         <div class="despacho-preview">
-          <pre id="despacho-preview-texto" aria-live="polite"></pre>
+          <div class="campo">
+            <label for="despacho-preview-texto">Texto do despacho (editável)</label>
+            <textarea id="despacho-preview-texto" rows="8" spellcheck="false"></textarea>
+          </div>
           <button type="button" id="despacho-copiar" class="botao">Copiar despacho</button>
           <button type="button" id="despacho-limpar" class="botao botao-suave">Limpar campos</button>
         </div>
@@ -277,10 +276,10 @@
   <!-- Conteúdo dos guias, depois conteúdo geral, depois comportamento -->
   <script src="dados.js" defer></script>
   <script src="dados-checklist.js" defer></script>
-  <script src="dados-manual.js?v=47" defer></script>
-  <script src="guia.js?v=47" defer></script>
+  <script src="dados-manual.js?v=48" defer></script>
+  <script src="guia.js?v=48" defer></script>
   <!-- Futuros (opcionais): <script src="base_constituicao.js" defer></script> <script src="base_manual.js" defer></script> <script src="base_questoes_ordem.js" defer></script> -->
   <script src="config.js" defer></script>
-  <script src="app.js?v=47" defer></script>
+  <script src="app.js?v=48" defer></script>
 </body>
 </html>
