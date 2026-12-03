@@ -80,7 +80,7 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas', 'conferencia', 'congresso'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'passo-a-passo', 'regimento', 'manuais', 'despachos', 'links', 'telefones', 'ferramentas', 'conferencia', 'congresso', 'relatorio'];
 
 // Histórico da conversa do Assistente Regimental (sessão atual)
 const historicoChat = [];
@@ -1876,6 +1876,15 @@ function inicializa() {
       inicializaGuias();
     } catch (erro) {
       console.error('Falha ao inicializar os guias:', erro);
+    }
+  }
+
+  // Relatório anual das comissões (também opcional).
+  if (typeof inicializaRelatorio === 'function') {
+    try {
+      inicializaRelatorio();
+    } catch (erro) {
+      console.error('Falha ao inicializar o Relatório:', erro);
     }
   }
 

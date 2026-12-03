@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=48">
   <link rel="stylesheet" href="guia.css?v=48">
+  <link rel="stylesheet" href="relatorio.css?v=1">
 </head>
 <body>
 
@@ -39,6 +40,7 @@
     <button type="button" data-aba="ferramentas">Ferramentas</button>
     <button type="button" data-aba="conferencia">Conferência</button>
     <button type="button" data-aba="congresso">Pauta de Congresso</button>
+    <button type="button" data-aba="relatorio">Relatório</button>
     <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
     <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
     <button type="button" data-aba="telefones" data-editavel-texto="aba-telefones">Telefones</button>
@@ -342,6 +344,199 @@
       <p id="pauta-vazio" class="sem-reunioes">Nenhuma proposição adicionada à pauta.</p>
     </section>
 
+    <!-- Aba: Relatório anual da comissão -->
+    <section id="aba-relatorio" aria-labelledby="titulo-relatorio" hidden>
+      <div class="guia-cabecalho relatorio-cabecalho">
+        <p class="etiqueta">Controle anual</p>
+        <h2 id="titulo-relatorio">Relatório da Comissão</h2>
+        <p class="lead">Acompanhe remanescentes, entradas, pareceres e o estoque na comissão. O Legis sugere; o secretário confirma. Cada distribuição à comissão conta como uma entrada independente.</p>
+      </div>
+
+      <div class="relatorio-barra">
+        <div class="campo">
+          <label for="rel-comissao">Comissão</label>
+          <select id="rel-comissao"></select>
+        </div>
+        <div class="campo">
+          <label for="rel-ano">Ano</label>
+          <input type="number" id="rel-ano" min="2000" max="2100" step="1" value="2026">
+        </div>
+        <div class="campo">
+          <label for="rel-data-base">Data-base</label>
+          <input type="date" id="rel-data-base" value="2026-02-01">
+        </div>
+      </div>
+
+      <div class="relatorio-acoes">
+        <button type="button" class="botao" id="rel-salvar">Salvar</button>
+        <button type="button" class="botao botao-suave" id="rel-exportar">Exportar JSON</button>
+        <button type="button" class="botao botao-suave" id="rel-importar">Importar JSON</button>
+        <input type="file" id="rel-importar-arquivo" accept=".json" hidden>
+        <button type="button" class="botao botao-suave" id="rel-sincronizar">Sincronizar com o Legis</button>
+        <button type="button" class="botao botao-suave" id="rel-imprimir">Imprimir</button>
+        <button type="button" class="botao botao-suave" id="rel-csv">CSV resumido</button>
+        <button type="button" class="botao botao-suave" id="rel-csv-excecoes">CSV de exceções</button>
+        <button type="button" class="botao botao-suave" id="rel-csv-detalhado">CSV detalhado</button>
+      </div>
+
+      <p id="rel-status" class="relatorio-status" aria-live="polite"></p>
+      <p id="rel-impressao-cabecalho" class="rel-impressao-cabecalho"></p>
+
+      <div id="rel-sync-opcoes" class="relatorio-quadro rel-sync-opcoes" hidden>
+        <div class="relatorio-quadro-topo">
+          <h3>Sincronização assistida</h3>
+          <p>Nada entra no relatório sem sua confirmação. As sugestões aparecem abaixo para aceitar ou rejeitar.</p>
+        </div>
+        <div class="rel-sync-botoes">
+          <button type="button" class="botao botao-suave" id="rel-sync-pareceres">Buscar pareceres das reuniões</button>
+          <button type="button" class="botao botao-suave" id="rel-sync-itens">Conferir tramitações dos itens</button>
+          <button type="button" class="botao botao-suave" id="rel-sync-pendentes">Conferir pendentes no Legis</button>
+        </div>
+        <div class="rel-sync-varredura">
+          <p><strong>Varredura diária de tramitações.</strong> Procura “Entrada na comissão”, redistribuições, redação final e exceções em cada dia útil do período. Pode demorar; use períodos curtos.</p>
+          <div class="rel-sync-datas">
+            <label for="rel-sync-inicio">De <input type="date" id="rel-sync-inicio"></label>
+            <label for="rel-sync-fim">até <input type="date" id="rel-sync-fim"></label>
+            <button type="button" class="botao botao-suave" id="rel-sync-varrer">Varrer período</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="rel-resumo" class="relatorio-resumo" aria-label="Resumo dos quatro quadros"></div>
+      <div id="rel-alertas" class="relatorio-alertas" hidden></div>
+
+      <div class="relatorio-quadro">
+        <div class="relatorio-quadro-topo">
+          <h3>Quadro geral</h3>
+          <p>Clique em um número para ver os lançamentos que o compõem. O quadro “Na comissão” é calculado: remanescentes + entradas − pareceres − exceções.</p>
+        </div>
+        <div class="relatorio-remanescentes-acoes">
+          <button type="button" class="botao botao-suave" id="rel-importar-remanescentes">Copiar quadro 4 do ano anterior</button>
+          <button type="button" class="botao botao-suave" id="rel-fechar-ano">Fechar ano e criar o seguinte</button>
+        </div>
+        <div class="tabela-rolante">
+          <table class="tabela-relatorio" id="tabela-relatorio">
+            <thead>
+              <tr>
+                <th scope="col">Linha</th>
+                <th scope="col">Remanescentes</th>
+                <th scope="col">Entradas</th>
+                <th scope="col">Pareceres</th>
+                <th scope="col">Exceções</th>
+                <th scope="col">Na comissão</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="rel-corpo"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="relatorio-quadro">
+        <div class="relatorio-quadro-topo">
+          <h3>Exceções</h3>
+          <p>Casos que saem do quadro “Na comissão”, com as mesmas linhas do quadro geral. As exceções são descontadas uma única vez.</p>
+        </div>
+        <div class="tabela-rolante">
+          <table class="tabela-relatorio tabela-excecoes" id="tabela-excecoes">
+            <thead>
+              <tr>
+                <th scope="col">Linha</th>
+                <th scope="col">Retirada</th>
+                <th scope="col">Arquivamento</th>
+                <th scope="col">Prazo constitucional</th>
+                <th scope="col">Relator especial</th>
+                <th scope="col">Outros</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody id="rel-excecoes-corpo"></tbody>
+          </table>
+        </div>
+        <div id="rel-excecoes-lista" class="relatorio-lista"></div>
+      </div>
+
+      <div id="rel-painel-sugestoes" class="relatorio-quadro" hidden>
+        <div class="relatorio-quadro-topo">
+          <h3>Sugestões do Legis</h3>
+          <p>Confira a evidência antes de aceitar. Sugestões rejeitadas não voltam nesta sessão.</p>
+        </div>
+        <ul id="rel-sugestoes" class="rel-sugestoes"></ul>
+      </div>
+
+      <div id="rel-detalhe" class="relatorio-quadro rel-detalhe" hidden>
+        <div class="relatorio-quadro-topo">
+          <h3 id="rel-detalhe-titulo">Lançamentos</h3>
+          <button type="button" class="botao botao-suave" id="rel-detalhe-fechar">Fechar</button>
+        </div>
+        <div id="rel-detalhe-corpo"></div>
+      </div>
+
+      <div class="relatorio-quadro">
+        <div class="relatorio-quadro-topo">
+          <h3>Lançamento manual</h3>
+          <p>Use quando o dado não vier do Legis ou quando precisar ajustar um total sem detalhar a proposição.</p>
+        </div>
+        <form id="rel-form-manual" class="rel-form-manual">
+          <div class="campo">
+            <label for="rel-manual-tipo">Tipo</label>
+            <select id="rel-manual-tipo">
+              <option value="entrada">Entrada</option>
+              <option value="parecer">Parecer</option>
+              <option value="excecao">Exceção</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="rel-manual-linha">Linha do relatório</label>
+            <select id="rel-manual-linha"></select>
+          </div>
+          <div class="campo">
+            <label for="rel-manual-data">Data</label>
+            <input type="date" id="rel-manual-data">
+          </div>
+          <div class="campo" id="rel-manual-motivo-campo" hidden>
+            <label for="rel-manual-motivo">Motivo da exceção</label>
+            <select id="rel-manual-motivo"></select>
+          </div>
+          <div class="campo" id="rel-manual-subtipo-campo" hidden>
+            <label for="rel-manual-subtipo">Subtipo do processo</label>
+            <select id="rel-manual-subtipo">
+              <option value="contrato">Contrato</option>
+              <option value="contas">Contas</option>
+              <option value="rgl">RGL</option>
+              <option value="cfc">CFC</option>
+            </select>
+          </div>
+          <div class="campo rel-campo-largo">
+            <label for="rel-manual-obs">Observação</label>
+            <input type="text" id="rel-manual-obs" placeholder="Opcional">
+          </div>
+          <button type="submit" class="botao">Registrar lançamento</button>
+        </form>
+      </div>
+
+      <div class="relatorio-quadro">
+        <div class="relatorio-quadro-topo">
+          <h3>Proposições</h3>
+          <p>Confirme a linha sugerida pelo Legis. A classificação dos PLs usa o regime de deliberação e palavras-chave da ementa.</p>
+        </div>
+        <div class="relatorio-add">
+          <input type="text" id="rel-add-proposicao" placeholder="Ex.: PL 407/2026" autocomplete="off">
+          <button type="button" class="botao" id="rel-add-btn">Adicionar proposição</button>
+          <button type="button" class="botao botao-suave" id="rel-add-lista">Colar lista</button>
+        </div>
+        <div id="rel-itens" class="relatorio-itens"></div>
+      </div>
+
+      <div class="relatorio-quadro">
+        <div class="relatorio-quadro-topo">
+          <h3>Conferência com o Legis</h3>
+          <p>O Legis mostra os processos com análise em curso na comissão. Compare com o quadro “Na comissão” para encontrar diferenças.</p>
+        </div>
+        <div id="rel-conferencia"></div>
+      </div>
+    </section>
+
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
     <section id="aba-manuais" aria-labelledby="titulo-manuais" hidden>
       <h2 id="titulo-manuais" data-editavel-texto="manuais-titulo">Manuais e rotinas</h2>
@@ -451,6 +646,8 @@
   <script src="base_conhecimento.js" defer></script>
   <!-- Futuros (opcionais): <script src="base_constituicao.js" defer></script> <script src="base_manual.js" defer></script> <script src="base_questoes_ordem.js" defer></script> -->
   <script src="config.js" defer></script>
-  <script src="app.js?v=48" defer></script>
+  <script src="dados-relatorio.js?v=1" defer></script>
+  <script src="relatorio.js?v=1" defer></script>
+  <script src="app.js?v=49" defer></script>
 </body>
 </html>
