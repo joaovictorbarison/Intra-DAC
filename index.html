@@ -36,6 +36,7 @@
     <button type="button" data-aba="manuais" data-editavel-texto="aba-manuais">Manuais</button>
     -->
     <button type="button" data-aba="entradas">Entradas</button>
+    <button type="button" data-aba="saidas">Saídas</button>
     <button type="button" data-aba="congresso">Pauta de Congresso</button>
     <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
     <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
@@ -245,6 +246,78 @@
       </details>
     </section>
 
+    <!-- Aba: Saídas nas comissões (dados consolidados pelo script Python) -->
+    <section id="aba-saidas" aria-labelledby="titulo-saidas" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Dados abertos</p>
+        <h2 id="titulo-saidas">Saídas nas comissões</h2>
+        <p class="lead">Quantitativos de saídas por comissão e ano. Conta-se registro que emite parecer favorável, contrário ou outro, resultado conclusivo de aprovação/rejeição, <strong>Aprovado o projeto</strong>, <strong>Aprovado o substitutivo</strong>, <strong>Aprovado o PDL</strong> ou equivalente reconhecido; <strong>Redação Final</strong> fica separada; <strong>Conclusivo (C)</strong> / <strong>não conclusivo (NC)</strong> conta apenas saídas normais. A mesma proposição pode aparecer mais de uma vez no ano.</p>
+      </div>
+
+      <div class="entradas-controles">
+        <div class="campo">
+          <label for="saidas-comissao">Comissão</label>
+          <select id="saidas-comissao"></select>
+        </div>
+        <div class="campo">
+          <label for="saidas-ano">Ano</label>
+          <select id="saidas-ano"></select>
+        </div>
+        <button type="button" class="botao botao-suave" id="saidas-atualizar">Atualizar</button>
+      </div>
+
+      <p id="saidas-status" class="entradas-status" role="status" aria-live="polite"></p>
+
+      <div id="saidas-meta" class="entradas-meta" hidden></div>
+      <div id="saidas-cartoes" class="entradas-cartoes" hidden></div>
+
+      <div id="saidas-quadro" class="entradas-quadro" hidden>
+        <div class="entradas-quadro-topo">
+          <div>
+            <h3 id="saidas-titulo-tabela">Tabela consolidada</h3>
+            <p id="saidas-subtitulo"></p>
+          </div>
+          <div class="entradas-acoes">
+            <a id="saidas-abrir-relatorio" class="botao" href="#" target="_blank" rel="noopener">Abrir detalhamento (HTML)</a>
+            <a id="saidas-baixar-csv" class="botao botao-suave" href="#" download>Baixar CSV</a>
+            <a id="saidas-baixar-resumo" class="botao botao-suave" href="#" download>Baixar CSV-resumo</a>
+          </div>
+        </div>
+        <div class="tabela-rolante">
+          <table id="tabela-saidas" class="tabela-entradas tabela-saidas">
+            <thead>
+              <tr>
+                <th scope="col">Tipo / categoria</th>
+                <th scope="col" class="num">Saídas</th>
+                <th scope="col" class="num">Red. Final</th>
+                <th scope="col" class="num">Total</th>
+                <th scope="col" class="num">Propos.</th>
+                <th scope="col" class="num">Concl.</th>
+                <th scope="col" class="num">Não concl.</th>
+              </tr>
+            </thead>
+            <tbody id="saidas-corpo"></tbody>
+          </table>
+        </div>
+        <p class="entradas-nota">Cada ocorrência reconhecida conta; a mesma proposição pode aparecer mais de uma vez no ano. <strong>Saída</strong> inclui parecer favorável/contrário/outro, resultado conclusivo aprovado/rejeitado, <code>Aprovado o projeto</code>, <code>Aprovado o substitutivo</code>, <code>Aprovado o PDL</code>, formas equivalentes. <strong>Redação Final</strong> fica em coluna própria, fora de C/NC e fora do tipo comum. <strong>Concl.</strong>/<strong>Não concl.</strong> contam apenas saídas normais.</p>
+      </div>
+
+      <div id="saidas-vazio" class="entradas-vazio" hidden></div>
+
+      <details class="entradas-ajuda">
+        <summary>Como os números são calculados e o que foi descartado</summary>
+        <ul>
+          <li>Fonte principal: <code>deliberacoes-comissoes.xml</code>; registros <code>&lt;reuniaoDeliberacao&gt;</code> com <code>deliberacao</code>, <code>dtReuniao</code>, <code>idProcesso</code>, <code>idReuniao</code>, <code>nrOrdem</code>.</li>
+          <li>Comissão: <code>idReuniao</code> → <code>reunioes-comissoes.xml</code> → <code>idComissao</code> → <code>comissoes-permanentes.xml</code>. Tipo, número e ementa: <code>proposituras.xml</code>; <code>Processos</code> fora de proposituras são resolvidos pela API quando possível. Ano: <code>dtReuniao</code>.</li>
+          <li><strong>PL - Outros, Denominação, Utilidade Pública, Datas Comemorativas, Municípios de Interesse Turístico ou Estância Turística</strong>; prioridade Denominação &gt; Utilidade Pública &gt; Datas Comemorativas &gt; Turismo &gt; Outros, por indexador/ementa. Demais tipos: PR, PLC, PEC, PDL, Processos, Moções.</li>
+          <li><strong>C/NC inferido:</strong> C quando o texto normalizado da <code>deliberacao</code> contém <code>conclusiv</code>; demais saídas normais são NC; Redação Final separada.</li>
+          <li><strong>Registros descartados:</strong> no relatório HTML detalhado, lista registros não contados com <code>idReuniao</code>, <code>nrOrdem</code>, <code>idProcesso</code>, data, <code>deliberacao</code>, tipo e motivo. Inclui <code>Aprovada cota</code>, <code>Aprovada a juntada</code>, <code>Aprovado o voto vencido</code>, <code>Ciência do vencedor</code>, <code>Ciência do voto vencedor</code>, <code>Ciência do voto vencido</code>, <code>Ciência do vencido</code>, <code>Não deliberado</code>, <code>Rejeitado o voto</code>, <code>[SEM EFEITO]</code>, outros. <strong><code>Concedida vista</code>, inclusive conjunta, é omitida.</strong></li>
+          <li><strong><code>idReuniao + idComissao + idProcesso</code> identifica saída por comissão; <code>idReuniao + idProcesso</code> é único na fonte; <code>nrOrdem</code> sozinho não é chave única.</strong> Registros com <code>idReuniao</code> sem correspondente em <code>reunioes-comissoes.xml</code> não são contados; quando correspondem a saídas reconhecidas, são registrados em <code>inconsistencias.registros_sem_reuniao</code> no JSON.</li>
+          <li><strong>Reuniões conjuntas:</strong> <code>idReuniao</code> pode ter várias <code>idComissao</code>. A saída conta somente na <code>comissao_atual</code> da proposição; <code>comissoes_reuniao</code> lista comissões vinculadas; <code>comissoes_deliberacao</code> lista comissões citadas. Comissões apenas citadas não recebem contagem extra.</li>
+        </ul>
+      </details>
+    </section>
+
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
     <section id="aba-manuais" aria-labelledby="titulo-manuais" hidden>
       <h2 id="titulo-manuais" data-editavel-texto="manuais-titulo">Manuais e rotinas</h2>
@@ -352,6 +425,7 @@
   <!-- Futuros (opcionais): <script src="base_constituicao.js" defer></script> <script src="base_manual.js" defer></script> <script src="base_questoes_ordem.js" defer></script> -->
   <script src="config.js" defer></script>
   <script src="entradas.js?v=1" defer></script>
-  <script src="app.js?v=49" defer></script>
+  <script src="saidas.js?v=1" defer></script>
+  <script src="app.js?v=50" defer></script>
 </body>
 </html>

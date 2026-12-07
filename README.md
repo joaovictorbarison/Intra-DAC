@@ -196,6 +196,29 @@ Redação Final só é contada na **CCJR**: a última aprovação anterior foi c
 - **Deploy:** os XMLs e CSVs grandes ficam fora do Git, mas o índice, `download_meta.json`, HTMLs `*_relatorio.html` e `entradas_*_novos_criterios.csv` são liberados.
 - **Sem `--relatorio`:** a tabela aparece, mas o botão de detalhamento fica desabilitado.
 
+### Saídas nas comissões (dados abertos)
+
+Aba **Saídas**, no mesmo formato das **Entradas**. A intranet lê `dados_abertos/saidas_comissoes.json`, renderiza tabela consolidada por comissão/ano, cartões, PLs por categoria e demais tipos, metadados e links. Roteamento: `#saidas/SIGLA/ANO`; exemplo `#saidas/CCJR/2026`. **Detalhamento:** relatório HTML `*_saidas_relatorio.html`, incluindo `Registros descartados`, CSV completo `saidas_*`, CSV-resumo `contagem_saidas_*`.
+
+A fonte principal é `deliberacoes-comissoes.xml` dos Dados Abertos da ALESP. Conta-se registro que emite parecer da comissão — favorável, contrário ou outro —, resultado conclusivo de aprovação/rejeição, **Aprovado o projeto**, **Aprovado o substitutivo**, **Aprovado o PDL** ou equivalente reconhecido; a mesma proposição pode aparecer mais de uma vez no ano. Registros não contados são listados no relatório HTML em **Registros descartados**, com `idReuniao`, `nrOrdem`, `idProcesso`, data, `deliberacao`, tipo e motivo; **`Concedida vista` (inclusive conjunta) é omitida**.
+
+```bash
+# 1. Baixa as bases XML necessárias do Portal de Dados Abertos
+python scripts/baixar_dados_abertos.py --only \
+  proposituras,comissoes,reunioes,deliberacoes,palavras_chave,palavras_chave_processo
+
+# 2. Consolida uma comissão/ano; --relatorio gera HTML de detalhamento
+python scripts/conferir_saidas_comissao.py --comissao CCJR --ano 2026 --relatorio
+```
+
+Cada execução atualiza `dados_abertos/saidas_comissoes.json`, por comissão/ano. Gera também CSVs `saidas_*`, `contagem_saidas_*`, `saidas_conclusivo_*`, `saidas_pl_categorias_*`, `saidas_pl_categorias_contagem_*`, `redacoes_finais_*` e, com `--relatorio`, `*_saidas_relatorio.html`.
+
+A comissão vem de `reunioes-comissoes.xml` + `comissoes-permanentes.xml`; tipo/número/ementa vêm de `proposituras.xml`. O ano usado é o de `dtReuniao`. `Processos` fora de `proposituras.xml` são resolvidos pela API pública quando possível. **Redação Final** fica em coluna própria quando `deliberacao` contém `redação final`. **Conclusivo (C)** / **não conclusivo (NC)** são inferidos por `conclusiv` no texto de `deliberacao`; C/NC conta apenas saídas normais, não Redação Final. As categorias de PL reutilizam as regras de Entradas: Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística. Tipos incluídos: PL, PR, PLC, PEC, PDL, Processos e Moções.
+
+**Reuniões conjuntas / atribuição exclusiva:** `reunioes-comissoes.xml` pode ter várias `reuniaoComissao` com o mesmo `idReuniao`, diferentes `idComissao`. A chave lógica da reunião é `idReuniao + idComissao`. `idReuniao + idProcesso` é único na fonte; `idReuniao + idComissao + idProcesso` identifica a saída por comissão (`id_saida`); `id_saida_origem` preserva `idReuniao + idProcesso`. A saída conta **somente em uma comissão**: `comissao_atual`, inferida pela última `Entrada`/`Reentrada` corrente da proposição em `tramitacao.xml`, restrita às comissões vinculadas ao `idReuniao`. Comissões meramente citadas (`comissoes_deliberacao`, por exemplo `Aprovado como parecer da CS, CFOP`) não geram contagem extra; `comissoes_reuniao` lista comissões vinculadas. Em reunião não conjunta, `comissao_atual` é a comissão da reunião. Casos conjuntos sem `comissao_atual` verificável não são atribuídos arbitrariamente. **Exemplo verificado:** PL 50/2024, `idReuniao=1100000081`, reunião `CS + CFOP`, `Entrada na Comissão de Saúde`, `Aprovado como parecer da CS, CFOP...`; saída conta somente em **CS**, não em CFOP.
+
+Registros em `deliberacoes-comissoes.xml` cujo `idReuniao` não tem correspondente em `reunioes-comissoes.xml` **não são contados** por comissão/ano; quando correspondem a saídas reconhecidas, são listados em `saidas_comissoes.json` em `inconsistencias.registros_sem_reuniao`, com `idReuniao`, `idProcesso`, data, `nrOrdem`, `deliberacao` e motivo. No snapshot atual, há **123 registros históricos órfãos** no XML completo em **23 reuniões**; **121** correspondem a saídas reconhecidas e são listados; os outros dois são `Ciência do vencido` e `Concedida vista`, que não contariam mesmo com reunião. São em 2004, 2005, 2007, 2008 e um registro em 2017; **nenhum pertence ao recorte CCJR 2026 verificado**.
+
 ### O que fica salvo no navegador
 
 O protótipo usa o `localStorage` do navegador — nada é enviado para servidor:
@@ -239,7 +262,7 @@ Edite o arquivo `base_conhecimento.js` e acrescente objetos ao array `BASE_CONHE
 ## Verificação rápida (depois de qualquer mudança)
 
 1. Duplo clique no `index.html` — a página abre sem erro no console (F12 no navegador → aba "Console" deve estar limpa).
-2. As abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#despachos`, `#links`, `#telefones` e `#entradas`.
+2. As abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#despachos`, `#links`, `#telefones`, `#entradas` e `#saidas`.
 3. O botão **voltar** do navegador volta para a aba anterior.
 4. A busca funciona com e sem acento (`vista` e `vísta` encontram o mesmo).
 5. O botão **Copiar** da tabela copia o ramal (ou mostra o número no próprio botão, se o navegador bloquear).

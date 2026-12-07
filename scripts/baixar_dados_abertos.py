@@ -11,9 +11,9 @@ Uso:
 Os arquivos sao gravados em dados_abertos/ e, caso o servidor entregue um
 ZIP, o conteudo e extraido automaticamente.
 
-Fontes: proposituras, tramitacao, comissoes, palavras_chave e
-palavras_chave_processo (as duas ultimas sao os indexadores usados no
-detalhamento dos PLs).
+Fontes: proposituras, tramitacao, comissoes, deliberacoes, reunioes,
+palavras_chave e palavras_chave_processo (as duas ultimas sao os indexadores
+usados no detalhamento dos PLs).
 """
 
 from __future__ import annotations
@@ -40,6 +40,11 @@ FONTES = {
     "proposituras": ("proposituras.xml", "Proposituras"),
     "tramitacao": ("tramitacao.xml", "Tramitacoes (base historica completa)"),
     "comissoes": ("comissoes-permanentes.xml", "Comissoes Permanentes, CPIs e CEIs"),
+    "deliberacoes": (
+        "deliberacoes-comissoes.xml",
+        "Deliberacoes das comissoes (saidas)",
+    ),
+    "reunioes": ("reunioes-comissoes.xml", "Reunioes das comissoes"),
     "palavras_chave": ("palavras-chave.xml", "Palavras-chave (indexacao)"),
     "palavras_chave_processo": (
         "palavras-chave-processo.xml",

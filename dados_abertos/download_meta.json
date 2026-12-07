@@ -28,5 +28,17 @@
     "obtido_em": "2026-12-07T11:57:33-03:00",
     "last_modified": "Mon, 07 Dec 2026 10:05:35 GMT",
     "tamanho": 23605547
+  },
+  "deliberacoes-comissoes.xml": {
+    "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/deliberacoes-comissoes.xml",
+    "obtido_em": "2026-12-07T15:57:18-03:00",
+    "last_modified": "Mon, 07 Dec 2026 10:01:34 GMT",
+    "tamanho": 9674049
+  },
+  "reunioes-comissoes.xml": {
+    "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/reunioes-comissoes.xml",
+    "obtido_em": "2026-12-07T15:57:19-03:00",
+    "last_modified": "Mon, 07 Dec 2026 10:08:37 GMT",
+    "tamanho": 2134137
   }
 }

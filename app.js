@@ -80,7 +80,7 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'manuais', 'despachos', 'links', 'telefones', 'congresso', 'entradas'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'manuais', 'despachos', 'links', 'telefones', 'congresso', 'entradas', 'saidas'];
 
 // Histórico da conversa do Assistente Regimental (sessão atual)
 const historicoChat = [];
@@ -150,6 +150,9 @@ function aplicarRota() {
   if (nome === 'despachos' && typeof renderizaDespachos === 'function') renderizaDespachos();
   if (nome === 'entradas' && typeof selecionaEntradasDaRota === 'function') {
     selecionaEntradasDaRota(ancora);
+  }
+  if (nome === 'saidas' && typeof selecionaSaidasDaRota === 'function') {
+    selecionaSaidasDaRota(ancora);
   }
 }
 
@@ -1888,6 +1891,15 @@ function inicializa() {
       inicializaEntradas();
     } catch (erro) {
       console.error('Falha ao inicializar Entradas:', erro);
+    }
+  }
+
+  // Saídas nas comissões (dados consolidados pelo script Python).
+  if (typeof inicializaSaidas === 'function') {
+    try {
+      inicializaSaidas();
+    } catch (erro) {
+      console.error('Falha ao inicializar Saídas:', erro);
     }
   }
 
