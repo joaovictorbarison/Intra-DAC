@@ -1,0 +1,129 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000547086;PL;;199/2024;09/02/2026;1002598114;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000547091;PL;;201/2024;09/02/2026;1002598104;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000629386;PL;;967/2025;10/02/2026;1003100179;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000630411;PL;;1003/2025;10/02/2026;1003108896;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670582;PL;;1298/2025;10/02/2026;1003181728;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000546765;PL;;181/2024;14/04/2026;1002595586;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598334;PL;;84/2025;14/04/2026;1002799974;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000603261;PL;;257/2025;14/04/2026;1002854139;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000629320;PL;;965/2025;14/04/2026;1003100171;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000636855;PL;;1127/2025;14/04/2026;1003126174;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000647292;PL;;1161/2025;14/04/2026;1003136277;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000667588;PL;;1225/2025;14/04/2026;1003158857;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000668238;PL;;1251/2025;14/04/2026;1003166208;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000670583;PL;;1299/2025;14/04/2026;1003181689;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000595729;PL;;884/2024;17/04/2026;1002779625;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000619396;PL;;725/2025;17/04/2026;1003010351;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667892;PL;;1238/2025;22/04/2026;1003165678;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000485295;PL;;143/2023;15/05/2026;1002336295;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000486193;PL;;475/2023;15/05/2026;1002343730;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000486909;PL;;549/2023;15/05/2026;1002354931;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000622515;PL;;856/2025;18/05/2026;1003049336;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000671804;PL;;1343/2025;18/05/2026;1003194570;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676733;PL;;41/2026;19/05/2026;1003240054;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000501690;PL;;1390/2023;25/05/2026;1002477820;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000636964;PL;;1129/2025;25/05/2026;1003126180;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681290;PL;;191/2026;26/05/2026;1003288250;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000683441;PL;;262/2026;26/05/2026;1003310033;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000599941;PL;;149/2025;29/05/2026;1002818517;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000630223;PL;;995/2025;09/11/2026;1100014302;Entrada na CSPAP.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000680227;PL;;160/2026;09/11/2026;1100014301;Entrada na CSPAP.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000680751;PL;;174/2026;09/11/2026;1100014300;Entrada na CSPAP.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000683903;PL;;277/2026;09/11/2026;1100014299;Entrada na CSPAP.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000685247;PL;;310/2026;09/11/2026;1100014298;Entrada na CSPAP.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000698818;PL;;732/2026;10/11/2026;1100014303;Entrada na CSPAP.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CSPAP);CSPAP
+1000686913;PL;;362/2026;13/11/2026;1100014304;Entrada na CSPAP.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000699694;PL;;754/2026;16/11/2026;1100014305;Entrada na CSPAP.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000614472;PLC;;25/2025;17/04/2026;1002970229;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000673521;Moções;;518/2025;10/02/2026;1003236836;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000673756;Moções;;519/2025;10/02/2026;1003240897;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000673759;Moções;;520/2025;10/02/2026;1003236844;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000673940;Moções;;522/2025;10/02/2026;1003236848;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000674916;Moções;;525/2025;10/02/2026;1003236855;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000674928;Moções;;529/2025;10/02/2026;1003236867;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000674992;Moções;;526/2025;10/02/2026;1003236857;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000674993;Moções;;527/2025;10/02/2026;1003236860;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000675887;Moções;;531/2025;10/02/2026;1003236887;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000676386;Moções;;4/2026;12/02/2026;1003239997;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000676570;Moções;;6/2026;12/02/2026;1003240018;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000676572;Moções;;7/2026;12/02/2026;1003240051;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000676701;Moções;;9/2026;12/02/2026;1003240075;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000676705;Moções;;10/2026;12/02/2026;1003240081;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000677456;Moções;;16/2026;24/02/2026;1003251164;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000677643;Moções;;19/2026;25/02/2026;1003253758;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678032;Moções;;22/2026;26/02/2026;1003255509;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678036;Moções;;23/2026;26/02/2026;1003255513;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678320;Moções;;26/2026;02/03/2026;1003258322;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678729;Moções;;33/2026;03/03/2026;1003259582;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678782;Moções;;34/2026;04/03/2026;1003261620;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678787;Moções;;37/2026;04/03/2026;1003261629;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678811;Moções;;38/2026;04/03/2026;1003261631;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678816;Moções;;39/2026;04/03/2026;1003261640;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678822;Moções;;42/2026;04/03/2026;1003261757;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000678824;Moções;;43/2026;04/03/2026;1003261862;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000679302;Moções;;50/2026;06/03/2026;1003265119;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000679674;Moções;;56/2026;11/03/2026;1003270685;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000680722;Moções;;67/2026;19/03/2026;1003282592;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000680783;Moções;;71/2026;19/03/2026;1003282957;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000681086;Moções;;74/2026;20/03/2026;1003287385;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000681400;Moções;;78/2026;23/03/2026;1003288185;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000681471;Moções;;79/2026;24/03/2026;1003289098;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000682022;Moções;;83/2026;26/03/2026;1003293936;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000682110;Moções;;84/2026;27/03/2026;1003296173;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000682435;Moções;;88/2026;30/03/2026;1003300040;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000683928;Moções;;98/2026;09/04/2026;1003312779;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000683936;Moções;;99/2026;09/04/2026;1003312860;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000684729;Moções;;104/2026;15/04/2026;1003320117;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000684744;Moções;;105/2026;15/04/2026;1003320153;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000684755;Moções;;106/2026;15/04/2026;1003320155;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000684819;Moções;;107/2026;15/04/2026;1003320162;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000685027;Moções;;109/2026;16/04/2026;1003321956;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000685936;Moções;;130/2026;28/04/2026;1003336986;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000686424;Moções;;135/2026;29/04/2026;1003341267;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000686675;Moções;;139/2026;04/05/2026;1003345943;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000686698;Moções;;141/2026;04/05/2026;1003345945;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000686811;Moções;;142/2026;04/05/2026;1003345810;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000686817;Moções;;143/2026;04/05/2026;1003345804;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000686864;Moções;;144/2026;05/05/2026;1003346976;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000686885;Moções;;145/2026;05/05/2026;1003346978;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000688822;Moções;;152/2026;15/05/2026;1003361001;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000690237;Moções;;162/2026;26/05/2026;1003373649;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000691046;Moções;;171/2026;01/06/2026;1003381185;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000691292;Moções;;174/2026;01/06/2026;1003381345;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000691295;Moções;;175/2026;01/06/2026;1003381352;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000691422;Moções;;178/2026;02/06/2026;1003383158;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000691468;Moções;;179/2026;03/06/2026;1003384132;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000692285;Moções;;182/2026;08/06/2026;1003385247;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000693490;Moções;;184/2026;10/06/2026;1003387797;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000693883;Moções;;187/2026;10/06/2026;1003387893;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000694103;Moções;;188/2026;11/06/2026;1003389136;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000694344;Moções;;189/2026;15/06/2026;1003390605;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000694610;Moções;;193/2026;17/06/2026;1003392310;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000695034;Moções;;195/2026;22/06/2026;1003400077;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000695127;Moções;;197/2026;23/06/2026;1003402740;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000695128;Moções;;198/2026;23/06/2026;1003402742;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000695344;Moções;;202/2026;26/06/2026;1003409269;Entrada na Comissão de Segurança Pública e Assuntos Penitenciários;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000695617;Moções;;203/2026;03/08/2026;1100000511;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000695625;Moções;;204/2026;03/08/2026;1100000510;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000696544;Moções;;206/2026;03/08/2026;1100000509;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000696552;Moções;;207/2026;03/08/2026;1100000508;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000696874;Moções;;208/2026;03/08/2026;1100000507;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000697363;Moções;;213/2026;03/08/2026;1100000506;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000697713;Moções;;218/2026;03/08/2026;1100000505;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000698226;Moções;;226/2026;03/08/2026;1100000504;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1000698903;Moções;;227/2026;06/08/2026;1100009520;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100002506;Moções;;238/2026;19/08/2026;1100009523;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100002544;Moções;;240/2026;19/08/2026;1100009521;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100002525;Moções;;239/2026;20/08/2026;1100009522;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100002552;Moções;;241/2026;20/08/2026;1100009524;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100004039;Moções;;246/2026;08/09/2026;1100009527;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100004040;Moções;;247/2026;08/09/2026;1100009526;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100004043;Moções;;248/2026;08/09/2026;1100009525;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100004210;Moções;;252/2026;11/09/2026;1100009528;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100004288;Moções;;255/2026;17/09/2026;1100009529;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100004365;Moções;;257/2026;28/09/2026;1100009530;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100004374;Moções;;258/2026;29/09/2026;1100009532;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100004376;Moções;;259/2026;29/09/2026;1100009531;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100005483;Moções;;268/2026;18/11/2026;1100014307;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP
+1100005484;Moções;;269/2026;18/11/2026;1100014306;Entrada na CSPAP.;Entrada;1;;;;C;Moção é sempre conclusiva;CSPAP

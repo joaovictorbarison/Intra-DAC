@@ -12,5 +12,13 @@ graphify-out/.graphify_*.json
 !graphify-out/.graphify_labels.json
 graphify-out/.needs_update
 
-# configuração local com chave de API (não versionar)
+# configuraï¿½ï¿½o local com chave de API (nï¿½o versionar)
 config.js
+
+# Dados abertos da ALESP (arquivos grandes, nao versionar).
+# Excecoes: entregaveis da aba "Entradas" da intranet.
+dados_abertos/*
+!dados_abertos/entradas_comissoes.json
+!dados_abertos/download_meta.json
+!dados_abertos/*_relatorio.html
+!dados_abertos/entradas_*_novos_criterios.csv

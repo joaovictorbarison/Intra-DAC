@@ -1,0 +1,95 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000628068;PL;;938/2025;04/02/2026;1003089094;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000630771;PL;;1016/2025;04/02/2026;1003111008;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000485290;PL;;148/2023;09/02/2026;1002336343;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000537716;PL;;1588/2023;09/02/2026;1002520508;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000601529;PL;;188/2025;10/02/2026;1002836283;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000605358;PL;;377/2025;10/02/2026;1002883143;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000619280;PL;;722/2025;10/02/2026;1003010266;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000626871;PL;;917/2025;10/02/2026;1003078355;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000666320;PL;;1189/2025;10/02/2026;1003143423;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000035467;PL;;206/2017;01/04/2026;1003298456;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000538543;PL;;1649/2023;13/04/2026;1002528288;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000547762;PL;;226/2024;13/04/2026;1002604591;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000555218;PL;;460/2024;13/04/2026;1002654334;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000594969;PL;;851/2024;13/04/2026;1002732429;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000599434;PL;;135/2025;13/04/2026;1002817106;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000604160;PL;;306/2025;13/04/2026;1002865306;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000622153;PL;;844/2025;13/04/2026;1003316909;Reentrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000631336;PL;;1034/2025;13/04/2026;1003114203;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000632091;PL;;1061/2025;13/04/2026;1003116420;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000635353;PL;;1122/2025;14/04/2026;1003125797;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000643153;PL;;1141/2025;14/04/2026;1003132923;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000670638;PL;;1300/2025;14/04/2026;1003181615;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670900;PL;;1306/2025;14/04/2026;1003182711;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000673802;PL;;1387/2025;14/04/2026;1003237180;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000676172;PL;;16/2026;14/04/2026;1003239129;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000676695;PL;;37/2026;14/04/2026;1003240036;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000619388;PL;;724/2025;17/04/2026;1003010325;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621153;PL;;756/2025;17/04/2026;1003023105;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000622679;PL;;863/2025;17/04/2026;1003054368;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000629694;PL;;979/2025;17/04/2026;1003103061;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000647288;PL;;1159/2025;22/04/2026;1003136266;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000668472;PL;;1257/2025;22/04/2026;1003169388;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670930;PL;;1309/2025;22/04/2026;1003182733;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676310;PL;;26/2026;22/04/2026;1003239510;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676737;PL;;44/2026;22/04/2026;1003240066;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677653;PL;;75/2026;22/04/2026;1003253835;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000500169;PL;;1333/2023;15/05/2026;1002470361;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000601843;PL;;197/2025;18/05/2026;1002837739;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000617900;PL;;661/2025;18/05/2026;1002990137;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000657192;PL;;1172/2025;18/05/2026;1003140285;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000672605;PL;;1362/2025;18/05/2026;1003225951;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000673028;PL;;1377/2025;18/05/2026;1003230834;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000676724;PL;;38/2026;19/05/2026;1003240040;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676939;PL;;52/2026;19/05/2026;1003241366;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000677194;PL;;62/2026;19/05/2026;1003247237;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000678287;PL;;93/2026;19/05/2026;1003258504;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000678454;PL;;97/2026;19/05/2026;1003258486;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000597403;PL;;51/2025;25/05/2026;1002788079;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000604007;PL;;296/2025;25/05/2026;1002862176;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000626553;PL;;912/2025;25/05/2026;1003076359;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000627594;PL;;932/2025;25/05/2026;1003086119;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676732;PL;;40/2026;26/05/2026;1003373715;Reentrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000679968;PL;;146/2026;26/05/2026;1003276081;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681550;PL;;204/2026;26/05/2026;1003289508;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000683000;PL;;255/2026;26/05/2026;1003309118;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000559085;PL;;633/2024;29/05/2026;1002673872;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000629696;PL;;981/2025;29/05/2026;1003103089;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000635161;PL;;1115/2025;29/05/2026;1003125161;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000668403;PL;;1255/2025;29/05/2026;1003166235;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670412;PL;;1295/2025;01/06/2026;1003181736;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000485400;PL;;200/2023;06/11/2026;1100010534;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000485559;PL;;313/2023;06/11/2026;1100010533;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000604037;PL;;298/2025;09/11/2026;1100010816;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000621164;PL;;758/2025;09/11/2026;1100010815;Entrada na CTC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000623285;PL;;874/2025;09/11/2026;1100010814;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000626537;PL;;907/2025;09/11/2026;1100010813;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000631196;PL;;1018/2025;09/11/2026;1100010812;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000632078;PL;;1058/2025;09/11/2026;1100010811;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000632420;PL;;1084/2025;09/11/2026;1100010810;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000671522;PL;;1334/2025;09/11/2026;1100010809;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000679673;PL;;130/2026;09/11/2026;1100010808;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000547403;PL;;217/2024;10/11/2026;1100011101;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000608934;PL;;506/2025;10/11/2026;1100011100;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000622465;PL;;850/2025;10/11/2026;1100011099;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000631251;PL;;1025/2025;10/11/2026;1100011098;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000679248;PL;;110/2026;10/11/2026;1100011097;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000686043;PL;;347/2026;10/11/2026;1100011096;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000686165;PL;;351/2026;10/11/2026;1100011095;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000686627;PL;;357/2026;10/11/2026;1100011094;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000690186;PL;;458/2026;10/11/2026;1100011093;Entrada na CTC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000692559;PL;;501/2026;10/11/2026;1100011090;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000694746;PL;;572/2026;10/11/2026;1100011092;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000696944;PL;;639/2026;10/11/2026;1100011091;Entrada na CTC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CTC);CTC
+1000611443;PL;;555/2025;16/11/2026;1100012125;Entrada na CTC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000633033;PL;;1112/2025;16/11/2026;1100012124;Entrada na CTC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685803;PL;;330/2026;16/11/2026;1100012123;Entrada na CTC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000698229;PL;;724/2026;17/11/2026;1100013212;Entrada na CTC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100000380;PDL;;22/2026;06/08/2026;1100001441;Entrada na CTC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000672510;Moções;;511/2025;02/02/2026;1003219501;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;Moção é sempre conclusiva;CTC
+1000671802;Moções;;506/2025;04/02/2026;1003193947;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;Moção é sempre conclusiva;CTC
+1000676739;Moções;;12/2026;12/02/2026;1003240162;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;Moção é sempre conclusiva;CTC
+1000679228;Moções;;48/2026;05/03/2026;1003263885;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;Moção é sempre conclusiva;CTC
+1000691076;Moções;;172/2026;01/06/2026;1003381208;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;Moção é sempre conclusiva;CTC
+1000697045;Moções;;211/2026;07/07/2026;1003416322;Entrada na Comissão de Transportes e Comunicações;Entrada;1;;;;C;Moção é sempre conclusiva;CTC

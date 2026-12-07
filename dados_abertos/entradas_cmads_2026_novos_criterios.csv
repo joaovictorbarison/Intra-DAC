@@ -1,0 +1,49 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000495028;PL;;1170/2023;13/04/2026;1002437886;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000497863;PL;;1243/2023;13/04/2026;1002450173;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000550113;PL;;325/2024;13/04/2026;1002621273;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000628490;PL;;955/2025;13/04/2026;1003092897;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667927;PL;;1241/2025;14/04/2026;1003165705;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667950;PL;;1243/2025;14/04/2026;1003165735;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670421;PL;;1296/2025;14/04/2026;1003369127;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632825;PL;;1097/2025;22/04/2026;1003123177;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000665765;PL;;1175/2025;22/04/2026;1003140313;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667848;PL;;1235/2025;22/04/2026;1003162335;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671211;PL;;1317/2025;22/04/2026;1003187721;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676924;PL;;51/2026;22/04/2026;1003241238;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000495032;PL;;1187/2023;18/05/2026;1002437573;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000548861;PL;;278/2024;18/05/2026;1002613618;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632425;PL;;1085/2025;18/05/2026;1003121016;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000665895;PL;;1181/2025;18/05/2026;1003141367;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667450;PL;;1215/2025;18/05/2026;1003155970;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000669747;PL;;1281/2025;18/05/2026;1003177275;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676155;PL;;4/2026;18/05/2026;1003239395;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CMADS);CMADS
+1000676166;PL;;12/2026;19/05/2026;1003239460;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677196;PL;;60/2026;19/05/2026;1003246997;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000618147;PL;;677/2025;27/05/2026;1002990291;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667418;PL;;1213/2025;27/05/2026;1003155843;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676922;PL;;50/2026;27/05/2026;1003374785;Reentrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000678686;PL;;99/2026;27/05/2026;1003259585;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000678770;PL;;101/2026;27/05/2026;1003261973;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000678823;PL;;104/2026;27/05/2026;1003262005;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000682814;PL;;252/2026;27/05/2026;1003306328;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000684143;PL;;280/2026;27/05/2026;1003314686;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000684570;PL;;296/2026;27/05/2026;1003405377;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685553;PL;;322/2026;27/05/2026;1003330872;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000489300;PL;;838/2023;01/06/2026;1002384091;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000560771;PL;;689/2024;01/06/2026;1002683931;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618714;PL;;708/2025;01/06/2026;1003004238;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000639600;PL;;1135/2025;01/06/2026;1003130077;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000669962;PL;;1286/2025;01/06/2026;1003177350;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676209;PL;;20/2026;01/06/2026;1003239483;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677986;PL;;87/2026;01/06/2026;1003256152;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000678773;PL;;102/2026;01/06/2026;1003261977;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681083;PL;;185/2026;01/06/2026;1003287420;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685536;PL;;319/2026;01/06/2026;1003330884;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100004837;PL;;882/2026;05/11/2026;1100010410;Entrada na CMADS.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000683854;PL;;275/2026;13/11/2026;1100011896;Entrada na CMADS.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000694734;PL;;570/2026;13/11/2026;1100011897;Entrada na CMADS.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100004942;PL;;886/2026;13/11/2026;1100011898;Entrada na CMADS.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677727;Moções;;21/2026;03/03/2026;1003253770;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;C;Moção é sempre conclusiva;CMADS
+1000679303;Moções;;51/2026;12/03/2026;1003265121;Entrada na Comissão de Meio Ambiente e Desenvolvimento Sustentável;Entrada;1;;;;C;Moção é sempre conclusiva;CMADS
+1100004364;Moções;;256/2026;07/10/2026;1100007228;Entrada na CMADS.;Entrada;1;;;;C;Moção é sempre conclusiva;CMADS

@@ -1,0 +1,33 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000629369;PL;;970/2025;11/02/2026;1003100190;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAE);CAE
+1000631244;PL;;1023/2025;11/02/2026;1003114133;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000636852;PL;;1124/2025;11/02/2026;1003126159;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAE);CAE
+1000288308;PL;;1073/2019;07/04/2026;1001518970;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000557108;PL;;536/2024;13/04/2026;1002663038;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000635160;PL;;1114/2025;14/04/2026;1003125149;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000676168;PL;;14/2026;14/04/2026;1003239465;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAE);CAE
+1000631416;PL;;1039/2025;17/04/2026;1003114534;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676273;PL;;24/2026;22/04/2026;1003239499;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680777;PL;;175/2026;22/04/2026;1003283676;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAE);CAE
+1000683885;PL;;276/2026;15/05/2026;1003313153;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAE);CAE
+1000632641;PL;;1089/2025;18/05/2026;1003121696;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618148;PL;;678/2025;29/05/2026;1002990347;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632864;PL;;1103/2025;29/05/2026;1003123230;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000684303;PL;;285/2026;29/05/2026;1003314829;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685441;PL;;314/2026;29/05/2026;1003329325;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAE);CAE
+1000687599;PL;;375/2026;01/06/2026;1003350569;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000599601;PL;;144/2025;16/11/2026;1100012122;Entrada na CAE.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000697700;PL;;674/2026;16/11/2026;1100012121;Entrada na CAE.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000672642;Moções;;513/2025;05/02/2026;1003225939;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000676367;Moções;;3/2026;11/02/2026;1003238572;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000676566;Moções;;5/2026;12/02/2026;1003240002;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000676738;Moções;;11/2026;12/02/2026;1003240144;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000678904;Moções;;44/2026;05/03/2026;1003261924;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000685119;Moções;;110/2026;17/04/2026;1003325420;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000685130;Moções;;113/2026;17/04/2026;1003325496;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000685716;Moções;;121/2026;27/04/2026;1003334591;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000686927;Moções;;147/2026;05/05/2026;1003347002;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000689574;Moções;;156/2026;21/05/2026;1003367712;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000690846;Moções;;170/2026;29/05/2026;1003380358;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1000697942;Moções;;220/2026;20/07/2026;1003426369;Entrada na Comissão de Atividades Econômicas;Entrada;1;;;;C;Moção é sempre conclusiva;CAE
+1100002900;Moções;;243/2026;01/09/2026;1100005718;Entrada na CAE.;Entrada;1;;;;C;Moção é sempre conclusiva;CAE

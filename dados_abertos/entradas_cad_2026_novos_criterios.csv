@@ -1,0 +1,29 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000674175;PL;;1394/2025;15/04/2026;1003236950;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000671752;PL;;1342/2025;29/04/2026;1003194586;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000549461;PL;;298/2024;15/05/2026;1002616767;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598481;PL;;89/2025;15/05/2026;1002805357;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000679479;PL;;120/2026;15/05/2026;1003267827;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAD);CAD
+1000681034;PL;;184/2026;15/05/2026;1003287416;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000697328;PL;;655/2026;19/11/2026;1100014042;Entrada na CAD.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAD);CAD
+1000673762;Moções;;521/2025;12/02/2026;1003236846;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000674919;Moções;;530/2025;12/02/2026;1003236870;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000677421;Moções;;15/2026;24/02/2026;1003251158;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000678459;Moções;;27/2026;05/03/2026;1003258324;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000678784;Moções;;35/2026;05/03/2026;1003261624;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000678786;Moções;;36/2026;05/03/2026;1003261627;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000678818;Moções;;40/2026;05/03/2026;1003261688;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000678820;Moções;;41/2026;05/03/2026;1003261716;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000679773;Moções;;57/2026;17/03/2026;1003271705;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000680642;Moções;;63/2026;01/04/2026;1003280810;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000680750;Moções;;70/2026;01/04/2026;1003282765;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000685120;Moções;;111/2026;29/04/2026;1003325432;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000686628;Moções;;137/2026;30/04/2026;1003344309;Entrada na Comissão de Assuntos Desportivos;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000696913;Moções;;210/2026;14/07/2026;1100000057;Entrada na CAD.;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000697492;Moções;;214/2026;14/07/2026;1100000056;Entrada na CAD.;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000697603;Moções;;216/2026;21/07/2026;1100000058;Entrada na CAD.;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000699375;Moções;;229/2026;11/08/2026;1100001435;Entrada na CAD.;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000699404;Moções;;230/2026;11/08/2026;1100001434;Entrada na CAD.;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000699431;Moções;;231/2026;11/08/2026;1100001433;Entrada na CAD.;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1000699463;Moções;;232/2026;11/08/2026;1100001432;Entrada na CAD.;Entrada;1;;;;C;Moção é sempre conclusiva;CAD
+1100004157;Moções;;250/2026;16/09/2026;1100006244;Entrada na CAD.;Entrada;1;;;;C;Moção é sempre conclusiva;CAD

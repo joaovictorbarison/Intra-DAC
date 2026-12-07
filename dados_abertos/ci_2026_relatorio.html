@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entradas na CI em 2026</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+       margin: 0; padding: 24px 32px 64px; color: #1f2328; background: #fff;
+       line-height: 1.45; font-size: 14px; }
+h1 { font-size: 24px; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 40px 0 8px; padding-bottom: 4px;
+     border-bottom: 2px solid #d0d7de; }
+h3 { font-size: 16px; margin: 28px 0 6px; }
+header p { margin: 4px 0; }
+p.aviso { color: #57606a; font-size: 12px; }
+p.contagem { margin: 6px 0; color: #24292f; }
+p.vazio { color: #57606a; font-style: italic; margin: 4px 0 12px; }
+nav { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px;
+      padding: 12px 18px; margin: 16px 0 8px; }
+nav h2 { font-size: 15px; margin: 0 0 8px; border: 0; padding: 0; }
+nav ul { margin: 0; padding-left: 18px; columns: 3; }
+nav li { margin: 2px 0; }
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px;
+        font-size: 13px; }
+th, td { border: 1px solid #d0d7de; padding: 6px 8px; vertical-align: top;
+         text-align: left; }
+th { background: #f6f8fa; font-weight: 600; position: sticky; top: 0; }
+tr.sub td:first-child { color: #57606a; }
+td.data { white-space: nowrap; }
+td.texto { min-width: 240px; }
+td.motivo { min-width: 280px; }
+span.id { color: #57606a; font-size: 11px; }
+span.ementa { display: block; color: #57606a; font-size: 12px;
+              margin-top: 4px; }
+span.criterio { display: block; color: #6639ba; font-size: 12px;
+                margin-top: 4px; }
+span.meta { display: block; color: #57606a; font-size: 11px; margin-top: 4px; }
+span.selo { display: inline-block; font-size: 11px; font-weight: 700;
+            padding: 1px 6px; border-radius: 10px; margin-bottom: 4px; }
+span.selo.c { background: #dafbe1; color: #116329; }
+span.selo.nc { background: #fff1e5; color: #953800; }
+span.selo.rf { background: #ddf4ff; color: #0550ae; }
+details { border: 1px solid #d0d7de; border-radius: 6px; padding: 6px 12px;
+          margin: 10px 0; }
+details > summary { cursor: pointer; font-weight: 600; color: #24292f; }
+details[open] > summary { margin-bottom: 6px; }
+.nota { background: #f6f8fa; border-left: 4px solid #0969da;
+        padding: 10px 14px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<header>
+<h1>Entradas na CI em 2026</h1>
+<p><b>Comissão:</b> CI — Comissão de Infraestrutura<br>
+<b>Total geral:</b> 5 (5 entradas normais + 0 Redações Finais)</p>
+<p class="aviso">Gerado por <code>scripts/conferir_entradas_comissao.py --relatorio</code>.</p>
+</header>
+<nav><h2>Sumário</h2><ul><li><a href="#resumo">Resumo</a></li><li><a href="#tipo-pl">PL</a></li><li><a href="#tipo-pr">PR</a></li><li><a href="#tipo-plc">PLC</a></li><li><a href="#tipo-pec">PEC</a></li><li><a href="#tipo-processos">Processos</a></li><li><a href="#tipo-pdl">PDL</a></li><li><a href="#tipo-mocoes">Moções</a></li><li><a href="#rf">Redações Finais</a></li><li><a href="#recortes">Recortes por ementa</a></li><li><a href="#notas">Como ler</a></li></ul></nav>
+<main>
+<section id="resumo"><h2>Resumo</h2><p>Clique em um tipo ou categoria para ver as proposições que compõem o número e o motivo de cada classificação.</p><table><thead><tr><th>Tipo / categoria</th><th>Entradas</th><th>Red. Final</th><th>Total</th><th>Propos.</th><th>Concl.</th><th>Não concl.</th></tr></thead><tbody><tr><td><a href="#tipo-pl">PL</a></td><td>2</td><td>0</td><td>2</td><td>2</td><td>0</td><td>2</td></tr><tr class="sub"><td>&nbsp;&nbsp;<a href="#cat-outros">Outros</a></td><td>2</td><td>0</td><td>2</td><td>2</td><td>0</td><td>2</td></tr><tr class="sub"><td>&nbsp;&nbsp;<a href="#cat-denominacao">Denominação</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr class="sub"><td>&nbsp;&nbsp;<a href="#cat-utilidade-publica">Utilidade Pública</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr class="sub"><td>&nbsp;&nbsp;<a href="#cat-datas-comemorativas">Datas Comemorativas</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr class="sub"><td>&nbsp;&nbsp;<a href="#cat-municipios-de-interesse-turistico-ou-estancia-turistica">Municípios de Interesse Turístico ou Estância Turística</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td><a href="#tipo-pr">PR</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td><a href="#tipo-plc">PLC</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td><a href="#tipo-pec">PEC</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td><a href="#tipo-processos">Processos</a></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td><a href="#tipo-pdl">PDL</a></td><td>2</td><td>0</td><td>2</td><td>2</td><td>0</td><td>2</td></tr><tr><td><a href="#tipo-mocoes">Moções</a></td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr class="total"><td><b>TOTAL</b></td><td><b>5</b></td><td><b>0</b></td><td><b>5</b></td><td><b>5</b></td><td><b>1</b></td><td><b>4</b></td></tr></tbody></table></section>
+<section id="tipo-pl"><h2>PL</h2><p class="contagem">2 entrada(s) normal(is) — <b>0 C</b> / 2 NC; 0 Redação(ões) Final(is); 2 no total.</p><p>Os PLs estão detalhados por categoria nas subseções abaixo. As 0 Redações Finais de PL estão em <a href="#rf-pl">Redações finais de PL</a>.</p><h3 id="cat-outros">Outros</h3><p class="contagem">2 entrada(s) — <b>0 C</b> / 2 NC; 0 Redação(ões) Final(is).</p><details open><summary>Entradas não conclusivas (NC) (2)</summary><table><thead><tr><th>Data</th><th>Proposição</th><th>Entrada registrada</th><th>Por que está neste número</th></tr></thead><tbody><tr><td class="data">18/05/2026</td><td><span class="selo nc">NC</span><br><strong>PL 25/2025</strong><br><span class="id">id 1000597151</span><br><span class="ementa">Estabelece o poder de polícia do Estado e dos Municípios para fiscalizar, prevenir e coibir a instalação de fios e cabos clandestinos em postes.</span><br><span class="criterio">Categoria Outros: complemento, sem critério específico</span></td><td class="texto">Entrada na Comissão de Infraestrutura</td><td class="motivo">Despacho não marca a comissão como conclusiva<span class="meta">Despacho de 13/02/2025: Distribuído: CCJR - Comissão de Constituição, Justiça e Redação. CI - Comissão de Infraestrutura. CFOP - Comissão de Finanças, Orçamento e Planejamento.</span></td></tr><tr><td class="data">19/05/2026</td><td><span class="selo nc">NC</span><br><strong>PL 224/2026</strong><br><span class="id">id 1000682202</span><br><span class="ementa">Altera a Lei nº 18.403, de 18 de fevereiro de 2026, que dispõe sobre o direito à instalação de estação de recarga individual para veículos elétricos em edificações residenciais e comerciais no Estado e dá outras providências.</span><br><span class="criterio">Categoria Outros: complemento, sem critério específico</span></td><td class="texto">Entrada na Comissão de Infraestrutura</td><td class="motivo">Despacho não marca a comissão como conclusiva<span class="meta">Despacho de 27/03/2026: Distribuído: CCJR - Comissão de Constituição, Justiça e Redação. CI - Comissão de Infraestrutura. CFOP - Comissão de Finanças, Orçamento e Planejamento.</span></td></tr></tbody></table></details><h3 id="cat-denominacao">Denominação</h3><p class="contagem">0 entrada(s) — <b>0 C</b> / 0 NC; 0 Redação(ões) Final(is).</p><h3 id="cat-utilidade-publica">Utilidade Pública</h3><p class="contagem">0 entrada(s) — <b>0 C</b> / 0 NC; 0 Redação(ões) Final(is).</p><h3 id="cat-datas-comemorativas">Datas Comemorativas</h3><p class="contagem">0 entrada(s) — <b>0 C</b> / 0 NC; 0 Redação(ões) Final(is).</p><h3 id="cat-municipios-de-interesse-turistico-ou-estancia-turistica">Municípios de Interesse Turístico ou Estância Turística</h3><p class="contagem">0 entrada(s) — <b>0 C</b> / 0 NC; 0 Redação(ões) Final(is).</p></section><section id="tipo-pr"><h2>PR</h2><p class="contagem">0 entrada(s) normal(is) — <b>0 C</b> / 0 NC; 0 Redação(ões) Final(is); 0 no total.</p></section><section id="tipo-plc"><h2>PLC</h2><p class="contagem">0 entrada(s) normal(is) — <b>0 C</b> / 0 NC; 0 Redação(ões) Final(is); 0 no total.</p></section><section id="tipo-pec"><h2>PEC</h2><p class="contagem">0 entrada(s) normal(is) — <b>0 C</b> / 0 NC; 0 Redação(ões) Final(is); 0 no total.</p></section><section id="tipo-processos"><h2>Processos</h2><p class="contagem">0 entrada(s) normal(is) — <b>0 C</b> / 0 NC; 0 Redação(ões) Final(is); 0 no total.</p></section><section id="tipo-pdl"><h2>PDL</h2><p class="contagem">2 entrada(s) normal(is) — <b>0 C</b> / 2 NC; 0 Redação(ões) Final(is); 2 no total.</p><details open><summary>Entradas não conclusivas (NC) (2)</summary><table><thead><tr><th>Data</th><th>Proposição</th><th>Entrada registrada</th><th>Por que está neste número</th></tr></thead><tbody><tr><td class="data">03/02/2026</td><td><span class="selo nc">NC</span><br><strong>PDL 44/2025</strong><br><span class="id">id 1000671742</span></td><td class="texto">Entrada na Comissão de Infraestrutura</td><td class="motivo">Despacho não marca a comissão como conclusiva<span class="meta">Despacho de 05/12/2025: Distribuído: CI - Comissão de Infraestrutura, nos termos do artigo 30, incisos I e II, da Lei Complementar nº 1.413/24.</span></td></tr><tr><td class="data">11/03/2026</td><td><span class="selo nc">NC</span><br><strong>PDL 5/2026</strong><br><span class="id">id 1000677775</span></td><td class="texto">Entrada na Comissão de Infraestrutura</td><td class="motivo">Despacho não marca a comissão como conclusiva<span class="meta">Despacho de 11/03/2026: Distribuído: CI - Comissão de Infraestrutura, nos termos do artigo 30 da Lei Complementar nº 1.413/2024.</span></td></tr></tbody></table></details></section><section id="tipo-mocoes"><h2>Moções</h2><p class="contagem">1 entrada(s) normal(is) — <b>1 C</b> / 0 NC; 0 Redação(ões) Final(is); 1 no total.</p><details open><summary>Entradas conclusivas (C) (1)</summary><table><thead><tr><th>Data</th><th>Proposição</th><th>Entrada registrada</th><th>Por que está neste número</th></tr></thead><tbody><tr><td class="data">22/04/2026</td><td><span class="selo c">C</span><br><strong>Moções 114/2026</strong><br><span class="id">id 1000685194</span></td><td class="texto">Entrada na Comissão de Infraestrutura</td><td class="motivo">Moção é sempre conclusiva<span class="meta">Despacho de 17/04/2026: Distribuído: CI - Comissão de Infraestrutura, (deliberação conclusiva) - art. 31, I c.c. art. 33, II do Regimento Interno.</span></td></tr></tbody></table></details></section>
+<section id="rf"><h2>Redações Finais</h2><p class="contagem">0 Redação(ões) Final(is) — sempre NC, não entram na contagem do tipo.</p></section>
+<section id="recortes"><h2>Recortes por ementa</h2><p>Estes recortes usam apenas o texto da ementa e podem diferir levemente das categorias por indexador.</p><h3 id="rec-pl-declara-de-utilidade-publica">PL - Declara de Utilidade Pública</h3><p class="contagem">0 proposição(ões); 0 entrada(s) + 0 Redação(ões) Final(is) = 0 no total.</p><h3 id="rec-pl-interesse-turistico">PL - Interesse Turístico</h3><p class="contagem">0 proposição(ões); 0 entrada(s) + 0 Redação(ões) Final(is) = 0 no total.</p></section>
+<section id="notas"><h2>Como ler este relatório</h2><div class="nota"><ul><li>Cada ocorrência de entrada/reentrada conta; a mesma proposição pode aparecer mais de uma vez no ano.</li><li><b>Redação Final</b>: somente a CCJR realiza Redação Final. Na CCJR, a última aprovação anterior à entrada foi com emenda, subemenda, emenda de plenário ou substitutivo, sem veto entre a aprovação e a entrada. É sempre NC e não entra na contagem do tipo.</li><li><b>Conclusividade (C/NC)</b>: regra de espécie (PEC, Moção, PL de utilidade pública, denominação, datas comemorativas, consolidação) e, nos demais casos, apenas a marca explícita <i>(deliberação conclusiva)</i> do despacho inicial.</li><li><b>Categorias de PL</b>: critério por indexador ou texto da ementa, na prioridade Denominação &gt; Utilidade Pública &gt; Datas Comemorativas &gt; Turismo &gt; Outros. A linha roxa mostra o critério que colocou o PL na categoria.</li><li><b>Processos</b>: ids que não estão em <code>proposituras.xml</code> são resolvidos pela API do portal e cacheados; se a API falhar, são ignorados.</li><li>Textos de entrada considerados: "entrada na ci"; "entrada na comissao de infraestrutura"; "reentrada na ci"; "reentrada na comissao de infraestrutura".</li></ul></div></section>
+</main>
+</body>
+</html>

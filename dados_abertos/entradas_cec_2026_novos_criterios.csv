@@ -1,0 +1,182 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000485385;PL;;188/2023;09/02/2026;1002337732;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000485566;PL;;323/2023;09/02/2026;1002338293;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000493834;PL;;1053/2023;09/02/2026;1002420786;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000493897;PL;;1069/2023;09/02/2026;1002421277;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000592590;PL;;783/2024;09/02/2026;1002716520;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598800;PL;;117/2025;10/02/2026;1002814113;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000603571;PL;;266/2025;10/02/2026;1002858378;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000614868;PL;;633/2025;10/02/2026;1002976907;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000620399;PL;;742/2025;10/02/2026;1003019654;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000627332;PL;;927/2025;10/02/2026;1003084902;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000628438;PL;;954/2025;10/02/2026;1003089686;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000628584;PL;;957/2025;10/02/2026;1003092923;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000629850;PL;;987/2025;10/02/2026;1003104310;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000631418;PL;;1041/2025;10/02/2026;1003114546;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000631815;PL;;1053/2025;10/02/2026;1003114592;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632377;PL;;1079/2025;10/02/2026;1003120987;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667908;PL;;1239/2025;10/02/2026;1003165682;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000485175;PL;;99/2023;13/04/2026;1002334086;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000559201;PL;;642/2024;13/04/2026;1002674224;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000602911;PL;;237/2025;13/04/2026;1002848866;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000618296;PL;;691/2025;13/04/2026;1003001405;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000626740;PL;;913/2025;13/04/2026;1003316829;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000629695;PL;;980/2025;13/04/2026;1003103073;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632084;PL;;1060/2025;13/04/2026;1003116400;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632593;PL;;1088/2025;13/04/2026;1003121689;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000651532;PL;;1170/2025;14/04/2026;1003139008;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667955;PL;;1244/2025;14/04/2026;1003165743;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000667999;PL;;1249/2025;14/04/2026;1003166199;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000669359;PL;;1266/2025;14/04/2026;1003174404;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670360;PL;;1293/2025;14/04/2026;1003179514;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671159;PL;;1315/2025;14/04/2026;1003187712;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000671325;PL;;1323/2025;14/04/2026;1003190509;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000671691;PL;;1338/2025;14/04/2026;1003194025;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000672624;PL;;1363/2025;14/04/2026;1003225956;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000545012;PL;;128/2024;17/04/2026;1002584333;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607459;PL;;443/2025;17/04/2026;1002893181;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000620429;PL;;743/2025;17/04/2026;1003019736;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000626448;PL;;905/2025;17/04/2026;1003076345;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632807;PL;;1094/2025;17/04/2026;1003123167;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000644594;PL;;1152/2025;22/04/2026;1003135246;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671401;PL;;1329/2025;22/04/2026;1003190706;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000672267;PL;;1357/2025;22/04/2026;1003219564;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000674879;PL;;1401/2025;22/04/2026;1003237001;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000674889;PL;;1406/2025;22/04/2026;1003237165;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676170;PL;;15/2026;22/04/2026;1003239469;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680175;PL;;157/2026;22/04/2026;1003276208;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000603747;PL;;281/2025;15/05/2026;1002859364;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000549678;PL;;312/2024;18/05/2026;1002631042;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000593105;PL;;797/2024;18/05/2026;1002720548;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000647343;PL;;1165/2025;18/05/2026;1003136312;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667645;PL;;1227/2025;18/05/2026;1003158967;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670172;PL;;1292/2025;18/05/2026;1003179499;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000677197;PL;;63/2026;19/05/2026;1003247213;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677786;PL;;81/2026;19/05/2026;1003255985;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677790;PL;;82/2026;19/05/2026;1003256038;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677910;PL;;83/2026;19/05/2026;1003256061;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000677963;PL;;86/2026;19/05/2026;1003256143;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681095;PL;;188/2026;19/05/2026;1003287442;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681421;PL;;197/2026;19/05/2026;1003288275;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681533;PL;;202/2026;19/05/2026;1003289424;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000560118;PL;;666/2024;25/05/2026;1002680821;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000595906;PL;;890/2024;25/05/2026;1002781026;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000601440;PL;;182/2025;25/05/2026;1002835423;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000630696;PL;;1014/2025;25/05/2026;1003110973;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667928;PL;;1242/2025;25/05/2026;1003372410;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671332;PL;;1325/2025;25/05/2026;1003372614;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000676958;PL;;56/2026;26/05/2026;1003241256;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000679398;PL;;117/2026;26/05/2026;1003265116;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000681247;PL;;189/2026;26/05/2026;1003288225;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000682303;PL;;230/2026;26/05/2026;1003300157;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000684573;PL;;294/2026;26/05/2026;1003318385;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685124;PL;;300/2026;26/05/2026;1003325548;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000685152;PL;;304/2026;26/05/2026;1003325584;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000556859;PL;;525/2024;29/05/2026;1002660444;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000596675;PL;;928/2024;29/05/2026;1002784195;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000644597;PL;;1155/2025;29/05/2026;1003135301;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676975;PL;;57/2026;01/06/2026;1003241251;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000679300;PL;;112/2026;01/06/2026;1003264984;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685358;PL;;311/2026;01/06/2026;1003360115;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000541336;PL;;8/2024;12/06/2026;1003390324;Reentrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000561029;PL;;704/2024;09/11/2026;1100010821;Entrada na CEC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000607639;PL;;456/2025;09/11/2026;1100010820;Entrada na CEC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000617936;PL;;662/2025;09/11/2026;1100010834;Entrada na CEC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000630565;PL;;1007/2025;09/11/2026;1100010833;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000672996;PL;;1375/2025;09/11/2026;1100010832;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000674906;PL;;1403/2025;09/11/2026;1100010831;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677322;PL;;69/2026;09/11/2026;1100010825;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677780;PL;;79/2026;09/11/2026;1100010830;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680299;PL;;161/2026;09/11/2026;1100010829;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681455;PL;;200/2026;09/11/2026;1100010828;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000682013;PL;;215/2026;09/11/2026;1100010827;Entrada na CEC.;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000682706;PL;;247/2026;09/11/2026;1100010826;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000556847;PL;;517/2024;10/11/2026;1100011084;Entrada na CEC.;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CEC);CEC
+1000679923;PL;;142/2026;10/11/2026;1100011083;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000687689;PL;;378/2026;10/11/2026;1100011082;Entrada na CEC.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000688438;PL;;402/2026;10/11/2026;1100011081;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000690271;PL;;461/2026;10/11/2026;1100011080;Entrada na CEC.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000694784;PL;;573/2026;10/11/2026;1100011079;Entrada na CEC.;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000696955;PL;;640/2026;10/11/2026;1100011078;Entrada na CEC.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000697587;PL;;669/2026;10/11/2026;1100011077;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000698088;PL;;689/2026;10/11/2026;1100011076;Entrada na CEC.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1100002438;PL;;782/2026;10/11/2026;1100011075;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100004238;PL;;833/2026;10/11/2026;1100011074;Entrada na CEC.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000627892;PL;;935/2025;13/11/2026;1100011890;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680226;PL;;159/2026;13/11/2026;1100011889;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680627;PL;;171/2026;13/11/2026;1100011886;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681950;PL;;214/2026;13/11/2026;1100011885;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000688111;PL;;387/2026;13/11/2026;1100011884;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000689745;PL;;447/2026;13/11/2026;1100011883;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000694496;PL;;544/2026;13/11/2026;1100011882;Entrada na CEC.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CEC);CEC
+1000694588;PL;;547/2026;13/11/2026;1100011881;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000696054;PL;;627/2026;13/11/2026;1100011880;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000696398;PL;;634/2026;13/11/2026;1100011879;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000698171;PL;;697/2026;16/11/2026;1100012091;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100002593;PL;;794/2026;16/11/2026;1100012090;Entrada na CEC.;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000631195;PLC;;45/2025;29/05/2026;1003112666;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676179;Processos;Ofício Externo;15/2026;03/02/2026;1100000515;Entrada na CEC.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000672527;Moções;;512/2025;02/02/2026;1003219509;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000676696;Moções;;8/2026;12/02/2026;1003240073;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000677294;Moções;;13/2026;23/02/2026;1003248682;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000677295;Moções;;14/2026;23/02/2026;1003248698;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000677492;Moções;;18/2026;24/02/2026;1003251176;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000677714;Moções;;20/2026;25/02/2026;1003253768;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000678286;Moções;;25/2026;02/03/2026;1003258320;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000678460;Moções;;28/2026;02/03/2026;1003258332;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000679262;Moções;;49/2026;05/03/2026;1003263891;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000679581;Moções;;54/2026;10/03/2026;1003267451;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000679900;Moções;;60/2026;13/03/2026;1003274243;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000681027;Moções;;73/2026;20/03/2026;1003287348;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000681351;Moções;;77/2026;23/03/2026;1003288166;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000682148;Moções;;85/2026;27/03/2026;1003296175;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000682983;Moções;;90/2026;06/04/2026;1003308996;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000682984;Moções;;91/2026;06/04/2026;1003309039;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000682986;Moções;;92/2026;06/04/2026;1003309075;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000683554;Moções;;94/2026;08/04/2026;1003310971;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000683555;Moções;;95/2026;08/04/2026;1003310973;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000683573;Moções;;96/2026;08/04/2026;1003311043;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000683630;Moções;;97/2026;08/04/2026;1003311045;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000684379;Moções;;101/2026;10/04/2026;1003314543;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685121;Moções;;112/2026;17/04/2026;1003325445;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685196;Moções;;115/2026;17/04/2026;1003325398;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685209;Moções;;116/2026;23/04/2026;1003329360;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685510;Moções;;117/2026;24/04/2026;1003330854;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685559;Moções;;120/2026;24/04/2026;1003330850;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685816;Moções;;122/2026;28/04/2026;1003336856;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685930;Moções;;123/2026;28/04/2026;1003336867;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685931;Moções;;124/2026;28/04/2026;1003336870;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685932;Moções;;129/2026;28/04/2026;1003336908;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685933;Moções;;125/2026;28/04/2026;1003336872;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685935;Moções;;126/2026;28/04/2026;1003336874;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685938;Moções;;127/2026;28/04/2026;1003336882;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685943;Moções;;128/2026;28/04/2026;1003336896;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000685998;Moções;;131/2026;29/04/2026;1003341245;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000686003;Moções;;132/2026;29/04/2026;1003341247;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000686058;Moções;;133/2026;29/04/2026;1003341249;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000686351;Moções;;134/2026;29/04/2026;1003341260;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000686689;Moções;;140/2026;04/05/2026;1003345912;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000686899;Moções;;146/2026;05/05/2026;1003346997;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000690215;Moções;;161/2026;26/05/2026;1003373641;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000690374;Moções;;163/2026;27/05/2026;1003374674;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000691084;Moções;;173/2026;01/06/2026;1003381339;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000691424;Moções;;177/2026;02/06/2026;1003383123;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000692251;Moções;;181/2026;08/06/2026;1003385240;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000692287;Moções;;183/2026;08/06/2026;1003385250;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000694345;Moções;;190/2026;15/06/2026;1003390616;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000694450;Moções;;192/2026;16/06/2026;1003391590;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000695297;Moções;;199/2026;25/06/2026;1003407297;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000695311;Moções;;201/2026;25/06/2026;1003407435;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000696049;Moções;;205/2026;02/07/2026;1003413821;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000696898;Moções;;209/2026;07/07/2026;1003415907;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000697340;Moções;;212/2026;13/07/2026;1003418731;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000697553;Moções;;215/2026;15/07/2026;1003420173;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000697935;Moções;;219/2026;20/07/2026;1003426367;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000697994;Moções;;221/2026;20/07/2026;1003426371;Entrada na Comissão de Educação e Cultura;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1000698934;Moções;;228/2026;07/08/2026;1100000987;Entrada na CEC.;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1100000080;Moções;;237/2026;14/08/2026;1100001680;Entrada na CEC.;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1100004191;Moções;;251/2026;10/09/2026;1100006091;Entrada na CEC.;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1100004235;Moções;;253/2026;11/09/2026;1100006125;Entrada na CEC.;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1100004986;Moções;;263/2026;04/11/2026;1100010278;Entrada na CEC.;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1100005013;Moções;;264/2026;04/11/2026;1100010277;Entrada na CEC.;Entrada;1;;;;C;Moção é sempre conclusiva;CEC
+1100006026;Moções;;271/2026;01/12/2026;1100015611;Entrada na CEC.;Entrada;1;;;;C;Moção é sempre conclusiva;CEC

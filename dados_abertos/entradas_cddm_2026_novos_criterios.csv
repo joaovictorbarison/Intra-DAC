@@ -1,0 +1,39 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000601318;PL;;171/2025;12/02/2026;1002834091;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000627564;PL;;931/2025;12/02/2026;1003086111;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000666564;PL;;1197/2025;12/02/2026;1003144590;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000631499;PL;;1044/2025;15/04/2026;1003114560;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000669595;PL;;1276/2025;15/04/2026;1003175893;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDDM);CDDM
+1000676908;PL;;49/2026;15/04/2026;1003241098;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000679967;PL;;145/2026;15/04/2026;1003276059;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000681417;PL;;199/2026;15/04/2026;1003288282;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDDM);CDDM
+1000651518;PL;;1167/2025;20/05/2026;1003139004;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000666344;PL;;1192/2025;20/05/2026;1003143410;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677267;PL;;67/2026;20/05/2026;1003248827;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000678013;PL;;89/2026;20/05/2026;1003256167;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDDM);CDDM
+1000602994;PL;;239/2025;01/06/2026;1002850024;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000679319;PL;;114/2026;01/06/2026;1003265097;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000682790;PL;;249/2026;01/06/2026;1003305948;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000683486;PL;;263/2026;01/06/2026;1003310042;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000683496;PL;;265/2026;01/06/2026;1003310055;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680170;PL;;155/2026;19/11/2026;1100014045;Entrada na CDDM.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000684420;PL;;287/2026;19/11/2026;1100014044;Entrada na CDDM.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000691416;PL;;484/2026;19/11/2026;1100014043;Entrada na CDDM.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671697;PDL;;43/2025;20/05/2026;1003193937;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680697;Moções;;66/2026;26/03/2026;1003282554;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000681314;Moções;;76/2026;26/03/2026;1003288155;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000681595;Moções;;80/2026;26/03/2026;1003291225;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000681824;Moções;;81/2026;26/03/2026;1003293849;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000681881;Moções;;82/2026;26/03/2026;1003293908;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000682245;Moções;;87/2026;01/04/2026;1003299998;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000686663;Moções;;138/2026;04/05/2026;1003345836;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000688264;Moções;;148/2026;14/05/2026;1003355208;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000688503;Moções;;149/2026;14/05/2026;1003357135;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000688571;Moções;;150/2026;14/05/2026;1003359502;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000690829;Moções;;168/2026;01/06/2026;1003380345;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000690832;Moções;;169/2026;01/06/2026;1003380356;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000691477;Moções;;180/2026;03/06/2026;1003384147;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000694347;Moções;;191/2026;17/06/2026;1003390618;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1100004262;Moções;;254/2026;16/09/2026;1100006245;Entrada na CDDM.;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1100004949;Moções;;261/2026;06/11/2026;1100010514;Entrada na CDDM.;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1100004975;Moções;;262/2026;06/11/2026;1100010513;Entrada na CDDM.;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM

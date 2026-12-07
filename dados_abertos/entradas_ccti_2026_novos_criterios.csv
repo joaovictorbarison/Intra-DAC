@@ -1,0 +1,15 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000632092;PL;;1062/2025;10/02/2026;1003116430;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632824;PL;;1096/2025;25/05/2026;1003123173;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000679672;PL;;131/2026;26/05/2026;1003270779;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000686914;PL;;363/2026;01/06/2026;1003346953;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000698223;PL;;721/2026;16/11/2026;1100012106;Entrada na CCTI.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000594578;PLC;;53/2024;29/05/2026;1002729845;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000674943;Moções;;528/2025;10/02/2026;1003236864;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
+1000677491;Moções;;17/2026;24/02/2026;1003251166;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
+1000678461;Moções;;29/2026;02/03/2026;1003258341;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
+1000678677;Moções;;31/2026;03/03/2026;1003259549;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
+1000679661;Moções;;55/2026;11/03/2026;1003270683;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
+1000682711;Moções;;89/2026;31/03/2026;1003303004;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
+1000684399;Moções;;102/2026;14/04/2026;1003318189;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
+1000686548;Moções;;136/2026;05/05/2026;1003344298;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI

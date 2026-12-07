@@ -1,0 +1,76 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000485126;PL;;78/2023;20/02/2026;1002330608;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000485174;PL;;98/2023;20/02/2026;1002334076;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000485383;PL;;187/2023;20/02/2026;1002337728;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000506750;PL;;1508/2023;20/02/2026;1002501495;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000539064;PL;;1679/2023;20/02/2026;1002530247;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000619458;PL;;726/2025;20/02/2026;1003010386;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000631715;PL;;1051/2025;20/02/2026;1003114584;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000637952;PL;;1132/2025;20/02/2026;1003128445;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000667576;PL;;1223/2025;20/02/2026;1003158793;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDD);CDD
+1000669740;PL;;1280/2025;20/02/2026;1003177266;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000485171;PL;;95/2023;13/04/2026;1002334026;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000542580;PL;;67/2024;13/04/2026;1002562913;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000596971;PL;;22/2025;13/04/2026;1002785592;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607453;PL;;438/2025;13/04/2026;1002893146;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000610023;PL;;540/2025;13/04/2026;1100000846;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000635173;PL;;1119/2025;13/04/2026;1003125243;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000668996;PL;;1262/2025;13/04/2026;1003171446;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000669226;PL;;1265/2025;13/04/2026;1003174393;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000555461;PL;;470/2024;15/04/2026;1002656256;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000599007;PL;;130/2025;15/04/2026;1002815320;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621791;PL;;837/2025;15/04/2026;1003027084;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000629829;PL;;983/2025;15/04/2026;1003104223;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000666349;PL;;1193/2025;15/04/2026;1003143150;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667530;PL;;1221/2025;15/04/2026;1003156011;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000669922;PL;;1285/2025;15/04/2026;1003177346;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000672720;PL;;1369/2025;15/04/2026;1003227063;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000672733;PL;;1371/2025;15/04/2026;1003227364;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000622585;PL;;860/2025;04/05/2026;1003346585;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais.;Entrada;2;;;;NC;Despacho não marca a comissão como conclusiva;
+1000622585;PL;;860/2025;04/05/2026;1003346587;Reentrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;2;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598803;PL;;120/2025;13/05/2026;1002814272;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000617976;PL;;665/2025;13/05/2026;1002990201;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000631417;PL;;1040/2025;13/05/2026;1003114542;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667733;PL;;1230/2025;13/05/2026;1003162193;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000644591;PL;;1149/2025;20/05/2026;1003135142;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDD);CDD
+1000682275;PL;;229/2026;20/05/2026;1003300113;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685530;PL;;317/2026;20/05/2026;1003330892;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667580;PL;;1224/2025;26/05/2026;1100000845;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667732;PL;;1229/2025;26/05/2026;1100000844;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680387;PL;;165/2026;26/05/2026;1003369338;Reentrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000555245;PL;;463/2024;28/05/2026;1002654348;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000603415;PL;;259/2025;28/05/2026;1002855110;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000613916;PL;;614/2025;28/05/2026;1002960211;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000615892;PL;;641/2025;28/05/2026;1002978783;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667647;PL;;1228/2025;28/05/2026;1003158975;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671554;PL;;1336/2025;28/05/2026;1003191905;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000684502;PL;;290/2026;28/05/2026;1003318249;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000539068;PL;;1682/2023;23/11/2026;1100014242;Entrada na CDD.;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000603228;PL;;256/2025;23/11/2026;1100014241;Entrada na CDD.;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000629367;PL;;968/2025;23/11/2026;1100014240;Entrada na CDD.;Entrada;1;;;;C;Despacho marca CDD como conclusiva;CDD
+1000630416;PL;;1004/2025;23/11/2026;1100014239;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000673915;PL;;1391/2025;23/11/2026;1100014238;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000679803;PL;;139/2026;23/11/2026;1100014237;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000686007;PL;;338/2026;23/11/2026;1100014236;Entrada na CDD.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDD);CDD
+1000687062;PL;;367/2026;23/11/2026;1100014235;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000687600;PL;;376/2026;23/11/2026;1100014234;Entrada na CDD.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDD);CDD
+1000689813;PL;;451/2026;23/11/2026;1100014233;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000691308;PL;;482/2026;23/11/2026;1100014232;Entrada na CDD.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDD);CDD
+1000695115;PL;;591/2026;23/11/2026;1100014231;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000546921;Processos;Ofício Externo;150/2024;06/08/2026;1100000853;Entrada na CDD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000678039;Moções;;24/2026;02/03/2026;1003255527;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000679030;Moções;;45/2026;05/03/2026;1003263864;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000679065;Moções;;46/2026;05/03/2026;1003263875;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000679067;Moções;;47/2026;05/03/2026;1003263883;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000680247;Moções;;61/2026;18/03/2026;1003275999;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000681181;Moções;;75/2026;25/03/2026;1003288050;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000685514;Moções;;118/2026;27/04/2026;1003330852;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000689415;Moções;;155/2026;20/05/2026;1003365407;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000689953;Moções;;159/2026;26/05/2026;1003370083;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000690778;Moções;;165/2026;03/06/2026;1003380338;Entrada na Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000698090;Moções;;223/2026;06/08/2026;1100000843;Entrada na CDD.;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000698099;Moções;;224/2026;06/08/2026;1100000842;Entrada na CDD.;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1000698192;Moções;;225/2026;06/08/2026;1100000840;Entrada na CDD.;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1100000007;Moções;;235/2026;13/08/2026;1100001654;Entrada na CDD.;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1100003828;Moções;;245/2026;09/09/2026;1100006035;Entrada na CDD.;Entrada;1;;;;C;Moção é sempre conclusiva;CDD
+1100005289;Moções;;266/2026;23/11/2026;1100014230;Entrada na CDD.;Entrada;1;;;;C;Moção é sempre conclusiva;CDD

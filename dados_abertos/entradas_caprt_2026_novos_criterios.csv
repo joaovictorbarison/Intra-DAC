@@ -1,0 +1,56 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000486028;PL;;447/2023;09/02/2026;1002342085;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000492017;PL;;971/2023;09/02/2026;1002403424;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000548084;PL;;237/2024;09/02/2026;1002608067;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000604353;PL;;315/2025;10/02/2026;1002866734;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000623288;PL;;877/2025;10/02/2026;1003059687;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;PL de denominação com 3 comissões não é conclusivo;
+1000632213;PL;;1067/2025;10/02/2026;1003117787;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632235;PL;;1071/2025;10/02/2026;1003119235;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAPRT);CAPRT
+1000655189;PL;;1171/2025;10/02/2026;1003140057;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000487347;PL;;601/2023;13/04/2026;1002360099;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000502821;PL;;1420/2023;13/04/2026;1002481648;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000547081;PL;;197/2024;13/04/2026;1002598126;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632668;PL;;1092/2025;13/04/2026;1003121759;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAPRT);CAPRT
+1000670717;PL;;1302/2025;14/04/2026;1003182495;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000493878;PL;;1057/2023;22/04/2026;1002420885;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000623108;PL;;872/2025;22/04/2026;1003056587;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000629418;PL;;974/2025;22/04/2026;1003102912;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000637959;PL;;1134/2025;22/04/2026;1003128627;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000643151;PL;;1139/2025;22/04/2026;1003132911;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671812;PL;;1346/2025;22/04/2026;1003194041;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676158;PL;;6/2026;22/04/2026;1003239415;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680450;PL;;168/2026;23/04/2026;1003281182;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAPRT);CAPRT
+1000618521;PL;;697/2025;18/05/2026;1003000682;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621935;PL;;839/2025;18/05/2026;1003032332;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676956;PL;;55/2026;19/05/2026;1003241288;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAPRT);CAPRT
+1000493946;PL;;1085/2023;27/05/2026;1002423268;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000604661;PL;;337/2025;27/05/2026;1002871393;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667518;PL;;1220/2025;27/05/2026;1003156007;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670933;PL;;1311/2025;27/05/2026;1003374768;Reentrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000682806;PL;;251/2026;27/05/2026;1003306226;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000609012;PL;;512/2025;01/06/2026;1002911248;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000644595;PL;;1153/2025;01/06/2026;1003135257;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000676955;PL;;54/2026;01/06/2026;1003241346;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAPRT);CAPRT
+1000685127;PL;;302/2026;01/06/2026;1003325569;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685436;PL;;312/2026;01/06/2026;1003329306;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685881;PL;;335/2026;01/06/2026;1003336834;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000668708;PL;;1258/2025;05/11/2026;1100010409;Entrada na CAPRT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000672249;PL;;1356/2025;05/11/2026;1100010408;Entrada na CAPRT.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAPRT);CAPRT
+1000695264;PL;;603/2026;05/11/2026;1100010407;Entrada na CAPRT.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CAPRT);CAPRT
+1000685227;PL;;308/2026;11/11/2026;1100011527;Entrada na CAPRT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000686020;PL;;342/2026;11/11/2026;1100011528;Entrada na CAPRT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000697298;PL;;652/2026;11/11/2026;1100011529;Entrada na CAPRT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000487178;PLC;;71/2023;09/02/2026;1002357791;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000627399;PLC;;33/2025;22/04/2026;1003084888;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671153;PLC;;57/2025;22/04/2026;1003188420;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000594769;PLC;;54/2024;27/05/2026;1002731046;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632371;PLC;;50/2025;08/06/2026;1003120661;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632822;PLC;;52/2025;08/06/2026;1003123163;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680575;Moções;;62/2026;19/03/2026;1003280801;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;Moção é sempre conclusiva;CAPRT
+1000684531;Moções;;103/2026;14/04/2026;1003318203;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;Moção é sempre conclusiva;CAPRT
+1000688946;Moções;;153/2026;19/05/2026;1003363104;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;Moção é sempre conclusiva;CAPRT
+1000690828;Moções;;167/2026;08/06/2026;1003380343;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;Moção é sempre conclusiva;CAPRT
+1000693493;Moções;;185/2026;11/06/2026;1003387817;Entrada na Comissão de Administração Pública e Relações do Trabalho;Entrada;1;;;;C;Moção é sempre conclusiva;CAPRT
+1100000043;Moções;;236/2026;14/08/2026;1100001689;Entrada na CAPRT.;Entrada;1;;;;C;Moção é sempre conclusiva;CAPRT
+1100002612;Moções;;242/2026;27/08/2026;1100005239;Entrada na CAPRT.;Entrada;1;;;;C;Moção é sempre conclusiva;CAPRT
+1100004045;Moções;;249/2026;19/10/2026;1100008236;Entrada na CAPRT.;Entrada;1;;;;C;Moção é sempre conclusiva;CAPRT

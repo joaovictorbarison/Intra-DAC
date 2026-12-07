@@ -1,0 +1,39 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000665733;PL;;1173/2025;11/02/2026;1003140295;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000618982;PL;;715/2025;14/04/2026;1003007118;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000636851;PL;;1123/2025;14/04/2026;1003126154;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000667374;PL;;1211/2025;14/04/2026;1003153096;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000668778;PL;;1260/2025;14/04/2026;1003169453;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000670133;PL;;1289/2025;14/04/2026;1003178146;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000676638;PL;;32/2026;14/04/2026;1003240021;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000676995;PL;;58/2026;14/04/2026;1003241248;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000676383;PL;;30/2026;22/04/2026;1003240012;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000541330;PL;;2/2024;18/05/2026;1002549175;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000617947;PL;;664/2025;18/05/2026;1003365775;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000677784;PL;;80/2026;20/05/2026;1003255799;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000681092;PL;;186/2026;20/05/2026;1003287435;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000684166;PL;;282/2026;20/05/2026;1003314693;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000667081;PL;;1204/2025;25/05/2026;1003149492;Entrada na Comissão de Turismo;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000493645;PL;;1048/2023;29/05/2026;1003382504;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000596560;PL;;916/2024;29/05/2026;1002784148;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000678480;PL;;98/2026;29/05/2026;1003258347;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000682316;PL;;231/2026;29/05/2026;1003300252;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000683090;PL;;257/2026;29/05/2026;1003309180;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000672528;PL;;1361/2025;01/06/2026;1003219605;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685806;PL;;331/2026;01/06/2026;1003336793;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000523192;PL;;1534/2023;11/11/2026;1100011515;Entrada na CT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667514;PL;;1217/2025;11/11/2026;1100011513;Entrada na Comissão de Turismo.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000688282;PL;;401/2026;11/11/2026;1100011512;Entrada na CT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000691734;PL;;491/2026;11/11/2026;1100011511;Entrada na CT.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000695348;PL;;615/2026;11/11/2026;1100011508;Entrada na CT.;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000698181;PL;;699/2026;11/11/2026;1100011507;Entrada na CT.;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1100006287;PL;;945/2026;03/12/2026;1100017207;Entrada na CT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100006288;PL;;947/2026;03/12/2026;1100017205;Entrada na CT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100006289;PL;;948/2026;03/12/2026;1100017204;Entrada na CT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100006290;PL;;949/2026;03/12/2026;1100017203;Entrada na CT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100006292;PL;;951/2026;03/12/2026;1100017202;Entrada na CT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1100006293;PL;;946/2026;03/12/2026;1100017206;Entrada na CT.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632646;PLC;;51/2025;18/05/2026;1003365778;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000680822;Moções;;72/2026;19/03/2026;1003283166;Entrada na Comissão de Turismo;Entrada;1;;;;C;Moção é sempre conclusiva;CT
+1000684037;Moções;;100/2026;13/04/2026;1003314484;Entrada na Comissão de Turismo;Entrada;1;;;;C;Moção é sempre conclusiva;CT
+1000690384;Moções;;164/2026;29/05/2026;1003374715;Entrada na Comissão de Turismo;Entrada;1;;;;C;Moção é sempre conclusiva;CT

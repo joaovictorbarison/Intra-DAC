@@ -8,10 +8,11 @@ Protótipo funcional da intranet da DAC (Alesp): um só lugar para o checklist d
 
 ## Como abrir
 
-Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página abre no seu navegador padrão — não precisa de servidor, senha nem instalação. Funciona quase tudo, **menos duas coisas**:
+Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página abre no seu navegador padrão — não precisa de servidor, senha nem instalação. Funciona quase tudo, **menos três coisas**:
 
 - a **agenda de reuniões convocadas** (API do Legis) não carrega: aberta em `file://`, o navegador bloqueia a chamada, porque a API só libera origens `http`;
-- as **listas editáveis** (Telefones, Links, Despachos) não têm efeito, porque a página não consegue ler nem gravar `dados-editaveis.json`.
+- as **listas editáveis** (Telefones, Links, Despachos) não têm efeito, porque a página não consegue ler nem gravar `dados-editaveis.json`;
+- a aba **Entradas** não carrega a tabela, porque o navegador bloqueia a leitura de `dados_abertos/entradas_comissoes.json` em `file://`.
 
 Para ter tudo funcionando, rode um dos servidores do projeto (porta **8123**):
 
@@ -171,6 +172,30 @@ O bloco **"Reuniões convocadas"** no topo da aba *Início* é preenchido sozinh
 - Se a API não responder ou não houver reunião na janela, o bloco continua no topo e mostra a mensagem de "sem reuniões convocadas".
 - Ajustes (janela de dias, máximo de itens, URLs) ficam em `CONFIG_REUNIOES`, no `dados.js`. `REUNIOES_RESERVA` é uma lista manual que só aparece se a API falhar — deixe `[]` para depender só da API.
 
+### Entradas nas comissões (dados abertos)
+
+A aba **Entradas** mostra os quantitativos de entradas e reentradas por comissão e ano, a partir dos dados abertos da ALESP: tabela consolidada por tipo, Redação Final separada, C/NC e PLs por categoria. Há link para o **relatório HTML de detalhamento**, com cada proposição e o motivo da classificação.
+
+Os arquivos ficam em `dados_abertos/` e são gerados por:
+
+```bash
+# 1. Baixa os XMLs do Portal de Dados Abertos
+python scripts/baixar_dados_abertos.py
+
+# 2. Consolida uma comissão/ano; --relatorio gera o HTML de detalhamento
+python scripts/conferir_entradas_comissao.py --comissao CCJR --ano 2025 --relatorio
+```
+
+Cada execução do passo 2 atualiza `dados_abertos/entradas_comissoes.json`, lido pela aba. Para publicar outra comissão/ano, basta repetir o comando com `--comissao SIGLA --ano ANO`. Qualquer uma das 21 comissões permanentes e qualquer ano podem ser processados; a página mostra somente o que já foi gerado.
+
+As categorias de PL são **Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística**, por indexador ou ementa.
+
+Redação Final só é contada na **CCJR**: a última aprovação anterior foi com emenda, subemenda, emenda de plenário ou substitutivo, sem veto entre aprovação e entrada. É sempre NC e não entra na contagem do tipo.
+
+- **Data dos dados:** exibida a partir de `download_meta.json`, com fallback para `tramitacao.xml`.
+- **Deploy:** os XMLs e CSVs grandes ficam fora do Git, mas o índice, `download_meta.json`, HTMLs `*_relatorio.html` e `entradas_*_novos_criterios.csv` são liberados.
+- **Sem `--relatorio`:** a tabela aparece, mas o botão de detalhamento fica desabilitado.
+
 ### O que fica salvo no navegador
 
 O protótipo usa o `localStorage` do navegador — nada é enviado para servidor:
@@ -214,7 +239,7 @@ Edite o arquivo `base_conhecimento.js` e acrescente objetos ao array `BASE_CONHE
 ## Verificação rápida (depois de qualquer mudança)
 
 1. Duplo clique no `index.html` — a página abre sem erro no console (F12 no navegador → aba "Console" deve estar limpa).
-2. As 8 abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#regimento`, `#despachos`, `#links`, `#telefones`.
+2. As abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#despachos`, `#links`, `#telefones` e `#entradas`.
 3. O botão **voltar** do navegador volta para a aba anterior.
 4. A busca funciona com e sem acento (`vista` e `vísta` encontram o mesmo).
 5. O botão **Copiar** da tabela copia o ramal (ou mostra o número no próprio botão, se o navegador bloquear).

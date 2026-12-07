@@ -1,0 +1,19 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000537067;PL;;1566/2023;10/02/2026;1002518457;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000594571;PL;;838/2024;10/02/2026;1002729890;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000593096;PL;;796/2024;14/04/2026;1002720541;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000596183;PL;;900/2024;17/04/2026;1002782559;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000673882;PL;;1388/2025;22/04/2026;1003236900;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000557824;PL;;567/2024;18/05/2026;1002668088;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000668401;PL;;1254/2025;18/05/2026;1003166229;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671538;PL;;1335/2025;01/06/2026;1003191909;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000683403;PL;;261/2026;01/06/2026;1003310024;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685542;PL;;321/2026;01/06/2026;1003330876;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685876;PL;;334/2026;01/06/2026;1003336830;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000544451;PL;;106/2024;13/08/2026;1100001569;Entrada na CDDPD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000554550;PL;;435/2024;17/11/2026;1100013122;Entrada na CDDPD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000614428;PL;;625/2025;17/11/2026;1100013121;Entrada na CDDPD.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000695090;PL;;588/2026;17/11/2026;1100013119;Entrada na CDDPD.;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000673250;Moções;;517/2025;10/02/2026;1003234412;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;C;Moção é sempre conclusiva;CDDPD
+1000680671;Moções;;65/2026;24/03/2026;1003282552;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;C;Moção é sempre conclusiva;CDDPD
+1000689951;Moções;;158/2026;22/05/2026;1003370076;Entrada na Comissão de Defesa dos Direitos das Pessoas com Deficiência;Entrada;1;;;;C;Moção é sempre conclusiva;CDDPD

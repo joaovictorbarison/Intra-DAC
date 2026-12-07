@@ -1,0 +1,202 @@
+/* ================================================================
+   Aba Entradas nas comissões (dados consolidados pelo script Python)
+   Usa as variáveis de cor e medidas definidas em style.css.
+   ================================================================ */
+
+.entradas-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  margin: 4px 0 8px;
+}
+
+.entradas-controles .campo {
+  min-width: 260px;
+  flex: 1 1 260px;
+}
+
+.entradas-controles .campo:first-child { flex-basis: 420px; }
+
+.entradas-status {
+  color: var(--texto-2);
+  min-height: 1.4em;
+  margin: 4px 0 12px;
+  font-size: 0.92rem;
+}
+
+.entradas-status.erro { color: var(--perigo); }
+
+.entradas-meta {
+  background: var(--destaque-suave);
+  border-left: 4px solid var(--destaque);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+
+.entradas-meta p { margin: 2px 0; }
+.entradas-meta .entradas-meta-fonte {
+  color: var(--texto-2);
+  font-size: 0.82rem;
+}
+.entradas-meta code {
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+.entradas-cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.entradas-cartao {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.entradas-cartao .rotulo {
+  color: var(--texto-2);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.entradas-cartao .valor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.entradas-cartao.cartao-c { border-left: 4px solid var(--ok); }
+.entradas-cartao.cartao-nc { border-left: 4px solid var(--perigo); }
+.entradas-cartao.cartao-rf { border-left: 4px solid var(--destaque-texto); }
+
+.entradas-quadro {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+  margin: 0 0 20px;
+}
+
+.entradas-quadro-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.entradas-quadro-topo h3 { margin: 0 0 2px; }
+.entradas-quadro-topo p {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 0.86rem;
+}
+
+.entradas-acoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.entradas-acoes .botao[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.tabela-entradas {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+.tabela-entradas th,
+.tabela-entradas td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--linha);
+  vertical-align: middle;
+}
+
+.tabela-entradas thead th {
+  font-family: var(--fonte-titulo);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+
+.tabela-entradas td.num,
+.tabela-entradas th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tabela-entradas tbody tr:nth-child(even) td { background: rgba(110, 157, 181, 0.06); }
+.tabela-entradas tbody tr.sub td:first-child {
+  padding-left: 30px;
+  color: var(--texto-2);
+}
+.tabela-entradas tbody tr.total td {
+  background: var(--destaque-suave);
+  font-weight: 600;
+  border-top: 2px solid var(--destaque);
+}
+.tabela-entradas tbody tr.total td:first-child {
+  font-family: var(--fonte-titulo);
+  letter-spacing: 0.04em;
+}
+
+.entradas-nota {
+  color: var(--texto-2);
+  font-size: 0.8rem;
+  margin: 10px 0 0;
+}
+
+.entradas-vazio {
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+  margin: 8px 0 20px;
+}
+
+.entradas-vazio p { margin: 4px 0; }
+.entradas-vazio pre {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font-size: 0.8rem;
+}
+
+details.entradas-ajuda {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 10px 14px;
+  margin: 0 0 20px;
+}
+
+details.entradas-ajuda summary { cursor: pointer; font-weight: 600; }
+details.entradas-ajuda ul { margin: 8px 0 4px; padding-left: 1.3em; }
+details.entradas-ajuda li { margin-bottom: 5px; font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  .entradas-controles .campo { min-width: 100%; }
+}

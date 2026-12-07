@@ -80,7 +80,7 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'manuais', 'despachos', 'links', 'telefones', 'congresso'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'manuais', 'despachos', 'links', 'telefones', 'congresso', 'entradas'];
 
 // Histórico da conversa do Assistente Regimental (sessão atual)
 const historicoChat = [];
@@ -148,6 +148,9 @@ function aplicarRota() {
   trocaAba(nome);
   if (ancora && typeof irParaAncoraGuia === 'function') irParaAncoraGuia(nome, ancora);
   if (nome === 'despachos' && typeof renderizaDespachos === 'function') renderizaDespachos();
+  if (nome === 'entradas' && typeof selecionaEntradasDaRota === 'function') {
+    selecionaEntradasDaRota(ancora);
+  }
 }
 
 function renderizaContadores() {
@@ -1876,6 +1879,15 @@ function inicializa() {
       inicializaGuias();
     } catch (erro) {
       console.error('Falha ao inicializar os guias:', erro);
+    }
+  }
+
+  // Entradas nas comissões (dados consolidados pelo script Python).
+  if (typeof inicializaEntradas === 'function') {
+    try {
+      inicializaEntradas();
+    } catch (erro) {
+      console.error('Falha ao inicializar Entradas:', erro);
     }
   }
 

@@ -1,0 +1,18 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000676840;PL;;47/2026;14/04/2026;1003241003;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000676327;Moções;;1/2026;11/02/2026;1003238553;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000679422;Moções;;52/2026;06/03/2026;1003265123;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000679553;Moções;;53/2026;10/03/2026;1003267433;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000680729;Moções;;68/2026;19/03/2026;1003282686;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000680730;Moções;;69/2026;19/03/2026;1003282708;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000683396;Moções;;93/2026;07/04/2026;1003309976;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000684997;Moções;;108/2026;16/04/2026;1003321843;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000688802;Moções;;151/2026;15/05/2026;1003360884;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000691352;Moções;;176/2026;02/06/2026;1003383110;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000693881;Moções;;186/2026;10/06/2026;1003387866;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000697712;Moções;;217/2026;17/07/2026;1003425924;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1000698074;Moções;;222/2026;21/07/2026;1003426556;Entrada na Comissão de Relações Internacionais;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1100004529;Moções;;260/2026;19/10/2026;1100008303;Entrada na CRI.;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1100005314;Moções;;267/2026;13/11/2026;1100011895;Entrada na CRI.;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1100005620;Moções;;270/2026;24/11/2026;1100014391;Entrada na CRI.;Entrada;1;;;;C;Moção é sempre conclusiva;CRI
+1100006109;Moções;;272/2026;02/12/2026;1100017288;Entrada na CRI.;Entrada;1;;;;C;Moção é sempre conclusiva;CRI

@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=48">
   <link rel="stylesheet" href="guia.css?v=48">
+  <link rel="stylesheet" href="entradas.css?v=1">
 </head>
 <body>
 
@@ -34,6 +35,7 @@
     <button type="button" data-aba="checklist" data-editavel-texto="aba-checklist">Checklist</button>
     <button type="button" data-aba="manuais" data-editavel-texto="aba-manuais">Manuais</button>
     -->
+    <button type="button" data-aba="entradas">Entradas</button>
     <button type="button" data-aba="congresso">Pauta de Congresso</button>
     <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
     <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
@@ -174,6 +176,75 @@
       <p id="pauta-vazio" class="sem-reunioes">Nenhuma proposição adicionada à pauta.</p>
     </section>
 
+    <!-- Aba: Entradas nas comissões (dados consolidados pelo script Python) -->
+    <section id="aba-entradas" aria-labelledby="titulo-entradas" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Dados abertos</p>
+        <h2 id="titulo-entradas">Entradas nas comissões</h2>
+        <p class="lead">Quantitativos de entradas e reentradas por comissão e ano, separando as Redações Finais dos demais tipos de proposição e detalhando os PLs por categoria. Escolha a comissão e o ano para ver a tabela consolidada e abrir o detalhamento de cada entrada.</p>
+      </div>
+
+      <div class="entradas-controles">
+        <div class="campo">
+          <label for="entradas-comissao">Comissão</label>
+          <select id="entradas-comissao"></select>
+        </div>
+        <div class="campo">
+          <label for="entradas-ano">Ano</label>
+          <select id="entradas-ano"></select>
+        </div>
+        <button type="button" class="botao botao-suave" id="entradas-atualizar">Atualizar</button>
+      </div>
+
+      <p id="entradas-status" class="entradas-status" role="status" aria-live="polite"></p>
+
+      <div id="entradas-meta" class="entradas-meta" hidden></div>
+      <div id="entradas-cartoes" class="entradas-cartoes" hidden></div>
+
+      <div id="entradas-quadro" class="entradas-quadro" hidden>
+        <div class="entradas-quadro-topo">
+          <div>
+            <h3 id="entradas-titulo-tabela">Tabela consolidada</h3>
+            <p id="entradas-subtitulo"></p>
+          </div>
+          <div class="entradas-acoes">
+            <a id="entradas-abrir-relatorio" class="botao" href="#" target="_blank" rel="noopener">Abrir detalhamento (HTML)</a>
+            <a id="entradas-baixar-csv" class="botao botao-suave" href="#" download>Baixar CSV</a>
+          </div>
+        </div>
+        <div class="tabela-rolante">
+          <table id="tabela-entradas" class="tabela-entradas">
+            <thead>
+              <tr>
+                <th scope="col">Tipo / categoria</th>
+                <th scope="col" class="num">Entradas</th>
+                <th scope="col" class="num">Red. Final</th>
+                <th scope="col" class="num">Total</th>
+                <th scope="col" class="num">Propos.</th>
+                <th scope="col" class="num">Concl.</th>
+                <th scope="col" class="num">Não concl.</th>
+              </tr>
+            </thead>
+            <tbody id="entradas-corpo"></tbody>
+          </table>
+        </div>
+        <p class="entradas-nota">Cada ocorrência de entrada ou reentrada conta; a mesma proposição pode aparecer mais de uma vez no ano. Redações Finais aparecem em coluna própria, não entram na contagem do tipo e são sempre não conclusivas.</p>
+      </div>
+
+      <div id="entradas-vazio" class="entradas-vazio" hidden></div>
+
+      <details class="entradas-ajuda">
+        <summary>Como os números são calculados</summary>
+        <ul>
+          <li>São consideradas as quatro formas de registro: “Entrada na SIGLA”, “Entrada na comissão”, “Reentrada na comissão” e “Reentrada na SIGLA”.</li>
+          <li><strong>Redação Final:</strong> somente a CCJR realiza Redação Final. Na CCJR, a última aprovação anterior à entrada foi com emenda, subemenda, emenda de plenário ou substitutivo, sem veto entre a aprovação e a entrada.</li>
+          <li><strong>Conclusiva (C) / não conclusiva (NC):</strong> regra por espécie (PEC, Moção, PL de utilidade pública, denominação, datas comemorativas, consolidação) e, nos demais casos, a marca “(deliberação conclusiva)” do despacho inicial.</li>
+          <li>Os PLs são classificados em Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística, por indexador ou texto da ementa.</li>
+          <li>Processos que não constam de <code>proposituras.xml</code> são resolvidos pela API do portal e entram como tipo “Processos”.</li>
+        </ul>
+      </details>
+    </section>
+
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
     <section id="aba-manuais" aria-labelledby="titulo-manuais" hidden>
       <h2 id="titulo-manuais" data-editavel-texto="manuais-titulo">Manuais e rotinas</h2>
@@ -280,6 +351,7 @@
   <script src="guia.js?v=48" defer></script>
   <!-- Futuros (opcionais): <script src="base_constituicao.js" defer></script> <script src="base_manual.js" defer></script> <script src="base_questoes_ordem.js" defer></script> -->
   <script src="config.js" defer></script>
-  <script src="app.js?v=48" defer></script>
+  <script src="entradas.js?v=1" defer></script>
+  <script src="app.js?v=49" defer></script>
 </body>
 </html>

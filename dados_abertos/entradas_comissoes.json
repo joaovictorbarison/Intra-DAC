@@ -1,0 +1,3716 @@
+{
+ "versao": 1,
+ "atualizado_em": "2026-12-07T12:44:03-03:00",
+ "fonte": {
+  "nome": "Dados Abertos da ALESP",
+  "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/",
+  "arquivos": {
+   "tramitacao.xml": {
+    "obtido_em": "2026-12-07T11:57:29-03:00",
+    "last_modified": "Mon, 07 Dec 2026 10:10:50 GMT",
+    "tamanho": 603593074
+   },
+   "proposituras.xml": {
+    "obtido_em": "2026-12-07T11:56:36-03:00",
+    "last_modified": "Mon, 07 Dec 2026 10:06:49 GMT",
+    "tamanho": 144102778
+   }
+  }
+ },
+ "comissoes": [
+  {
+   "sigla": "CAD",
+   "nome": "Comissão de Assuntos Desportivos"
+  },
+  {
+   "sigla": "CAE",
+   "nome": "Comissão de Atividades Econômicas"
+  },
+  {
+   "sigla": "CAMM",
+   "nome": "Comissão de Assuntos Metropolitanos e Municipais"
+  },
+  {
+   "sigla": "CAPRT",
+   "nome": "Comissão de Administração Pública e Relações do Trabalho"
+  },
+  {
+   "sigla": "CCJR",
+   "nome": "Comissão de Constituição, Justiça e Redação"
+  },
+  {
+   "sigla": "CCTI",
+   "nome": "Comissão de Ciência, Tecnologia, Inovação e Informação"
+  },
+  {
+   "sigla": "CDD",
+   "nome": "Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais"
+  },
+  {
+   "sigla": "CDDC",
+   "nome": "Comissão de Defesa dos Direitos do Consumidor"
+  },
+  {
+   "sigla": "CDDM",
+   "nome": "Comissão de Defesa e dos Direitos das Mulheres"
+  },
+  {
+   "sigla": "CDDPD",
+   "nome": "Comissão de Defesa dos Direitos das Pessoas com Deficiência"
+  },
+  {
+   "sigla": "CEC",
+   "nome": "Comissão de Educação e Cultura"
+  },
+  {
+   "sigla": "CFC",
+   "nome": "Comissão de Fiscalização e Controle"
+  },
+  {
+   "sigla": "CFOP",
+   "nome": "Comissão de Finanças, Orçamento e Planejamento"
+  },
+  {
+   "sigla": "CHDRU",
+   "nome": "Comissão de Habitação, Desenvolvimento e Reforma Urbana"
+  },
+  {
+   "sigla": "CI",
+   "nome": "Comissão de Infraestrutura"
+  },
+  {
+   "sigla": "CMADS",
+   "nome": "Comissão de Meio Ambiente e Desenvolvimento Sustentável"
+  },
+  {
+   "sigla": "CRI",
+   "nome": "Comissão de Relações Internacionais"
+  },
+  {
+   "sigla": "CS",
+   "nome": "Comissão de Saúde"
+  },
+  {
+   "sigla": "CSPAP",
+   "nome": "Comissão de Segurança Pública e Assuntos Penitenciários"
+  },
+  {
+   "sigla": "CT",
+   "nome": "Comissão de Turismo"
+  },
+  {
+   "sigla": "CTC",
+   "nome": "Comissão de Transportes e Comunicações"
+  }
+ ],
+ "relatorios": [
+  {
+   "sigla": "CAD",
+   "nome": "Comissão de Assuntos Desportivos",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:34:32-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 28,
+    "redacoes_finais": 0,
+    "total_entradas": 28,
+    "proposicoes_com_entrada": 28,
+    "entradas_conclusivas": 23,
+    "entradas_nao_conclusivas": 5
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 7,
+     "redacoes_finais": 0,
+     "total_entradas": 7,
+     "proposicoes_com_entrada": 7,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 2,
+     "entradas_nao_conclusivas": 5
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 3,
+     "redacoes_finais": 0,
+     "total_entradas": 3,
+     "proposicoes_com_entrada": 3,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 3
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 4,
+     "redacoes_finais": 0,
+     "total_entradas": 4,
+     "proposicoes_com_entrada": 4,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 2,
+     "entradas_nao_conclusivas": 2
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 21,
+     "redacoes_finais": 0,
+     "total_entradas": 21,
+     "proposicoes_com_entrada": 21,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 21,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 28,
+     "redacoes_finais": 0,
+     "total_entradas": 28,
+     "proposicoes_com_entrada": 28,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 23,
+     "entradas_nao_conclusivas": 5
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cad_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cad_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cad_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cad_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cad_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cad_2026.csv"
+   }
+  },
+  {
+   "sigla": "CAE",
+   "nome": "Comissão de Atividades Econômicas",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:35:04-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 32,
+    "redacoes_finais": 0,
+    "total_entradas": 32,
+    "proposicoes_com_entrada": 32,
+    "entradas_conclusivas": 19,
+    "entradas_nao_conclusivas": 13
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 19,
+     "redacoes_finais": 0,
+     "total_entradas": 19,
+     "proposicoes_com_entrada": 19,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 6,
+     "entradas_nao_conclusivas": 13
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 12,
+     "redacoes_finais": 0,
+     "total_entradas": 12,
+     "proposicoes_com_entrada": 12,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 12
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 7,
+     "redacoes_finais": 0,
+     "total_entradas": 7,
+     "proposicoes_com_entrada": 7,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 6,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 13,
+     "redacoes_finais": 0,
+     "total_entradas": 13,
+     "proposicoes_com_entrada": 13,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 13,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 32,
+     "redacoes_finais": 0,
+     "total_entradas": 32,
+     "proposicoes_com_entrada": 32,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 19,
+     "entradas_nao_conclusivas": 13
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cae_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cae_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cae_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cae_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cae_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cae_2026.csv"
+   }
+  },
+  {
+   "sigla": "CAMM",
+   "nome": "Comissão de Assuntos Metropolitanos e Municipais",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:35:34-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 37,
+    "redacoes_finais": 0,
+    "total_entradas": 37,
+    "proposicoes_com_entrada": 37,
+    "entradas_conclusivas": 0,
+    "entradas_nao_conclusivas": 37
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 33,
+     "redacoes_finais": 0,
+     "total_entradas": 33,
+     "proposicoes_com_entrada": 33,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 33
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 33,
+     "redacoes_finais": 0,
+     "total_entradas": 33,
+     "proposicoes_com_entrada": 33,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 33
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 2
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 37,
+     "redacoes_finais": 0,
+     "total_entradas": 37,
+     "proposicoes_com_entrada": 37,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 37
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "camm_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_camm_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_camm_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_camm_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_camm_2026.csv",
+    "csv_pl_categorias": "pl_categorias_camm_2026.csv"
+   }
+  },
+  {
+   "sigla": "CAPRT",
+   "nome": "Comissão de Administração Pública e Relações do Trabalho",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:36:06-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 55,
+    "redacoes_finais": 0,
+    "total_entradas": 55,
+    "proposicoes_com_entrada": 55,
+    "entradas_conclusivas": 15,
+    "entradas_nao_conclusivas": 40
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 41,
+     "redacoes_finais": 0,
+     "total_entradas": 41,
+     "proposicoes_com_entrada": 41,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 7,
+     "entradas_nao_conclusivas": 34
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 33,
+     "redacoes_finais": 0,
+     "total_entradas": 33,
+     "proposicoes_com_entrada": 33,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 33
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 7,
+     "redacoes_finais": 0,
+     "total_entradas": 7,
+     "proposicoes_com_entrada": 7,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 7,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 6,
+     "redacoes_finais": 0,
+     "total_entradas": 6,
+     "proposicoes_com_entrada": 6,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 6
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 8,
+     "redacoes_finais": 0,
+     "total_entradas": 8,
+     "proposicoes_com_entrada": 8,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 8,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 55,
+     "redacoes_finais": 0,
+     "total_entradas": 55,
+     "proposicoes_com_entrada": 55,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 15,
+     "entradas_nao_conclusivas": 40
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "caprt_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_caprt_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_caprt_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_caprt_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_caprt_2026.csv",
+    "csv_pl_categorias": "pl_categorias_caprt_2026.csv"
+   }
+  },
+  {
+   "sigla": "CCJR",
+   "nome": "Comissão de Constituição, Justiça e Redação",
+   "ano": 2025,
+   "gerado_em": "2026-12-06T23:26:31-03:00",
+   "dados_obtidos_em": "2026-12-04T16:02:23-03:00",
+   "totais": {
+    "entradas": 1487,
+    "redacoes_finais": 97,
+    "total_entradas": 1584,
+    "proposicoes_com_entrada": 1544,
+    "entradas_conclusivas": 140,
+    "entradas_nao_conclusivas": 1347
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 1354,
+     "redacoes_finais": 89,
+     "total_entradas": 1443,
+     "proposicoes_com_entrada": 1411,
+     "proposicoes_com_redacao_final": 87,
+     "entradas_conclusivas": 125,
+     "entradas_nao_conclusivas": 1229
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 949,
+     "redacoes_finais": 40,
+     "total_entradas": 989,
+     "proposicoes_com_entrada": 960,
+     "proposicoes_com_redacao_final": 38,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 949
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 148,
+     "redacoes_finais": 44,
+     "total_entradas": 192,
+     "proposicoes_com_entrada": 190,
+     "proposicoes_com_redacao_final": 44,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 148
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 125,
+     "redacoes_finais": 0,
+     "total_entradas": 125,
+     "proposicoes_com_entrada": 125,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 125,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 115,
+     "redacoes_finais": 4,
+     "total_entradas": 119,
+     "proposicoes_com_entrada": 119,
+     "proposicoes_com_redacao_final": 4,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 115
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 17,
+     "redacoes_finais": 1,
+     "total_entradas": 18,
+     "proposicoes_com_entrada": 17,
+     "proposicoes_com_redacao_final": 1,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 17
+    },
+    {
+     "tipo": "PR",
+     "entradas": 23,
+     "redacoes_finais": 0,
+     "total_entradas": 23,
+     "proposicoes_com_entrada": 23,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 23
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 57,
+     "redacoes_finais": 8,
+     "total_entradas": 65,
+     "proposicoes_com_entrada": 57,
+     "proposicoes_com_redacao_final": 8,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 57
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 5,
+     "redacoes_finais": 0,
+     "total_entradas": 5,
+     "proposicoes_com_entrada": 5,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 5
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 3,
+     "redacoes_finais": 0,
+     "total_entradas": 3,
+     "proposicoes_com_entrada": 3,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 3
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 30,
+     "redacoes_finais": 0,
+     "total_entradas": 30,
+     "proposicoes_com_entrada": 30,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 30
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 15,
+     "redacoes_finais": 0,
+     "total_entradas": 15,
+     "proposicoes_com_entrada": 15,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 15,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 1487,
+     "redacoes_finais": 97,
+     "total_entradas": 1584,
+     "proposicoes_com_entrada": 1544,
+     "proposicoes_com_redacao_final": 95,
+     "entradas_conclusivas": 140,
+     "entradas_nao_conclusivas": 1347
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 89,
+    "PR": 0,
+    "PLC": 8,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "ccjr_2025_relatorio.html",
+    "csv_resumo": "contagem_entradas_ccjr_2025_novos_criterios.csv",
+    "csv_entradas": "entradas_ccjr_2025_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_ccjr_2025.csv",
+    "csv_redacoes_finais": "redacoes_finais_ccjr_2025.csv",
+    "csv_pl_categorias": "pl_categorias_ccjr_2025.csv"
+   }
+  },
+  {
+   "sigla": "CCJR",
+   "nome": "Comissão de Constituição, Justiça e Redação",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:36:38-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 1068,
+    "redacoes_finais": 36,
+    "total_entradas": 1104,
+    "proposicoes_com_entrada": 1093,
+    "entradas_conclusivas": 81,
+    "entradas_nao_conclusivas": 987
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 1013,
+     "redacoes_finais": 34,
+     "total_entradas": 1047,
+     "proposicoes_com_entrada": 1037,
+     "proposicoes_com_redacao_final": 34,
+     "entradas_conclusivas": 79,
+     "entradas_nao_conclusivas": 934
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 715,
+     "redacoes_finais": 3,
+     "total_entradas": 718,
+     "proposicoes_com_entrada": 716,
+     "proposicoes_com_redacao_final": 3,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 715
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 132,
+     "redacoes_finais": 30,
+     "total_entradas": 162,
+     "proposicoes_com_entrada": 154,
+     "proposicoes_com_redacao_final": 30,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 132
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 79,
+     "redacoes_finais": 0,
+     "total_entradas": 79,
+     "proposicoes_com_entrada": 79,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 79,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 78,
+     "redacoes_finais": 1,
+     "total_entradas": 79,
+     "proposicoes_com_entrada": 79,
+     "proposicoes_com_redacao_final": 1,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 78
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 9,
+     "redacoes_finais": 0,
+     "total_entradas": 9,
+     "proposicoes_com_entrada": 9,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 9
+    },
+    {
+     "tipo": "PR",
+     "entradas": 11,
+     "redacoes_finais": 1,
+     "total_entradas": 12,
+     "proposicoes_com_entrada": 12,
+     "proposicoes_com_redacao_final": 1,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 11
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 19,
+     "redacoes_finais": 1,
+     "total_entradas": 20,
+     "proposicoes_com_entrada": 19,
+     "proposicoes_com_redacao_final": 1,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 19
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 3,
+     "redacoes_finais": 0,
+     "total_entradas": 3,
+     "proposicoes_com_entrada": 3,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 3
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 20,
+     "redacoes_finais": 0,
+     "total_entradas": 20,
+     "proposicoes_com_entrada": 20,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 20
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 2,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 1068,
+     "redacoes_finais": 36,
+     "total_entradas": 1104,
+     "proposicoes_com_entrada": 1093,
+     "proposicoes_com_redacao_final": 36,
+     "entradas_conclusivas": 81,
+     "entradas_nao_conclusivas": 987
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 34,
+    "PR": 1,
+    "PLC": 1,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "ccjr_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_ccjr_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_ccjr_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_ccjr_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_ccjr_2026.csv",
+    "csv_pl_categorias": "pl_categorias_ccjr_2026.csv"
+   }
+  },
+  {
+   "sigla": "CCTI",
+   "nome": "Comissão de Ciência, Tecnologia, Inovação e Informação",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:37:09-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 14,
+    "redacoes_finais": 0,
+    "total_entradas": 14,
+    "proposicoes_com_entrada": 14,
+    "entradas_conclusivas": 8,
+    "entradas_nao_conclusivas": 6
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 5,
+     "redacoes_finais": 0,
+     "total_entradas": 5,
+     "proposicoes_com_entrada": 5,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 5
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 5,
+     "redacoes_finais": 0,
+     "total_entradas": 5,
+     "proposicoes_com_entrada": 5,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 5
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 8,
+     "redacoes_finais": 0,
+     "total_entradas": 8,
+     "proposicoes_com_entrada": 8,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 8,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 14,
+     "redacoes_finais": 0,
+     "total_entradas": 14,
+     "proposicoes_com_entrada": 14,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 8,
+     "entradas_nao_conclusivas": 6
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "ccti_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_ccti_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_ccti_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_ccti_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_ccti_2026.csv",
+    "csv_pl_categorias": "pl_categorias_ccti_2026.csv"
+   }
+  },
+  {
+   "sigla": "CDD",
+   "nome": "Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:37:41-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 75,
+    "redacoes_finais": 0,
+    "total_entradas": 75,
+    "proposicoes_com_entrada": 74,
+    "entradas_conclusivas": 22,
+    "entradas_nao_conclusivas": 53
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 58,
+     "redacoes_finais": 0,
+     "total_entradas": 58,
+     "proposicoes_com_entrada": 57,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 6,
+     "entradas_nao_conclusivas": 52
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 45,
+     "redacoes_finais": 0,
+     "total_entradas": 45,
+     "proposicoes_com_entrada": 44,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 44
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 13,
+     "redacoes_finais": 0,
+     "total_entradas": 13,
+     "proposicoes_com_entrada": 13,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 5,
+     "entradas_nao_conclusivas": 8
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 16,
+     "redacoes_finais": 0,
+     "total_entradas": 16,
+     "proposicoes_com_entrada": 16,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 16,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 75,
+     "redacoes_finais": 0,
+     "total_entradas": 75,
+     "proposicoes_com_entrada": 74,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 22,
+     "entradas_nao_conclusivas": 53
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cdd_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cdd_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cdd_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cdd_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cdd_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cdd_2026.csv"
+   }
+  },
+  {
+   "sigla": "CDDC",
+   "nome": "Comissão de Defesa dos Direitos do Consumidor",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:38:13-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 21,
+    "redacoes_finais": 0,
+    "total_entradas": 21,
+    "proposicoes_com_entrada": 21,
+    "entradas_conclusivas": 1,
+    "entradas_nao_conclusivas": 20
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 20,
+     "redacoes_finais": 0,
+     "total_entradas": 20,
+     "proposicoes_com_entrada": 20,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 20
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 20,
+     "redacoes_finais": 0,
+     "total_entradas": 20,
+     "proposicoes_com_entrada": 20,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 20
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 21,
+     "redacoes_finais": 0,
+     "total_entradas": 21,
+     "proposicoes_com_entrada": 21,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 20
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cddc_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cddc_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cddc_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cddc_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cddc_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cddc_2026.csv"
+   }
+  },
+  {
+   "sigla": "CDDM",
+   "nome": "Comissão de Defesa e dos Direitos das Mulheres",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:38:44-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 38,
+    "redacoes_finais": 0,
+    "total_entradas": 38,
+    "proposicoes_com_entrada": 38,
+    "entradas_conclusivas": 20,
+    "entradas_nao_conclusivas": 18
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 20,
+     "redacoes_finais": 0,
+     "total_entradas": 20,
+     "proposicoes_com_entrada": 20,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 3,
+     "entradas_nao_conclusivas": 17
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 17,
+     "redacoes_finais": 0,
+     "total_entradas": 17,
+     "proposicoes_com_entrada": 17,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 17
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 3,
+     "redacoes_finais": 0,
+     "total_entradas": 3,
+     "proposicoes_com_entrada": 3,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 3,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 17,
+     "redacoes_finais": 0,
+     "total_entradas": 17,
+     "proposicoes_com_entrada": 17,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 17,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 38,
+     "redacoes_finais": 0,
+     "total_entradas": 38,
+     "proposicoes_com_entrada": 38,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 20,
+     "entradas_nao_conclusivas": 18
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cddm_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cddm_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cddm_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cddm_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cddm_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cddm_2026.csv"
+   }
+  },
+  {
+   "sigla": "CDDPD",
+   "nome": "Comissão de Defesa dos Direitos das Pessoas com Deficiência",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:39:04-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 18,
+    "redacoes_finais": 0,
+    "total_entradas": 18,
+    "proposicoes_com_entrada": 18,
+    "entradas_conclusivas": 3,
+    "entradas_nao_conclusivas": 15
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 15,
+     "redacoes_finais": 0,
+     "total_entradas": 15,
+     "proposicoes_com_entrada": 15,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 15
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 13,
+     "redacoes_finais": 0,
+     "total_entradas": 13,
+     "proposicoes_com_entrada": 13,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 13
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 2
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 3,
+     "redacoes_finais": 0,
+     "total_entradas": 3,
+     "proposicoes_com_entrada": 3,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 3,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 18,
+     "redacoes_finais": 0,
+     "total_entradas": 18,
+     "proposicoes_com_entrada": 18,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 3,
+     "entradas_nao_conclusivas": 15
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cddpd_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cddpd_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cddpd_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cddpd_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cddpd_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cddpd_2026.csv"
+   }
+  },
+  {
+   "sigla": "CEC",
+   "nome": "Comissão de Educação e Cultura",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:39:24-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 181,
+    "redacoes_finais": 0,
+    "total_entradas": 181,
+    "proposicoes_com_entrada": 181,
+    "entradas_conclusivas": 88,
+    "entradas_nao_conclusivas": 93
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 115,
+     "redacoes_finais": 0,
+     "total_entradas": 115,
+     "proposicoes_com_entrada": 115,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 24,
+     "entradas_nao_conclusivas": 91
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 82,
+     "redacoes_finais": 0,
+     "total_entradas": 82,
+     "proposicoes_com_entrada": 82,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 82
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 9,
+     "redacoes_finais": 0,
+     "total_entradas": 9,
+     "proposicoes_com_entrada": 9,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 9,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 24,
+     "redacoes_finais": 0,
+     "total_entradas": 24,
+     "proposicoes_com_entrada": 24,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 15,
+     "entradas_nao_conclusivas": 9
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 64,
+     "redacoes_finais": 0,
+     "total_entradas": 64,
+     "proposicoes_com_entrada": 64,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 64,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 181,
+     "redacoes_finais": 0,
+     "total_entradas": 181,
+     "proposicoes_com_entrada": 181,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 88,
+     "entradas_nao_conclusivas": 93
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cec_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cec_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cec_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cec_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cec_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cec_2026.csv"
+   }
+  },
+  {
+   "sigla": "CFC",
+   "nome": "Comissão de Fiscalização e Controle",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:39:44-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 55,
+    "redacoes_finais": 0,
+    "total_entradas": 55,
+    "proposicoes_com_entrada": 55,
+    "entradas_conclusivas": 0,
+    "entradas_nao_conclusivas": 55
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 55,
+     "redacoes_finais": 0,
+     "total_entradas": 55,
+     "proposicoes_com_entrada": 55,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 55
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 55,
+     "redacoes_finais": 0,
+     "total_entradas": 55,
+     "proposicoes_com_entrada": 55,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 55
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cfc_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cfc_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cfc_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cfc_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cfc_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cfc_2026.csv"
+   }
+  },
+  {
+   "sigla": "CFOP",
+   "nome": "Comissão de Finanças, Orçamento e Planejamento",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:40:05-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 217,
+    "redacoes_finais": 0,
+    "total_entradas": 217,
+    "proposicoes_com_entrada": 216,
+    "entradas_conclusivas": 1,
+    "entradas_nao_conclusivas": 216
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 120,
+     "redacoes_finais": 0,
+     "total_entradas": 120,
+     "proposicoes_com_entrada": 119,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 120
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 118,
+     "redacoes_finais": 0,
+     "total_entradas": 118,
+     "proposicoes_com_entrada": 117,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 118
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 10,
+     "redacoes_finais": 0,
+     "total_entradas": 10,
+     "proposicoes_com_entrada": 10,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 10
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 14,
+     "redacoes_finais": 0,
+     "total_entradas": 14,
+     "proposicoes_com_entrada": 14,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 14
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 72,
+     "redacoes_finais": 0,
+     "total_entradas": 72,
+     "proposicoes_com_entrada": 72,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 72
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 217,
+     "redacoes_finais": 0,
+     "total_entradas": 217,
+     "proposicoes_com_entrada": 216,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 216
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cfop_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cfop_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cfop_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cfop_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cfop_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cfop_2026.csv"
+   }
+  },
+  {
+   "sigla": "CHDRU",
+   "nome": "Comissão de Habitação, Desenvolvimento e Reforma Urbana",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:40:25-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 2,
+    "redacoes_finais": 0,
+    "total_entradas": 2,
+    "proposicoes_com_entrada": 2,
+    "entradas_conclusivas": 1,
+    "entradas_nao_conclusivas": 1
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 1
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "chdru_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_chdru_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_chdru_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_chdru_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_chdru_2026.csv",
+    "csv_pl_categorias": "pl_categorias_chdru_2026.csv"
+   }
+  },
+  {
+   "sigla": "CI",
+   "nome": "Comissão de Infraestrutura",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:40:57-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 5,
+    "redacoes_finais": 0,
+    "total_entradas": 5,
+    "proposicoes_com_entrada": 5,
+    "entradas_conclusivas": 1,
+    "entradas_nao_conclusivas": 4
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 2
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 2
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 2
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 5,
+     "redacoes_finais": 0,
+     "total_entradas": 5,
+     "proposicoes_com_entrada": 5,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 4
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "ci_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_ci_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_ci_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_ci_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_ci_2026.csv",
+    "csv_pl_categorias": "pl_categorias_ci_2026.csv"
+   }
+  },
+  {
+   "sigla": "CMADS",
+   "nome": "Comissão de Meio Ambiente e Desenvolvimento Sustentável",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:41:28-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 48,
+    "redacoes_finais": 0,
+    "total_entradas": 48,
+    "proposicoes_com_entrada": 48,
+    "entradas_conclusivas": 4,
+    "entradas_nao_conclusivas": 44
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 45,
+     "redacoes_finais": 0,
+     "total_entradas": 45,
+     "proposicoes_com_entrada": 45,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 44
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 43,
+     "redacoes_finais": 0,
+     "total_entradas": 43,
+     "proposicoes_com_entrada": 43,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 43
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 1,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 3,
+     "redacoes_finais": 0,
+     "total_entradas": 3,
+     "proposicoes_com_entrada": 3,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 3,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 48,
+     "redacoes_finais": 0,
+     "total_entradas": 48,
+     "proposicoes_com_entrada": 48,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 4,
+     "entradas_nao_conclusivas": 44
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cmads_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cmads_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cmads_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cmads_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cmads_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cmads_2026.csv"
+   }
+  },
+  {
+   "sigla": "CRI",
+   "nome": "Comissão de Relações Internacionais",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:41:59-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 17,
+    "redacoes_finais": 0,
+    "total_entradas": 17,
+    "proposicoes_com_entrada": 17,
+    "entradas_conclusivas": 16,
+    "entradas_nao_conclusivas": 1
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 16,
+     "redacoes_finais": 0,
+     "total_entradas": 16,
+     "proposicoes_com_entrada": 16,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 16,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 17,
+     "redacoes_finais": 0,
+     "total_entradas": 17,
+     "proposicoes_com_entrada": 17,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 16,
+     "entradas_nao_conclusivas": 1
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cri_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cri_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cri_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cri_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cri_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cri_2026.csv"
+   }
+  },
+  {
+   "sigla": "CS",
+   "nome": "Comissão de Saúde",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:42:31-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 83,
+    "redacoes_finais": 0,
+    "total_entradas": 83,
+    "proposicoes_com_entrada": 82,
+    "entradas_conclusivas": 20,
+    "entradas_nao_conclusivas": 63
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 66,
+     "redacoes_finais": 0,
+     "total_entradas": 66,
+     "proposicoes_com_entrada": 65,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 4,
+     "entradas_nao_conclusivas": 62
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 57,
+     "redacoes_finais": 0,
+     "total_entradas": 57,
+     "proposicoes_com_entrada": 56,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 57
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 2,
+     "redacoes_finais": 0,
+     "total_entradas": 2,
+     "proposicoes_com_entrada": 2,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 2,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 7,
+     "redacoes_finais": 0,
+     "total_entradas": 7,
+     "proposicoes_com_entrada": 7,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 2,
+     "entradas_nao_conclusivas": 5
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 16,
+     "redacoes_finais": 0,
+     "total_entradas": 16,
+     "proposicoes_com_entrada": 16,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 16,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 83,
+     "redacoes_finais": 0,
+     "total_entradas": 83,
+     "proposicoes_com_entrada": 82,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 20,
+     "entradas_nao_conclusivas": 63
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cs_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cs_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cs_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cs_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cs_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cs_2026.csv"
+   }
+  },
+  {
+   "sigla": "CSPAP",
+   "nome": "Comissão de Segurança Pública e Assuntos Penitenciários",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:43:01-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 128,
+    "redacoes_finais": 0,
+    "total_entradas": 128,
+    "proposicoes_com_entrada": 128,
+    "entradas_conclusivas": 101,
+    "entradas_nao_conclusivas": 27
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 36,
+     "redacoes_finais": 0,
+     "total_entradas": 36,
+     "proposicoes_com_entrada": 36,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 10,
+     "entradas_nao_conclusivas": 26
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 25,
+     "redacoes_finais": 0,
+     "total_entradas": 25,
+     "proposicoes_com_entrada": 25,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 25
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 8,
+     "redacoes_finais": 0,
+     "total_entradas": 8,
+     "proposicoes_com_entrada": 8,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 8,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 3,
+     "redacoes_finais": 0,
+     "total_entradas": 3,
+     "proposicoes_com_entrada": 3,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 2,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 91,
+     "redacoes_finais": 0,
+     "total_entradas": 91,
+     "proposicoes_com_entrada": 91,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 91,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 128,
+     "redacoes_finais": 0,
+     "total_entradas": 128,
+     "proposicoes_com_entrada": 128,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 101,
+     "entradas_nao_conclusivas": 27
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "cspap_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_cspap_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_cspap_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_cspap_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_cspap_2026.csv",
+    "csv_pl_categorias": "pl_categorias_cspap_2026.csv"
+   }
+  },
+  {
+   "sigla": "CT",
+   "nome": "Comissão de Turismo",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:43:32-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 38,
+    "redacoes_finais": 0,
+    "total_entradas": 38,
+    "proposicoes_com_entrada": 38,
+    "entradas_conclusivas": 16,
+    "entradas_nao_conclusivas": 22
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 34,
+     "redacoes_finais": 0,
+     "total_entradas": 34,
+     "proposicoes_com_entrada": 34,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 13,
+     "entradas_nao_conclusivas": 21
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 7,
+     "redacoes_finais": 0,
+     "total_entradas": 7,
+     "proposicoes_com_entrada": 7,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 7
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 15,
+     "redacoes_finais": 0,
+     "total_entradas": 15,
+     "proposicoes_com_entrada": 15,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 13,
+     "entradas_nao_conclusivas": 2
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 12,
+     "redacoes_finais": 0,
+     "total_entradas": 12,
+     "proposicoes_com_entrada": 12,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 12
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 3,
+     "redacoes_finais": 0,
+     "total_entradas": 3,
+     "proposicoes_com_entrada": 3,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 3,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 38,
+     "redacoes_finais": 0,
+     "total_entradas": 38,
+     "proposicoes_com_entrada": 38,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 16,
+     "entradas_nao_conclusivas": 22
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "ct_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_ct_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_ct_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_ct_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_ct_2026.csv",
+    "csv_pl_categorias": "pl_categorias_ct_2026.csv"
+   }
+  },
+  {
+   "sigla": "CTC",
+   "nome": "Comissão de Transportes e Comunicações",
+   "ano": 2026,
+   "gerado_em": "2026-12-07T12:44:03-03:00",
+   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "totais": {
+    "entradas": 94,
+    "redacoes_finais": 0,
+    "total_entradas": 94,
+    "proposicoes_com_entrada": 94,
+    "entradas_conclusivas": 55,
+    "entradas_nao_conclusivas": 39
+   },
+   "tabela": [
+    {
+     "tipo": "PL",
+     "entradas": 87,
+     "redacoes_finais": 0,
+     "total_entradas": 87,
+     "proposicoes_com_entrada": 87,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 49,
+     "entradas_nao_conclusivas": 38
+    },
+    {
+     "tipo": "PL - Outros",
+     "entradas": 38,
+     "redacoes_finais": 0,
+     "total_entradas": 38,
+     "proposicoes_com_entrada": 38,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 38
+    },
+    {
+     "tipo": "PL - Denominação",
+     "entradas": 49,
+     "redacoes_finais": 0,
+     "total_entradas": 49,
+     "proposicoes_com_entrada": 49,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 49,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Utilidade Pública",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Datas Comemorativas",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PL - Municípios de Interesse Turístico ou Estância Turística",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PR",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PLC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PEC",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Processos",
+     "entradas": 0,
+     "redacoes_finais": 0,
+     "total_entradas": 0,
+     "proposicoes_com_entrada": 0,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "PDL",
+     "entradas": 1,
+     "redacoes_finais": 0,
+     "total_entradas": 1,
+     "proposicoes_com_entrada": 1,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 0,
+     "entradas_nao_conclusivas": 1
+    },
+    {
+     "tipo": "Moções",
+     "entradas": 6,
+     "redacoes_finais": 0,
+     "total_entradas": 6,
+     "proposicoes_com_entrada": 6,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 6,
+     "entradas_nao_conclusivas": 0
+    },
+    {
+     "tipo": "Total",
+     "entradas": 94,
+     "redacoes_finais": 0,
+     "total_entradas": 94,
+     "proposicoes_com_entrada": 94,
+     "proposicoes_com_redacao_final": 0,
+     "entradas_conclusivas": 55,
+     "entradas_nao_conclusivas": 39
+    }
+   ],
+   "redacoes_finais_por_tipo": {
+    "PL": 0,
+    "PR": 0,
+    "PLC": 0,
+    "PEC": 0,
+    "Processos": 0,
+    "PDL": 0,
+    "Moções": 0
+   },
+   "arquivos": {
+    "relatorio_html": "ctc_2026_relatorio.html",
+    "csv_resumo": "contagem_entradas_ctc_2026_novos_criterios.csv",
+    "csv_entradas": "entradas_ctc_2026_novos_criterios.csv",
+    "csv_conclusivo": "conclusivo_entradas_ctc_2026.csv",
+    "csv_redacoes_finais": "redacoes_finais_ctc_2026.csv",
+    "csv_pl_categorias": "pl_categorias_ctc_2026.csv"
+   }
+  }
+ ]
+}

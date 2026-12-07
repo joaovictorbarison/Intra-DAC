@@ -1,0 +1,6 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000597151;PL;;25/2025;18/05/2026;1002787053;Entrada na Comissão de Infraestrutura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000682202;PL;;224/2026;19/05/2026;1003296198;Entrada na Comissão de Infraestrutura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000671742;PDL;;44/2025;03/02/2026;1003224880;Entrada na Comissão de Infraestrutura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000677775;PDL;;5/2026;11/03/2026;1003274235;Entrada na Comissão de Infraestrutura;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000685194;Moções;;114/2026;22/04/2026;1003325543;Entrada na Comissão de Infraestrutura;Entrada;1;;;;C;Moção é sempre conclusiva;CI

@@ -1,0 +1,3 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000629372;PL;;972/2025;10/02/2026;1003100199;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000695116;Moções;;196/2026;01/07/2026;1003402731;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;C;Moção é sempre conclusiva;CHDRU
