@@ -1,0 +1,10 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000542712;PL;;73/2024;21/02/2025;1002564310;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000549815;PL;;319/2024;21/02/2025;1002631047;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000541334;PL;;6/2024;30/06/2025;1002549186;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000556465;PL;;514/2024;30/06/2025;1002658845;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598608;PL;;104/2025;03/09/2025;1002810967;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000593633;PL;;805/2024;10/11/2025;1002724546;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000622288;PL;;847/2025;11/11/2025;1003037984;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000611347;PL;;552/2025;01/12/2025;1002930069;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632434;Moções;;401/2025;17/10/2025;1003120968;Entrada na Comissão de Habitação, Desenvolvimento e Reforma Urbana;Entrada;1;;;;C;Moção é sempre conclusiva;CHDRU

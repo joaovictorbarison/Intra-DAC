@@ -1,0 +1,32 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000538022;PL;;1607/2023;10/03/2025;1002523064;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000557924;PL;;572/2024;30/06/2025;1002668709;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607920;PL;;472/2025;01/07/2025;1002900902;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDDC);CDDC
+1000538084;PL;;1609/2023;11/08/2025;1002524790;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000543982;PL;;92/2024;11/08/2025;1002574795;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000559721;PL;;650/2024;12/08/2025;1002676322;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000563991;PL;;751/2024;12/08/2025;1002703027;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000594210;PL;;827/2024;12/08/2025;1002728095;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000544534;PL;;109/2024;19/08/2025;1003021075;Reentrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000553943;PL;;419/2024;19/08/2025;1002639934;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000558889;PL;;628/2024;19/08/2025;1002673505;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000558025;PL;;582/2024;03/09/2025;1002668889;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000568951;PL;;760/2024;03/09/2025;1002710725;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000592906;PL;;792/2024;03/09/2025;1002719478;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000499913;PL;;1323/2023;05/09/2025;1002467514;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000550562;PL;;346/2024;12/09/2025;1002625211;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000609148;PL;;519/2025;12/09/2025;1002914369;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000609391;PL;;524/2025;12/09/2025;1002916461;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000594443;PL;;836/2024;30/09/2025;1002728708;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000631649;PL;;1047/2025;28/10/2025;1003127151;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618152;PL;;681/2025;11/11/2025;1002990416;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000597155;PL;;26/2025;01/12/2025;1002787057;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000622514;PL;;855/2025;02/12/2025;1003049317;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000559781;PL;;654/2024;15/12/2025;1002677661;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598699;PL;;110/2025;15/12/2025;1002811004;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000631373;PL;;1037/2025;16/12/2025;1003114526;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000631763;PL;;1052/2025;16/12/2025;1003114588;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632346;PL;;1077/2025;16/12/2025;1003119401;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598562;Moções;;28/2025;10/03/2025;1002805753;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;C;Moção é sempre conclusiva;CDDC
+1000609013;Moções;;174/2025;05/06/2025;1002910721;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;C;Moção é sempre conclusiva;CDDC
+1000639589;Moções;;427/2025;31/10/2025;1003130102;Entrada na Comissão de Defesa dos Direitos do Consumidor;Entrada;1;;;;C;Moção é sempre conclusiva;CDDC

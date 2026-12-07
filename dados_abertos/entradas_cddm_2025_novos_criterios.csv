@@ -1,0 +1,39 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000543984;PL;;94/2024;21/02/2025;1002574802;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000544871;PL;;126/2024;21/02/2025;1002584296;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000597432;PL;;55/2025;03/06/2025;1002789702;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDDM);CDDM
+1000595598;PL;;875/2024;01/08/2025;1002765225;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000545137;PL;;131/2024;22/08/2025;1100000804;Entrada na CDDM.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000547125;PL;;210/2024;22/08/2025;1100000803;Entrada na CDDM.;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000555141;PL;;455/2024;11/09/2025;1002654313;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000595145;PL;;858/2024;11/09/2025;1002740789;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598802;PL;;119/2025;11/09/2025;1002814198;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000601791;PL;;196/2025;11/09/2025;1002837732;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000604827;PL;;350/2025;11/09/2025;1002877901;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000605943;PL;;396/2025;11/09/2025;1002887929;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000606907;PL;;427/2025;11/09/2025;1002890439;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000611353;PL;;554/2025;22/09/2025;1002930083;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000611773;PL;;573/2025;22/09/2025;1002931732;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000617437;PL;;653/2025;22/09/2025;1002989503;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000500712;PL;;1359/2023;01/10/2025;1002475239;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000556304;PL;;508/2024;01/10/2025;1002658819;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000601310;PL;;170/2025;01/10/2025;1002834084;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621677;PL;;829/2025;01/10/2025;1003023285;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000485597;PL;;351/2023;23/10/2025;1002337917;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607684;PL;;463/2025;23/10/2025;1002895525;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618516;PL;;696/2025;23/10/2025;1003000717;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDDM);CDDM
+1000624278;PL;;886/2025;02/12/2025;1003064859;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000667028;PL;;1203/2025;16/12/2025;1003149420;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CDDM);CDDM
+1000597912;Moções;;22/2025;21/02/2025;1002797327;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000602973;Moções;;81/2025;07/04/2025;1002848849;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000604522;Moções;;115/2025;30/04/2025;1002867680;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000613097;Moções;;210/2025;30/06/2025;1002939496;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000618303;Moções;;261/2025;22/08/2025;1003001033;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;2;;;;C;Moção é sempre conclusiva;CDDM
+1000618303;Moções;;261/2025;22/08/2025;1003111847;Reentrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;2;;;;C;Moção é sempre conclusiva;CDDM
+1000631320;Moções;;379/2025;23/10/2025;1003114109;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000631379;Moções;;385/2025;23/10/2025;1003115150;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000636849;Moções;;417/2025;13/11/2025;1003126156;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000666063;Moções;;441/2025;13/11/2025;1003141323;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000667774;Moções;;470/2025;02/12/2025;1003162180;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000667866;Moções;;474/2025;02/12/2025;1003165434;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM
+1000670174;Moções;;491/2025;15/12/2025;1003179455;Entrada na Comissão de Defesa e dos Direitos das Mulheres;Entrada;1;;;;C;Moção é sempre conclusiva;CDDM

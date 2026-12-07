@@ -1,0 +1,158 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000555061;PL;;453/2024;03/02/2025;1002654290;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000559180;PL;;641/2024;03/02/2025;1002674221;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000504094;PL;;1458/2023;14/02/2025;1002489694;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000542103;PL;;48/2024;14/02/2025;1002554052;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000548230;PL;;241/2024;14/02/2025;1002608088;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000550823;PL;;356/2024;14/02/2025;1002626463;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000554670;PL;;444/2024;14/02/2025;1002647708;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000555546;PL;;472/2024;14/02/2025;1002657289;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000561210;PL;;722/2024;14/02/2025;1002694800;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000549063;PL;;283/2024;04/06/2025;1002614002;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000556855;PL;;522/2024;04/06/2025;1002660428;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000596171;PL;;898/2024;04/06/2025;1002782538;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000596933;PL;;19/2025;04/06/2025;1002785583;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000504349;PL;;1478/2023;01/07/2025;1002492267;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000514811;PL;;1512/2023;01/07/2025;1002508686;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000542200;PL;;57/2024;01/07/2025;1002555517;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000544077;PL;;95/2024;01/07/2025;1002574806;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000544246;PL;;103/2024;01/07/2025;1002577568;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000546478;PL;;163/2024;01/07/2025;1002593093;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000547404;PL;;218/2024;01/07/2025;1002604273;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000549688;PL;;314/2024;01/07/2025;1002617973;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000553383;PL;;399/2024;01/07/2025;1002637316;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000556125;PL;;495/2024;01/07/2025;1002658766;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000558645;PL;;608/2024;01/07/2025;1002671306;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000559757;PL;;651/2024;01/07/2025;1002676326;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000561039;PL;;707/2024;01/07/2025;1002694724;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000561486;PL;;735/2024;01/07/2025;1003188853;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000595018;PL;;854/2024;01/07/2025;1002732453;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000595954;PL;;891/2024;01/07/2025;1002781950;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CS);CS
+1000597802;PL;;70/2025;01/07/2025;1002795434;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000538907;PL;;1677/2023;14/08/2025;1002529611;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000541964;PL;;42/2024;14/08/2025;1002553177;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000544236;PL;;99/2024;14/08/2025;1002577518;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000548888;PL;;279/2024;14/08/2025;1002613622;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000555200;PL;;457/2024;14/08/2025;1002654322;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000581418;PL;;773/2024;14/08/2025;1002714498;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000593785;PL;;814/2024;14/08/2025;1002725710;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000597535;PL;;59/2025;14/08/2025;1002792601;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000605259;PL;;367/2025;14/08/2025;1002882151;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000605261;PL;;368/2025;14/08/2025;1002882154;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000605302;PL;;373/2025;14/08/2025;1002882178;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000606982;PL;;431/2025;14/08/2025;1002891201;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607872;PL;;468/2025;14/08/2025;1002900868;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000487156;PL;;589/2023;22/08/2025;1002357995;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de denominação é conclusivo na 2ª comissão (CS);CS
+1000492365;PL;;994/2023;22/08/2025;1002405746;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000553155;PL;;384/2024;22/08/2025;1002634935;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000556131;PL;;496/2024;22/08/2025;1002658770;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000557061;PL;;534/2024;22/08/2025;1002661768;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000560944;PL;;695/2024;22/08/2025;1002687131;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000561170;PL;;714/2024;22/08/2025;1002694766;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000561449;PL;;733/2024;22/08/2025;1002697319;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000561632;PL;;741/2024;22/08/2025;1002698284;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000561722;PL;;742/2024;22/08/2025;1002700465;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000593782;PL;;812/2024;22/08/2025;1003188854;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000544814;PL;;119/2024;29/08/2025;1003052128;Reentrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000550563;PL;;347/2024;29/08/2025;1003052101;Reentrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000545492;PL;;140/2024;05/09/2025;1002588480;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000596928;PL;;18/2025;05/09/2025;1002785579;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000597804;PL;;71/2025;05/09/2025;1002795444;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000602912;PL;;238/2025;05/09/2025;1002848874;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000606160;PL;;407/2025;05/09/2025;1002888588;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607896;PL;;470/2025;05/09/2025;1002900878;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607900;PL;;471/2025;05/09/2025;1002900884;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000612439;PL;;581/2025;05/09/2025;1002934990;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000554187;PL;;422/2024;12/09/2025;1002642929;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000558514;PL;;598/2024;12/09/2025;1002670741;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000593558;PL;;801/2024;12/09/2025;1002722263;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000594421;PL;;835/2024;12/09/2025;1002728684;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598983;PL;;127/2025;12/09/2025;1002815299;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de utilidade pública só é conclusivo na CCJR;
+1000599367;PL;;133/2025;12/09/2025;1002817096;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000600685;PL;;155/2025;12/09/2025;1002828589;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000601581;PL;;191/2025;12/09/2025;1002836311;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000606878;PL;;420/2025;12/09/2025;1002890335;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000607966;PL;;473/2025;12/09/2025;1002902354;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000611351;PL;;553/2025;12/09/2025;1002930076;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000613100;PL;;603/2025;12/09/2025;1002940126;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000614078;PL;;619/2025;12/09/2025;1002964664;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000617812;PL;;659/2025;12/09/2025;1002990032;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618085;PL;;673/2025;12/09/2025;1002990255;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607460;PL;;444/2025;16/09/2025;1002893190;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000556858;PL;;524/2024;31/10/2025;1002660439;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000558674;PL;;610/2024;31/10/2025;1002671729;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000561512;PL;;738/2024;31/10/2025;1002697921;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000593855;PL;;818/2024;31/10/2025;1002726224;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000594416;PL;;834/2024;31/10/2025;1002728588;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000595013;PL;;853/2024;31/10/2025;1002732449;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000597573;PL;;62/2025;31/10/2025;1002792627;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000598678;PL;;108/2025;31/10/2025;1002810993;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000599530;PL;;139/2025;31/10/2025;1002817041;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000599748;PL;;147/2025;31/10/2025;1002818504;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000601436;PL;;178/2025;31/10/2025;1002835402;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000602542;PL;;223/2025;31/10/2025;1002844019;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000604523;PL;;332/2025;31/10/2025;1002867641;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000606489;PL;;414/2025;31/10/2025;1002889779;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000608260;PL;;484/2025;31/10/2025;1002908469;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000608518;PL;;492/2025;31/10/2025;1002908500;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000609123;PL;;516/2025;31/10/2025;1002914352;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000613093;PL;;602/2025;31/10/2025;1002940096;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618613;PL;;698/2025;31/10/2025;1003002638;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000551277;PL;;369/2024;12/11/2025;1002630116;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000558063;PL;;585/2024;12/11/2025;1002668907;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000593784;PL;;813/2024;12/11/2025;1002725699;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000602386;PL;;211/2025;12/11/2025;1002842082;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000604275;PL;;311/2025;12/11/2025;1002866716;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607569;PL;;448/2025;12/11/2025;1002894117;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618471;PL;;693/2025;12/11/2025;1003000657;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618700;PL;;707/2025;12/11/2025;1003004210;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621683;PL;;831/2025;12/11/2025;1003023333;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000630357;PL;;999/2025;12/11/2025;1003106790;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000561104;PL;;710/2024;04/12/2025;1002694740;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000593867;PL;;820/2024;04/12/2025;1002726294;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000603226;PL;;255/2025;04/12/2025;1002853382;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000607570;PL;;449/2025;04/12/2025;1002894121;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000608071;PL;;477/2025;04/12/2025;1002905241;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000613704;PL;;610/2025;04/12/2025;1002954614;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000614497;PL;;627/2025;04/12/2025;1002974415;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000616277;PL;;646/2025;04/12/2025;1002980793;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618100;PL;;674/2025;04/12/2025;1002990261;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000618728;PL;;709/2025;04/12/2025;1003004451;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621684;PL;;832/2025;04/12/2025;1003023344;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000626862;PL;;916/2025;04/12/2025;1003078416;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000630243;PL;;996/2025;04/12/2025;1003106763;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000597394;PL;;49/2025;16/12/2025;1002788032;Entrada na Comissão de Saúde;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000632131;PL;;1064/2025;16/12/2025;1003117711;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000635162;PL;;1116/2025;16/12/2025;1003125172;Entrada na Comissão de Saúde;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000651517;PL;;1166/2025;16/12/2025;1003139001;Entrada na Comissão de Saúde;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CS);CS
+1000595963;Moções;;562/2024;06/02/2025;1002781991;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000596647;Moções;;575/2024;13/02/2025;1002784176;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000598772;Moções;;32/2025;12/03/2025;1002814537;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000601291;Moções;;44/2025;02/04/2025;1002832786;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000601435;Moções;;53/2025;02/04/2025;1002835453;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000601486;Moções;;55/2025;02/04/2025;1002835461;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000602093;Moções;;62/2025;02/04/2025;1002839364;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000602390;Moções;;65/2025;02/04/2025;1002841831;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000602619;Moções;;74/2025;02/04/2025;1002844531;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000602908;Moções;;80/2025;02/04/2025;1002848844;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000604038;Moções;;102/2025;22/04/2025;1002862061;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000604183;Moções;;107/2025;22/04/2025;1002865358;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000605336;Moções;;129/2025;09/05/2025;1002882913;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000609075;Moções;;175/2025;12/06/2025;1002914412;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000613092;Moções;;208/2025;30/06/2025;1002939099;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000613206;Moções;;214/2025;30/06/2025;1002946994;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000614075;Moções;;229/2025;01/07/2025;1002964135;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000614585;Moções;;234/2025;07/08/2025;1002974440;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000614595;Moções;;235/2025;07/08/2025;1002974450;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000617305;Moções;;248/2025;14/08/2025;1002990579;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000617675;Moções;;253/2025;14/08/2025;1002990835;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000617997;Moções;;255/2025;14/08/2025;1002990841;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000618001;Moções;;256/2025;14/08/2025;1002990843;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000621376;Moções;;306/2025;29/08/2025;1003023426;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000621701;Moções;;311/2025;29/08/2025;1003026328;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000622322;Moções;;320/2025;29/08/2025;1003038465;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000622510;Moções;;323/2025;29/08/2025;1003049110;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000627279;Moções;;342/2025;16/09/2025;1003080205;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000667857;Moções;;471/2025;04/12/2025;1003165206;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000667862;Moções;;473/2025;04/12/2025;1003165335;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS
+1000668881;Moções;;479/2025;04/12/2025;1003170823;Entrada na Comissão de Saúde;Entrada;1;;;;C;Moção é sempre conclusiva;CS

@@ -1,0 +1,57 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000554538;PL;;433/2024;03/02/2025;1002646125;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000555615;PL;;474/2024;03/02/2025;1002657499;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000557398;PL;;542/2024;03/02/2025;1002665400;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000559204;PL;;643/2024;03/02/2025;1002674228;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000525979;PL;;1536/2023;18/02/2025;1002512689;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000556176;PL;;504/2024;18/02/2025;1002658805;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000550543;PL;;340/2024;30/05/2025;1002625171;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000596926;PL;;17/2025;30/06/2025;1002785576;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000597827;PL;;76/2025;30/06/2025;1002795482;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000504160;PL;;1467/2023;01/07/2025;1002490561;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000548557;PL;;267/2024;01/07/2025;1002612125;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000604985;PL;;358/2025;01/07/2025;1002878231;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000559115;PL;;637/2024;12/08/2025;1002673880;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000485878;PL;;424/2023;18/08/2025;1002340899;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000548174;PL;;238/2024;19/08/2025;1003021802;Reentrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621523;PL;;771/2025;21/08/2025;1003018224;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621536;PL;;772/2025;21/08/2025;1003018226;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621538;PL;;761/2025;21/08/2025;1003018199;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621573;PL;;764/2025;21/08/2025;1003018205;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621590;PL;;786/2025;21/08/2025;1003018260;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621591;PL;;766/2025;21/08/2025;1003018218;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621596;PL;;778/2025;21/08/2025;1003018228;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621612;PL;;769/2025;21/08/2025;1003018222;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621614;PL;;790/2025;21/08/2025;1003018262;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621615;PL;;780/2025;21/08/2025;1003018230;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621622;PL;;781/2025;21/08/2025;1003018232;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621625;PL;;795/2025;21/08/2025;1003018264;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621642;PL;;808/2025;21/08/2025;1003018301;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621652;PL;;798/2025;21/08/2025;1003018266;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621655;PL;;810/2025;21/08/2025;1003018303;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621657;PL;;799/2025;21/08/2025;1003018268;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621659;PL;;800/2025;21/08/2025;1003018270;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621660;PL;;801/2025;21/08/2025;1003018279;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621661;PL;;823/2025;21/08/2025;1003018311;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621663;PL;;802/2025;21/08/2025;1003018291;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621664;PL;;824/2025;21/08/2025;1003018313;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621665;PL;;812/2025;21/08/2025;1003018305;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621673;PL;;806/2025;21/08/2025;1003018299;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621674;PL;;828/2025;21/08/2025;1003018317;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621676;PL;;827/2025;21/08/2025;1003018315;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621678;PL;;816/2025;21/08/2025;1003018307;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000621679;PL;;817/2025;21/08/2025;1003018309;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000596666;PL;;925/2024;03/09/2025;1002784183;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000609023;PL;;513/2025;04/09/2025;1002911502;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000603941;PL;;290/2025;09/09/2025;1002860926;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000614361;PL;;622/2025;09/09/2025;1002972063;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000602296;PL;;205/2025;15/09/2025;1002841963;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000608429;PL;;490/2025;20/10/2025;1002909039;Entrada na Comissão de Turismo;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000595504;PL;;870/2024;10/11/2025;1002743356;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000601442;PL;;184/2025;10/11/2025;1002835435;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000627529;PL;;930/2025;02/12/2025;1003086105;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000596528;PL;;912/2024;15/12/2025;1002784135;Entrada na Comissão de Turismo;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000630006;PL;;992/2025;15/12/2025;1003104342;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000665759;PL;;1174/2025;16/12/2025;1003140307;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000666050;PL;;1183/2025;16/12/2025;1003141382;Entrada na Comissão de Turismo;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CT);CT
+1000670169;Moções;;489/2025;15/12/2025;1003179256;Entrada na Comissão de Turismo;Entrada;1;;;;C;Moção é sempre conclusiva;CT

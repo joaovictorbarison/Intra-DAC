@@ -1,0 +1,9 @@
+﻿id_documento;tipo;tipo_processo;numero_ano;data_entrada;id_tramitacao;texto_tramitacao;classificacao;qtd_entradas_ano;aprovacao_data;aprovacao_id_tramitacao;aprovacao_texto;conclusivo;motivo_conclusivo;comissao_conclusiva
+1000573701;PL;;769/2024;13/08/2025;1002713309;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;PL de datas comemorativas com 3 comissões não é conclusivo;
+1000611758;PL;;572/2025;13/08/2025;1002931728;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000597182;PL;;32/2025;20/08/2025;1002787080;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000617937;PL;;663/2025;09/09/2025;1002990143;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;PL de datas comemorativas é conclusivo na 2ª comissão (CCTI);CCTI
+1000561494;PL;;737/2024;30/09/2025;1002697917;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000602375;PL;;210/2025;30/09/2025;1002842078;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;NC;Despacho não marca a comissão como conclusiva;
+1000597497;Moções;;14/2025;17/02/2025;1002789683;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
+1000605470;Moções;;133/2025;07/05/2025;1002883061;Entrada na Comissão de Ciência, Tecnologia, Inovação e Informação;Entrada;1;;;;C;Moção é sempre conclusiva;CCTI
