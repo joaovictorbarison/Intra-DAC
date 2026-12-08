@@ -24,8 +24,13 @@ O XML traz:
     - nrOrdem
 
 Cada ocorrência conta; a mesma proposição pode ter mais de uma saída no ano.
-Eventos internos como vista, cota, juntada, voto vencido, "Ciência...", registros sem emissão/rejeição de parecer ou resultado
-conclusivo reconhecido não contam. Um prefixo como "[SEM EFEITO]" não conta
+Eventos internos como vista, cota, juntada, voto vencido, registros sem emissão/rejeição de parecer ou resultado
+conclusivo reconhecido não contam. `Rejeitado o voto` conta como emissão/
+rejeição de parecer. `Ciência do vencedor`, `Ciência do voto vencedor`,
+`Ciência do voto vencido`, `Ciência do vencido`, `Aprovado o voto vencedor`,
+`Aprovado o voto vencido`, `Aprovado o vencedor`, `Aprovado o vencido` ou
+equivalente não contam como saída; são listados como registros descartados
+porque `Rejeitado o voto` já contou. Um prefixo como "[SEM EFEITO]" não conta
 por si só, mas também não invalida um registro que contém emissão de parecer
 ou resultado conclusivo.
 A comissão vem de reunioes-comissoes.xml + comissoes-permanentes.xml.
@@ -167,7 +172,19 @@ RE_CIENCIA_VENCIDO = re.compile(
     r"\bciencia\s+d[oa]\s+vencid[oa]\b"
 )
 RE_NAO_DELIBERADO = re.compile(r"\bnao\s+deliberad[oa]s?\b")
-RE_REJEITADO_VOTO = re.compile(r"\brejeitad[oa]s?\s+o\s+voto\b")
+RE_REJEITADO_VOTO = re.compile(
+    r"\brejeitad[oa]s?\s+o\s+voto\b(?!\s+(?:vencido|vencida|vencedor|vencedora)\b)"
+)
+RE_CIENCIA_OU_APROVACAO_VOTO_VENCEDOR = re.compile(
+    r"\b(?:"
+    r"ciencia\s+d[oa]\s+(?:voto\s+)?(?:vencedor[a]?|vencid[oa])"
+    r"|aprovad[oa]s?\s+o\s+(?:voto\s+)?(?:vencedor[a]?|vencid[oa])"
+    r")\b"
+)
+
+MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA = (
+    "Ciência do vencedor não conta como saída; Rejeitado o voto já contou."
+)
 
 CAMPOS_COMPLETOS = [
     "id_saida",
@@ -403,6 +420,8 @@ def comissoes_reuniao_siglas(
 def evento_comissao_entrada(texto: str, comissoes: dict[str, dict[str, str]]) -> str:
     """Retorna sigla quando `texto` é Entrada/Reentrada na comissão X."""
     low_key = chave_busca(texto)
+    if not low_key.startswith(("entrada na ", "reentrada na ")):
+        return ""
     nomes = nomes_por_sigla(comissoes)
     for sigla in siglas_conhecidas(comissoes):
         alvos = entradas.montar_alvos(sigla, nomes.get(sigla, ""))
@@ -597,7 +616,10 @@ def coletar_saidas(
             texto_saida = re.sub(
                 r"\s+", " ", (elem.findtext("deliberacao") or "").strip()
             )
-            if not saida_de_parecer(texto_saida):
+            rejeitado_voto = registro_rejeitado_voto(
+                texto_saida
+            ) and not RE_CONCEDIDA_VISTA.search(normalizar(texto_saida))
+            if not (saida_de_parecer(texto_saida) or rejeitado_voto):
                 elem.clear()
                 continue
             nr_ordem = (elem.findtext("nrOrdem") or "").strip()
@@ -924,15 +946,19 @@ def listar_registros_sem_reuniao(
             texto_saida = re.sub(
                 r"\s+", " ", (elem.findtext("deliberacao") or "").strip()
             )
-            if not saida_de_parecer(texto_saida):
+            id_documento = (elem.findtext("idProcesso") or "").strip()
+            rejeitado_voto = registro_rejeitado_voto(
+                texto_saida
+            ) and not RE_CONCEDIDA_VISTA.search(normalizar(texto_saida))
+            if not (saida_de_parecer(texto_saida) or rejeitado_voto):
                 elem.clear()
                 continue
             data_reuniao = (elem.findtext("dtReuniao") or "").strip()
             orfaos.append(
                 {
                     "id_reuniao": id_reuniao,
-                    "id_documento": (elem.findtext("idProcesso") or "").strip(),
-                    "id_processo": (elem.findtext("idProcesso") or "").strip(),
+                    "id_documento": id_documento,
+                    "id_processo": id_documento,
                     "data_iso": data_reuniao[:10],
                     "data_reuniao": data_reuniao,
                     "nr_ordem": (elem.findtext("nrOrdem") or "").strip(),
@@ -957,6 +983,16 @@ def registro_concedida_vista(texto: str) -> bool:
     return bool(RE_CONCEDIDA_VISTA.search(normalizar(texto)))
 
 
+def registro_rejeitado_voto(texto: str) -> bool:
+    """Rejeição de voto do relator/relatora; conta como emissão de parecer."""
+    return bool(RE_REJEITADO_VOTO.search(normalizar(texto)))
+
+
+def registro_ciencia_voto_vencedor(texto: str) -> bool:
+    """Ciência ou aprovação de voto vencedor/vencido."""
+    return bool(RE_CIENCIA_OU_APROVACAO_VOTO_VENCEDOR.search(normalizar(texto)))
+
+
 def classificar_registro_descartado(texto: str) -> tuple[str, str]:
     """Categoria e motivo de um registro não contado como saída."""
     low = normalizar(texto)
@@ -973,37 +1009,42 @@ def classificar_registro_descartado(texto: str) -> tuple[str, str]:
     if RE_APROVADO_VOTO_VENCIDO.search(low):
         return (
             "Aprovado o voto vencido",
-            "Voto vencido aprovado; não é emissão de parecer nem resultado contado",
+            MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA,
         )
     if RE_CIENCIA_VENCEDOR.search(low):
         return (
             "Ciência do vencedor",
-            "Ciência de resultado/vencedor; não é emissão de parecer nem resultado conclusivo contado",
+            MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA,
         )
     if RE_CIENCIA_VOTO_VENCEDOR.search(low):
         return (
             "Ciência do voto vencedor",
-            "Ciência de voto vencedor; não é emissão de parecer nem resultado conclusivo contado",
+            MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA,
         )
     if RE_CIENCIA_VOTO_VENCIDO.search(low):
         return (
             "Ciência do voto vencido",
-            "Ciência de voto vencido; não é emissão de parecer nem resultado conclusivo contado",
+            MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA,
         )
     if RE_CIENCIA_VENCIDO.search(low):
         return (
             "Ciência do vencido",
-            "Ciência de voto/resultado; não é emissão de parecer nem resultado conclusivo contado",
+            MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA,
         )
     if RE_NAO_DELIBERADO.search(low):
         return (
             "Não deliberado",
             "Registro de não deliberação; não é saída de parecer/resultado contado",
         )
+    if registro_ciencia_voto_vencedor(texto):
+        return (
+            "Ciência do voto vencedor",
+            MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA,
+        )
     if RE_REJEITADO_VOTO.search(low):
         return (
             "Rejeitado o voto",
-            "Voto rejeitado; não equivale a rejeição conclusiva da propositura",
+            "Rejeitado o voto conta como emissão/rejeição de parecer",
         )
     if normalizar(texto).startswith("[sem efeito]"):
         return (
@@ -1047,10 +1088,14 @@ def coletar_registros_descartados(
                 concedida_vista_omitida += 1
                 elem.clear()
                 continue
+            if registro_rejeitado_voto(texto_saida):
+                # Rejeitado o voto já contou; não também listar como descartado.
+                elem.clear()
+                continue
             id_documento = (elem.findtext("idProcesso") or "").strip()
             nr_ordem = (elem.findtext("nrOrdem") or "").strip()
-            tipo_descartado, motivo = classificar_registro_descartado(texto_saida)
             reuniao = reuniao_para(reunioes, id_reuniao)
+            tipo_descartado, motivo = classificar_registro_descartado(texto_saida)
             descartados.append(
                 {
                     "id_saida": f"{id_reuniao}:{id_documento}",
@@ -1203,23 +1248,31 @@ def _tabela_saidas(itens: list[dict], titulo_coluna_saida: str = "Saída registr
         else:
             classe_selo = "c" if l.get("conclusivo") == "C" else "nc"
             selo = f'<span class="selo {classe_selo}">{escape(l.get("conclusivo", "NC"))}</span>'
-        extras = [f'<span class="id">id {escape(l["id_documento"])}</span>']
+        id_documento = l["id_documento"]
+        extras = [
+            f'<span class="id">id {entradas.link_proposicao_alesp(id_documento, id_documento)}</span>'
+        ]
         if l.get("tipo_processo"):
             extras.append(f'<span class="id">{escape(l["tipo_processo"])}</span>')
         if l.get("ementa"):
             extras.append(
                 f'<span class="ementa">{escape(_truncar(l["ementa"], 260))}</span>'
             )
+        titulo_proposicao = (
+            f"{l.get('tipo', '')} {l.get('numero_ano', '')}".strip()
+        )
         proposicao = (
-            f"{selo}<br><strong>{escape(l.get('tipo', ''))} "
-            f"{escape(l.get('numero_ano', ''))}</strong><br>"
+            f"{selo}<br><strong>"
+            + entradas.link_proposicao_alesp(id_documento, titulo_proposicao)
+            + "</strong><br>"
             + "<br>".join(extras)
         )
+        id_reuniao = l.get("id_reuniao", "")
         meta = [
-            f'<span class="id">idReuniao {escape(l.get("id_reuniao", ""))}</span>',
+            f'<span class="id">idReuniao {entradas.link_reuniao_alesp(id_reuniao, id_reuniao)}</span>',
             f'<span class="id">idComissao {escape(l.get("id_comissao", ""))}</span>',
             f'<span class="id">nrOrdem {escape(l.get("nr_ordem", ""))}</span>',
-            f'<span class="id">idProcesso {escape(l["id_documento"])}</span>',
+            f'<span class="id">idProcesso {entradas.link_proposicao_alesp(id_documento, id_documento)}</span>',
             f'<span class="id">comissão atual {escape(l.get("comissao_atual", ""))}</span>',
             f'<span class="id">comissões reunião {escape("; ".join(l.get("comissoes_reuniao", [])))}</span>',
             f'<span class="id">comissões deliberação {escape("; ".join(l.get("comissoes_deliberacao", [])))}</span>',
@@ -1260,19 +1313,21 @@ def _tabela_descartados(itens: list[dict]) -> str:
     ]
     for o in itens:
         data = data_br(o["data_iso"]) if o.get("data_iso") else ""
+        id_documento = o.get("id_documento", "")
+        id_reuniao = o.get("id_reuniao", "")
         proposicao = (
-            f'idProcesso {escape(o.get("id_documento", ""))}<br>'
-            f'<span class="id">idReuniao {escape(o.get("id_reuniao", ""))}</span><br>'
+            f'idProcesso {entradas.link_proposicao_alesp(id_documento, id_documento)}<br>'
+            f'<span class="id">idReuniao {entradas.link_reuniao_alesp(id_reuniao, id_reuniao)}</span><br>'
             f'<span class="id">nrOrdem {escape(o.get("nr_ordem", ""))}</span>'
         )
         reuniao_meta = []
         if o.get("reuniao_data"):
             reuniao_meta.append(
-                f'<span class="id">reunião {escape(o["reuniao_data"])}</span>'
+                f'<span class="id">reunião {entradas.link_reuniao_alesp(id_reuniao, o["reuniao_data"])}</span>'
             )
         if o.get("reuniao_situacao"):
             reuniao_meta.append(
-                f'<span class="id">{escape(o["reuniao_situacao"])}</span>'
+                f'<span class="id">{entradas.link_reuniao_alesp(id_reuniao, o["reuniao_situacao"])}</span>'
             )
         if reuniao_meta:
             proposicao += "<br>" + "<br>".join(reuniao_meta)
@@ -1485,6 +1540,18 @@ def gerar_relatorio_html(
         "pode aparecer mais de uma vez no ano. Registros não contados estão "
         "em <a href=\"#descartados\">Registros descartados</a>, exceto "
         "<i>Concedida vista</i>.</li>",
+        "<li><b>Rejeitado o voto</b>: conta como emissão/rejeição de parecer. "
+        "<i>Ciência do vencedor</i>, <i>Ciência do voto vencedor</i>, "
+        "<i>Ciência do voto vencido</i>, <i>Ciência do vencido</i>, "
+        "<i>Aprovado o voto vencedor</i>, <i>Aprovado o voto vencido</i>, "
+        "<i>Aprovado o vencedor</i>, <i>Aprovado o vencido</i> ou equivalente "
+        "não conta como saída; vai para <a href=\"#descartados\">Registros "
+        "descartados</a> informando que <i>Ciência do vencedor</i> não conta "
+        "como saída porque <b>Rejeitado o voto</b> já contou. Preservam-se "
+        "<code>idReuniao</code>, <code>idComissao</code>, <code>idProcesso</code>, "
+        "<code>nrOrdem</code>, <code>id_saida</code>, <code>id_saida_origem</code>, "
+        "<code>comissao_atual</code> e campos <code>motivo</code>/"
+        "<code>motivo_descartado</code>.</li>",
         "<li><b>C/NC</b>: classificação inferida quando o texto normalizado "
         "da <code>deliberacao</code> contém <i>conclusiv</i>; demais saídas "
         "normais são NC.</li>",
@@ -1545,7 +1612,11 @@ def gerar_relatorio_html(
             secao_descartados,
             "\n",
             "".join(notas),
-            "\n</main>\n</body>\n</html>\n",
+            "\n</main>\n",
+            '<p class="aviso">Ciência do Vencedor está excluído desse relatório '
+            "- as proposições que tiveram ciência do vencedor já foram "
+            "contabilizadas no momento da rejeição do voto do relator</p>\n",
+            "</body>\n</html>\n",
         ]
     )
     caminho.parent.mkdir(parents=True, exist_ok=True)
@@ -2013,6 +2084,8 @@ def main() -> int:
                 "C quando deliberacao contém 'conclusiv'; senão NC",
                 "Aprovado o projeto / Aprovado o substitutivo / Aprovado o PDL contam",
                 "deliberacao contém 'redação final' => Redação Final separada",
+                "Rejeitado o voto conta como emissão/rejeição de parecer",
+                "Ciência do vencedor/Ciência do voto vencedor/Ciência do voto vencido/Ciência do vencido/Aprovado o voto vencedor/Aprovado o voto vencido/Aprovado o vencedor/Aprovado o vencido não conta; registro descartado porque Rejeitado o voto já contou",
                 "registros descartados listados; Concedida vista omitida",
             ],
             registros_descartados=registros_descartados,

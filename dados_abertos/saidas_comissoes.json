@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-07T19:23:02-03:00",
+ "atualizado_em": "2026-12-08T19:49:27-03:00",
  "fonte": {
   "nome": "Dados Abertos da ALESP",
   "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/",
@@ -763,20 +763,30 @@
    "sigla": "CAMM",
    "nome": "Comissão de Assuntos Metropolitanos e Municipais",
    "ano": 2025,
-   "gerado_em": "2026-12-07T19:19:17-03:00",
+   "gerado_em": "2026-12-08T19:48:56-03:00",
    "dados_obtidos_em": "2026-12-07T15:57:18-03:00",
    "totais": {
-    "saidas": 21,
+    "saidas": 22,
     "redacoes_finais": 0,
-    "total_saidas": 21,
-    "proposicoes_com_saida": 21,
+    "total_saidas": 22,
+    "proposicoes_com_saida": 22,
     "proposicoes_com_redacao_final": 0,
     "saidas_conclusivas": 0,
-    "saidas_nao_conclusivas": 21
+    "saidas_nao_conclusivas": 22
    },
    "tabela": [
     {
      "tipo": "PL",
+     "saidas": 19,
+     "redacoes_finais": 0,
+     "total_saidas": 19,
+     "proposicoes_com_saida": 19,
+     "proposicoes_com_redacao_final": 0,
+     "saidas_conclusivas": 0,
+     "saidas_nao_conclusivas": 19
+    },
+    {
+     "tipo": "PL - Outros",
      "saidas": 18,
      "redacoes_finais": 0,
      "total_saidas": 18,
@@ -784,16 +794,6 @@
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 0,
      "saidas_nao_conclusivas": 18
-    },
-    {
-     "tipo": "PL - Outros",
-     "saidas": 17,
-     "redacoes_finais": 0,
-     "total_saidas": 17,
-     "proposicoes_com_saida": 17,
-     "proposicoes_com_redacao_final": 0,
-     "saidas_conclusivas": 0,
-     "saidas_nao_conclusivas": 17
     },
     {
      "tipo": "PL - Denominação",
@@ -897,13 +897,13 @@
     },
     {
      "tipo": "Total",
-     "saidas": 21,
+     "saidas": 22,
      "redacoes_finais": 0,
-     "total_saidas": 21,
-     "proposicoes_com_saida": 21,
+     "total_saidas": 22,
+     "proposicoes_com_saida": 22,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 0,
-     "saidas_nao_conclusivas": 21
+     "saidas_nao_conclusivas": 22
     }
    ],
    "redacoes_finais_por_tipo": {
@@ -1423,16 +1423,16 @@
    "sigla": "CCJR",
    "nome": "Comissão de Constituição, Justiça e Redação",
    "ano": 2025,
-   "gerado_em": "2026-12-07T19:19:52-03:00",
+   "gerado_em": "2026-12-08T19:49:00-03:00",
    "dados_obtidos_em": "2026-12-07T15:57:18-03:00",
    "totais": {
-    "saidas": 1009,
+    "saidas": 1010,
     "redacoes_finais": 87,
-    "total_saidas": 1096,
-    "proposicoes_com_saida": 1086,
+    "total_saidas": 1097,
+    "proposicoes_com_saida": 1087,
     "proposicoes_com_redacao_final": 87,
     "saidas_conclusivas": 48,
-    "saidas_nao_conclusivas": 961
+    "saidas_nao_conclusivas": 962
    },
    "tabela": [
     {
@@ -1497,13 +1497,13 @@
     },
     {
      "tipo": "PR",
-     "saidas": 12,
+     "saidas": 13,
      "redacoes_finais": 0,
-     "total_saidas": 12,
-     "proposicoes_com_saida": 12,
+     "total_saidas": 13,
+     "proposicoes_com_saida": 13,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 0,
-     "saidas_nao_conclusivas": 12
+     "saidas_nao_conclusivas": 13
     },
     {
      "tipo": "PLC",
@@ -1557,13 +1557,13 @@
     },
     {
      "tipo": "Total",
-     "saidas": 1009,
+     "saidas": 1010,
      "redacoes_finais": 87,
-     "total_saidas": 1096,
-     "proposicoes_com_saida": 1086,
+     "total_saidas": 1097,
+     "proposicoes_com_saida": 1087,
      "proposicoes_com_redacao_final": 87,
      "saidas_conclusivas": 48,
-     "saidas_nao_conclusivas": 961
+     "saidas_nao_conclusivas": 962
     }
    ],
    "redacoes_finais_por_tipo": {
@@ -2083,37 +2083,37 @@
    "sigla": "CDD",
    "nome": "Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais",
    "ano": 2025,
-   "gerado_em": "2026-12-07T19:20:15-03:00",
+   "gerado_em": "2026-12-08T19:49:03-03:00",
    "dados_obtidos_em": "2026-12-07T15:57:18-03:00",
    "totais": {
-    "saidas": 42,
+    "saidas": 43,
     "redacoes_finais": 0,
-    "total_saidas": 42,
-    "proposicoes_com_saida": 42,
+    "total_saidas": 43,
+    "proposicoes_com_saida": 43,
     "proposicoes_com_redacao_final": 0,
     "saidas_conclusivas": 14,
-    "saidas_nao_conclusivas": 28
+    "saidas_nao_conclusivas": 29
    },
    "tabela": [
     {
      "tipo": "PL",
-     "saidas": 32,
+     "saidas": 33,
      "redacoes_finais": 0,
-     "total_saidas": 32,
-     "proposicoes_com_saida": 32,
+     "total_saidas": 33,
+     "proposicoes_com_saida": 33,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 4,
-     "saidas_nao_conclusivas": 28
+     "saidas_nao_conclusivas": 29
     },
     {
      "tipo": "PL - Outros",
-     "saidas": 26,
+     "saidas": 27,
      "redacoes_finais": 0,
-     "total_saidas": 26,
-     "proposicoes_com_saida": 26,
+     "total_saidas": 27,
+     "proposicoes_com_saida": 27,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 0,
-     "saidas_nao_conclusivas": 26
+     "saidas_nao_conclusivas": 27
     },
     {
      "tipo": "PL - Denominação",
@@ -2217,13 +2217,13 @@
     },
     {
      "tipo": "Total",
-     "saidas": 42,
+     "saidas": 43,
      "redacoes_finais": 0,
-     "total_saidas": 42,
-     "proposicoes_com_saida": 42,
+     "total_saidas": 43,
+     "proposicoes_com_saida": 43,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 14,
-     "saidas_nao_conclusivas": 28
+     "saidas_nao_conclusivas": 29
     }
    ],
    "redacoes_finais_por_tipo": {
@@ -3403,37 +3403,37 @@
    "sigla": "CEC",
    "nome": "Comissão de Educação e Cultura",
    "ano": 2025,
-   "gerado_em": "2026-12-07T19:21:02-03:00",
+   "gerado_em": "2026-12-08T19:49:10-03:00",
    "dados_obtidos_em": "2026-12-07T15:57:18-03:00",
    "totais": {
-    "saidas": 72,
+    "saidas": 73,
     "redacoes_finais": 0,
-    "total_saidas": 72,
-    "proposicoes_com_saida": 72,
+    "total_saidas": 73,
+    "proposicoes_com_saida": 73,
     "proposicoes_com_redacao_final": 0,
     "saidas_conclusivas": 53,
-    "saidas_nao_conclusivas": 19
+    "saidas_nao_conclusivas": 20
    },
    "tabela": [
     {
      "tipo": "PL",
-     "saidas": 38,
+     "saidas": 39,
      "redacoes_finais": 0,
-     "total_saidas": 38,
-     "proposicoes_com_saida": 38,
+     "total_saidas": 39,
+     "proposicoes_com_saida": 39,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 19,
-     "saidas_nao_conclusivas": 19
+     "saidas_nao_conclusivas": 20
     },
     {
      "tipo": "PL - Outros",
-     "saidas": 17,
+     "saidas": 18,
      "redacoes_finais": 0,
-     "total_saidas": 17,
-     "proposicoes_com_saida": 17,
+     "total_saidas": 18,
+     "proposicoes_com_saida": 18,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 0,
-     "saidas_nao_conclusivas": 17
+     "saidas_nao_conclusivas": 18
     },
     {
      "tipo": "PL - Denominação",
@@ -3537,13 +3537,13 @@
     },
     {
      "tipo": "Total",
-     "saidas": 72,
+     "saidas": 73,
      "redacoes_finais": 0,
-     "total_saidas": 72,
-     "proposicoes_com_saida": 72,
+     "total_saidas": 73,
+     "proposicoes_com_saida": 73,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 53,
-     "saidas_nao_conclusivas": 19
+     "saidas_nao_conclusivas": 20
     }
    ],
    "redacoes_finais_por_tipo": {
@@ -3568,37 +3568,37 @@
    "sigla": "CEC",
    "nome": "Comissão de Educação e Cultura",
    "ano": 2026,
-   "gerado_em": "2026-12-07T19:07:59-03:00",
+   "gerado_em": "2026-12-08T19:49:11-03:00",
    "dados_obtidos_em": "2026-12-07T15:57:18-03:00",
    "totais": {
-    "saidas": 31,
+    "saidas": 32,
     "redacoes_finais": 0,
-    "total_saidas": 31,
-    "proposicoes_com_saida": 31,
+    "total_saidas": 32,
+    "proposicoes_com_saida": 32,
     "proposicoes_com_redacao_final": 0,
     "saidas_conclusivas": 5,
-    "saidas_nao_conclusivas": 26
+    "saidas_nao_conclusivas": 27
    },
    "tabela": [
     {
      "tipo": "PL",
-     "saidas": 30,
+     "saidas": 31,
      "redacoes_finais": 0,
-     "total_saidas": 30,
-     "proposicoes_com_saida": 30,
+     "total_saidas": 31,
+     "proposicoes_com_saida": 31,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 4,
-     "saidas_nao_conclusivas": 26
+     "saidas_nao_conclusivas": 27
     },
     {
      "tipo": "PL - Outros",
-     "saidas": 23,
+     "saidas": 24,
      "redacoes_finais": 0,
-     "total_saidas": 23,
-     "proposicoes_com_saida": 23,
+     "total_saidas": 24,
+     "proposicoes_com_saida": 24,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 0,
-     "saidas_nao_conclusivas": 23
+     "saidas_nao_conclusivas": 24
     },
     {
      "tipo": "PL - Denominação",
@@ -3702,13 +3702,13 @@
     },
     {
      "tipo": "Total",
-     "saidas": 31,
+     "saidas": 32,
      "redacoes_finais": 0,
-     "total_saidas": 31,
-     "proposicoes_com_saida": 31,
+     "total_saidas": 32,
+     "proposicoes_com_saida": 32,
      "proposicoes_com_redacao_final": 0,
      "saidas_conclusivas": 5,
-     "saidas_nao_conclusivas": 26
+     "saidas_nao_conclusivas": 27
     }
    ],
    "redacoes_finais_por_tipo": {

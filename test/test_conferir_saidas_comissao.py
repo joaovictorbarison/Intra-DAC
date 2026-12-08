@@ -357,6 +357,218 @@ class RegistrosDescartadosTest(unittest.TestCase):
         self.assertNotIn("Concedida vista ao", html)
 
 
+class LinksAlespTest(unittest.TestCase):
+    def test_tabela_saidas_linka_proposicao_e_reuniao_no_portal_da_alesp(self) -> None:
+        linha = {
+            "id_documento": "1000548708",
+            "id_reuniao": "1000006751",
+            "id_comissao": "12447",
+            "nr_ordem": "9",
+            "tipo": "PL",
+            "numero_ano": "270/2024",
+            "data_iso": "2025-10-21",
+            "texto_saida": "Rejeitado o voto do Relator",
+            "motivo_conclusivo": "",
+            "conclusivo": "NC",
+            "classificacao": saidas.CLASSE_SAIDA,
+        }
+        html = saidas._tabela_saidas([linha])
+        self.assertIn('href="https://www.al.sp.gov.br/processo/1000548708"', html)
+        self.assertIn('href="https://www.al.sp.gov.br/comissao/reuniao/1000006751"', html)
+        self.assertIn("PL 270/2024", html)
+        self.assertIn("idReuniao", html)
+
+    def test_tabela_descartados_linka_proposicao_e_reuniao_no_portal_da_alesp(self) -> None:
+        item = {
+            "id_documento": "1000548708",
+            "id_reuniao": "1000006751",
+            "nr_ordem": "9",
+            "data_iso": "2025-10-21",
+            "deliberacao": "Rejeitado o voto do Relator",
+            "tipo_descartado": "Rejeitado o voto",
+            "motivo": saidas.MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA,
+            "reuniao_data": "2025-10-21T17:30:00.000+00:00",
+            "reuniao_situacao": "Realizada",
+        }
+        html = saidas._tabela_descartados([item])
+        self.assertIn('href="https://www.al.sp.gov.br/processo/1000548708"', html)
+        self.assertIn('href="https://www.al.sp.gov.br/comissao/reuniao/1000006751"', html)
+
+
+class RejeitadoVotoTest(unittest.TestCase):
+    def _xml(self, registros: list[tuple[str, str, str, str, str]]) -> str:
+        blocos = []
+        for data, id_reuniao, id_processo, nr_ordem, deliberacao in registros:
+            blocos.append(
+                f"""<reuniaoDeliberacao>
+                  <deliberacao>{deliberacao}</deliberacao>
+                  <dtReuniao>{data}</dtReuniao>
+                  <idProcesso>{id_processo}</idProcesso>
+                  <idReuniao>{id_reuniao}</idReuniao>
+                  <nrOrdem>{nr_ordem}</nrOrdem>
+                </reuniaoDeliberacao>"""
+            )
+        return "<reunioesDeliberacao>" + "\n".join(blocos) + "</reunioesDeliberacao>"
+
+    def _reunioes(self, ids_reuniao: set[str]) -> dict[str, list[dict[str, str]]]:
+        return {
+            id_reuniao: [
+                {
+                    "id_reuniao": id_reuniao,
+                    "id_comissao": "CEC_ID",
+                    "id_comissao_reuniao": "CEC_ID",
+                    "reuniao_data": "2026-01-01T17:00:00.000+00:00",
+                    "reuniao_situacao": "Realizada",
+                }
+            ]
+            for id_reuniao in ids_reuniao
+        }
+
+    def _coletar_saidas(self, xml: str, ids_reuniao: set[str]) -> list[dict]:
+        with tempfile.TemporaryDirectory() as tmp:
+            caminho = Path(tmp) / "deliberacoes.xml"
+            caminho.write_text(xml, encoding="utf-8")
+            return saidas.coletar_saidas(
+                caminho,
+                self._reunioes(ids_reuniao),
+                {},
+                ids_reuniao,
+                "CEC_ID",
+                "CEC",
+                "Comissão de Educação e Cultura",
+                "2026",
+            )
+
+    def _coletar_descartados(self, xml: str, ids_reuniao: set[str]) -> list[dict]:
+        with tempfile.TemporaryDirectory() as tmp:
+            caminho = Path(tmp) / "deliberacoes.xml"
+            caminho.write_text(xml, encoding="utf-8")
+            registros, _ = saidas.coletar_registros_descartados(
+                caminho,
+                self._reunioes(ids_reuniao),
+                ids_reuniao,
+                "CEC",
+                "2026",
+            )
+            return registros
+
+    def test_rejeitado_voto_conta_como_saida(self) -> None:
+        xml = self._xml(
+            [("2026-01-02T17:00:00.000+00:00", "R1", "P1", "9", "Rejeitado o voto do Relator, pela Comissão, e designado o Deputado X para redigir o vencedor contrário")]
+        )
+        contadas = self._coletar_saidas(xml, {"R1"})
+        descartados = self._coletar_descartados(xml, {"R1"})
+
+        self.assertEqual([o["id_documento"] for o in contadas], ["P1"])
+        saida = contadas[0]
+        self.assertEqual(saida["id_saida"], "R1:CEC_ID:P1")
+        self.assertEqual(saida["id_saida_origem"], "R1:P1")
+        self.assertEqual(saida["id_reuniao"], "R1")
+        self.assertEqual(saida["id_comissao"], "CEC_ID")
+        self.assertEqual(saida["id_documento"], "P1")
+        self.assertEqual(saida["nr_ordem"], "9")
+        self.assertNotIn("P1", {o["id_documento"] for o in descartados})
+
+    def test_rejeitado_voto_conta_mesmo_com_ciencia_do_vencedor_na_reuniao_posterior(self) -> None:
+        xml = self._xml(
+            [
+                ("2026-01-02T17:00:00.000+00:00", "R1", "P1", "9", "Rejeitado o voto do Relator"),
+                ("2026-01-09T17:00:00.000+00:00", "R2", "P1", "1", "Ciência do voto vencedor"),
+            ]
+        )
+        ids_reuniao = {"R1", "R2"}
+        contadas = self._coletar_saidas(xml, ids_reuniao)
+        descartados = self._coletar_descartados(xml, ids_reuniao)
+
+        rejeitados = [o for o in contadas if o["id_documento"] == "P1"]
+        self.assertEqual(len(rejeitados), 1)
+        self.assertNotIn("Rejeitado o voto", {o["tipo_descartado"] for o in descartados if o["id_documento"] == "P1"})
+
+        ciencia = next(o for o in descartados if o["id_documento"] == "P1")
+        self.assertEqual(ciencia["id_reuniao"], "R2")
+        self.assertEqual(ciencia["tipo_descartado"], "Ciência do voto vencedor")
+        self.assertEqual(ciencia["motivo"], saidas.MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA)
+        self.assertEqual(ciencia["motivo_descartado"], saidas.MOTIVO_CIENCIA_VOTO_VENCEDOR_JA_SAIDA)
+        self.assertIn("Ciência do vencedor não conta como saída", ciencia["motivo"])
+        self.assertIn("Rejeitado o voto já contou", ciencia["motivo"])
+
+    def test_ciencia_do_vencedor_e_variantes_vao_para_registros_descartados(self) -> None:
+        variantes = [
+            "Ciência do vencedor",
+            "Ciência do voto vencedor",
+            "Ciência do voto vencido",
+            "Ciência do vencido",
+            "Ciência do vencedor contrário",
+            "Aprovado o voto vencido",
+            "Aprovado o voto vencedor",
+            "Aprovado o vencedor",
+            "Aprovado o vencido",
+        ]
+        for variante in variantes:
+            with self.subTest(variante=variante):
+                self.assertTrue(saidas.registro_ciencia_voto_vencedor(variante))
+                xml = self._xml(
+                    [
+                        ("2026-01-02T17:00:00.000+00:00", "R1", "P1", "1", "Rejeitado o voto do Relator"),
+                        ("2026-01-09T17:00:00.000+00:00", "R2", "P1", "1", variante),
+                    ]
+                )
+                contadas = self._coletar_saidas(xml, {"R1", "R2"})
+                descartados = self._coletar_descartados(xml, {"R1", "R2"})
+                self.assertEqual(len([o for o in contadas if o["id_documento"] == "P1"]), 1)
+                self.assertTrue(any(o["id_documento"] == "P1" for o in descartados))
+                self.assertTrue(all(o["motivo"] for o in descartados if o["id_documento"] == "P1"))
+
+    def test_nao_duplica_rejeitado_nem_ciencia_e_ignora_concedida_vista(self) -> None:
+        xml = self._xml(
+            [
+                ("2026-01-02T17:00:00.000+00:00", "R1", "P1", "1", "Rejeitado o voto do Relator"),
+                ("2026-01-09T17:00:00.000+00:00", "R2", "P1", "1", "Ciência do voto vencedor"),
+                ("2026-01-16T17:00:00.000+00:00", "R3", "P3", "1", "Concedida vista ao Deputado X"),
+                ("2026-01-16T17:00:00.000+00:00", "R4", "P4", "1", "Concedida Vista Conjunta ao Deputado X"),
+            ]
+        )
+        ids_reuniao = {"R1", "R2", "R3", "R4"}
+        contadas = self._coletar_saidas(xml, ids_reuniao)
+        descartados = self._coletar_descartados(xml, ids_reuniao)
+
+        p1_saidas = [o for o in contadas if o["id_documento"] == "P1"]
+        self.assertEqual(len(p1_saidas), 1)
+        self.assertEqual(len({o["id_saida"] for o in p1_saidas}), len(p1_saidas))
+        self.assertNotIn("P3", {o["id_documento"] for o in contadas})
+        self.assertNotIn("P4", {o["id_documento"] for o in contadas})
+        self.assertNotIn("P3", {o["id_documento"] for o in descartados})
+        self.assertNotIn("P4", {o["id_documento"] for o in descartados})
+
+    def test_nao_confunde_rejeitado_o_voto_vencido_ou_vencedor_com_rejeitado_o_voto(self) -> None:
+        for texto in ["Rejeitado o voto vencido", "Rejeitado o voto vencedor", "Rejeitado o parecer"]:
+            with self.subTest(texto=texto):
+                self.assertFalse(saidas.registro_rejeitado_voto(texto))
+
+
+class RegistrosSemReuniaoTest(unittest.TestCase):
+    def test_rejeitado_voto_com_idreuniao_sem_correspondente_fica_em_inconsistencias(self) -> None:
+        xml = """<reunioesDeliberacao>
+          <reuniaoDeliberacao>
+            <deliberacao>Rejeitado o voto do Relator</deliberacao>
+            <dtReuniao>2026-01-02T17:00:00.000+00:00</dtReuniao>
+            <idProcesso>P1</idProcesso>
+            <idReuniao>R-orfao</idReuniao>
+            <nrOrdem>9</nrOrdem>
+          </reuniaoDeliberacao>
+        </reunioesDeliberacao>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            caminho = Path(tmp) / "deliberacoes.xml"
+            caminho.write_text(xml, encoding="utf-8")
+            registros = saidas.listar_registros_sem_reuniao(caminho, {})
+
+        self.assertEqual(len(registros), 1)
+        self.assertEqual(registros[0]["id_reuniao"], "R-orfao")
+        self.assertEqual(registros[0]["id_documento"], "P1")
+        self.assertEqual(registros[0]["id_processo"], "P1")
+        self.assertEqual(registros[0]["nr_ordem"], "9")
+
+
 class ConclusividadeTest(unittest.TestCase):
     def test_conclusiva_detecta_aprovada_e_rejeitada_conclusivamente(self) -> None:
         self.assertTrue(

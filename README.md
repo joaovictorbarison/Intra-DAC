@@ -174,7 +174,7 @@ O bloco **"Reuniões convocadas"** no topo da aba *Início* é preenchido sozinh
 
 ### Entradas nas comissões (dados abertos)
 
-A aba **Entradas** mostra os quantitativos de entradas e reentradas por comissão e ano, a partir dos dados abertos da ALESP: tabela consolidada por tipo, Redação Final separada, C/NC e PLs por categoria. Há link para o **relatório HTML de detalhamento**, com cada proposição e o motivo da classificação.
+A aba **Entradas** mostra os quantitativos de entradas e reentradas por comissão e ano, a partir dos dados abertos da ALESP: tabela consolidada por tipo, Redação Final separada, C/NC e PLs por categoria. Há link para o **relatório HTML de detalhamento**, com cada proposição e o motivo da classificação. No HTML detalhado, onde aparecer uma proposição ou reunião, há link para a página correspondente no Portal da ALESP.
 
 Os arquivos ficam em `dados_abertos/` e são gerados por:
 
@@ -200,7 +200,9 @@ Redação Final só é contada na **CCJR**: a última aprovação anterior foi c
 
 Aba **Saídas**, no mesmo formato das **Entradas**. A intranet lê `dados_abertos/saidas_comissoes.json`, renderiza tabela consolidada por comissão/ano, cartões, PLs por categoria e demais tipos, metadados e links. Roteamento: `#saidas/SIGLA/ANO`; exemplo `#saidas/CCJR/2026`. **Detalhamento:** relatório HTML `*_saidas_relatorio.html`, incluindo `Registros descartados`, CSV completo `saidas_*`, CSV-resumo `contagem_saidas_*`.
 
-A fonte principal é `deliberacoes-comissoes.xml` dos Dados Abertos da ALESP. Conta-se registro que emite parecer da comissão — favorável, contrário ou outro —, resultado conclusivo de aprovação/rejeição, **Aprovado o projeto**, **Aprovado o substitutivo**, **Aprovado o PDL** ou equivalente reconhecido; a mesma proposição pode aparecer mais de uma vez no ano. Registros não contados são listados no relatório HTML em **Registros descartados**, com `idReuniao`, `nrOrdem`, `idProcesso`, data, `deliberacao`, tipo e motivo; **`Concedida vista` (inclusive conjunta) é omitida**.
+A fonte principal é `deliberacoes-comissoes.xml` dos Dados Abertos da ALESP. Conta-se registro que emite parecer da comissão — favorável, contrário ou outro —, resultado conclusivo de aprovação/rejeição, **Aprovado o projeto**, **Aprovado o substitutivo**, **Aprovado o PDL**, **Rejeitado o voto** ou equivalente reconhecido; a mesma proposição pode aparecer mais de uma vez no ano. Registros não contados são listados no relatório HTML em **Registros descartados**, com `idReuniao`, `nrOrdem`, `idProcesso`, data, `deliberacao`, tipo e motivo; **`Concedida vista` (inclusive conjunta) é omitida**.
+
+**Rejeitado o voto** conta como emissão/rejeição de parecer. **Ciência do vencedor**, **Ciência do voto vencedor**, **Ciência do voto vencido**, **Ciência do vencido**, **Aprovado o voto vencedor**, **Aprovado o voto vencido**, **Aprovado o vencedor**, **Aprovado o vencido** e equivalentes **não contam como saída**; aparecem em **Registros descartados** informando que a ciência não conta porque **Rejeitado o voto** já contou. No HTML detalhado, onde aparecer uma proposição ou reunião, há link para a página correspondente no Portal da ALESP.
 
 ```bash
 # 1. Baixa as bases XML necessárias do Portal de Dados Abertos

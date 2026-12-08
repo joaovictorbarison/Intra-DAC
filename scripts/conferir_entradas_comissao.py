@@ -91,6 +91,7 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
+import functools
 import json
 import re
 import sys
@@ -261,6 +262,48 @@ def data_br(iso: str) -> str:
     return iso
 
 
+ALESP_BASE_URL = "https://www.al.sp.gov.br"
+ALESP_PROCESSO_URL = ALESP_BASE_URL + "/processo/{id}"
+ALESP_REUNIAO_URL = ALESP_BASE_URL + "/comissao/reuniao/{id}"
+
+
+def url_proposicao_alesp(id_documento: str) -> str:
+    """URL da proposição no Portal da ALESP."""
+    id_processo = str(id_documento or "").strip()
+    if not id_processo:
+        return ""
+    return ALESP_PROCESSO_URL.format(id=id_processo)
+
+
+def url_reuniao_alesp(id_reuniao: str) -> str:
+    """URL da reunião no Portal da ALESP."""
+    id_reuniao_limpo = str(id_reuniao or "").strip()
+    if not id_reuniao_limpo:
+        return ""
+    return ALESP_REUNIAO_URL.format(id=id_reuniao_limpo)
+
+
+def _link_alesp(url: str, rotulo: object) -> str:
+    rotulo_texto = "" if rotulo is None else str(rotulo)
+    rotulo_html = escape(rotulo_texto)
+    if not url:
+        return rotulo_html
+    return f'<a href="{escape(url, quote=True)}">{rotulo_html}</a>'
+
+
+def link_proposicao_alesp(id_documento: str, rotulo: object | None = None) -> str:
+    """Link HTML para uma proposição, preservando o rótulo atual."""
+    rotulo_efetivo = id_documento if rotulo is None else rotulo
+    return _link_alesp(url_proposicao_alesp(id_documento), rotulo_efetivo)
+
+
+def link_reuniao_alesp(id_reuniao: str, rotulo: object | None = None) -> str:
+    """Link HTML para uma reunião, preservando o rótulo atual."""
+    rotulo_efetivo = id_reuniao if rotulo is None else rotulo
+    return _link_alesp(url_reuniao_alesp(id_reuniao), rotulo_efetivo)
+
+
+@functools.lru_cache(maxsize=None)
 def montar_alvos(sigla: str, nome: str) -> set[str]:
     """Os 4 textos normalizados de entrada/reentrada, por sigla e nome completo."""
     alvos = {
@@ -1190,7 +1233,9 @@ def _tabela_entradas(
                 f'<span class="selo {classe_selo}">{escape(l["conclusivo"])}</span>'
             )
 
-        extras = [f'<span class="id">id {escape(l["id_documento"])}</span>']
+        extras = [
+            f'<span class="id">id {link_proposicao_alesp(l["id_documento"], l["id_documento"])}</span>'
+        ]
         if l.get("tipo_processo"):
             extras.append(f'<span class="id">{escape(l["tipo_processo"])}</span>')
         if l["tipo"] == "PL" and ementas.get(l["id_documento"]):
@@ -1224,9 +1269,11 @@ def _tabela_entradas(
                     + "</span>"
                 )
 
+        titulo_proposicao = f"{l['tipo']} {l['numero_ano']}".strip()
         proposicao = (
-            f"{selo}<br><strong>{escape(l['tipo'])} "
-            f"{escape(l['numero_ano'])}</strong><br>"
+            f"{selo}<br><strong>"
+            + link_proposicao_alesp(l["id_documento"], titulo_proposicao)
+            + "</strong><br>"
             + "<br>".join(extras)
         )
         partes.append(

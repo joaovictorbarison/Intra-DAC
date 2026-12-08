@@ -242,6 +242,7 @@
           <li><strong>Conclusiva (C) / não conclusiva (NC):</strong> regra por espécie (PEC, Moção, PL de utilidade pública, denominação, datas comemorativas, consolidação) e, nos demais casos, a marca “(deliberação conclusiva)” do despacho inicial.</li>
           <li>Os PLs são classificados em Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística, por indexador ou texto da ementa.</li>
           <li>Processos que não constam de <code>proposituras.xml</code> são resolvidos pela API do portal e entram como tipo “Processos”.</li>
+          <li><strong>Links no relatório detalhado:</strong> onde aparecer uma proposição ou reunião, há link para a página correspondente no Portal da ALESP.</li>
         </ul>
       </details>
     </section>
@@ -299,7 +300,7 @@
             <tbody id="saidas-corpo"></tbody>
           </table>
         </div>
-        <p class="entradas-nota">Cada ocorrência reconhecida conta; a mesma proposição pode aparecer mais de uma vez no ano. <strong>Saída</strong> inclui parecer favorável/contrário/outro, resultado conclusivo aprovado/rejeitado, <code>Aprovado o projeto</code>, <code>Aprovado o substitutivo</code>, <code>Aprovado o PDL</code>, formas equivalentes. <strong>Redação Final</strong> fica em coluna própria, fora de C/NC e fora do tipo comum. <strong>Concl.</strong>/<strong>Não concl.</strong> contam apenas saídas normais.</p>
+        <p class="entradas-nota">Cada ocorrência reconhecida conta; a mesma proposição pode aparecer mais de uma vez no ano. <strong>Saída</strong> inclui parecer favorável/contrário/outro, resultado conclusivo aprovado/rejeitado, <code>Aprovado o projeto</code>, <code>Aprovado o substitutivo</code>, <code>Aprovado o PDL</code>, <code>Rejeitado o voto</code>, formas equivalentes. <strong>Redação Final</strong> fica em coluna própria, fora de C/NC e fora do tipo comum. <strong>Concl.</strong>/<strong>Não concl.</strong> contam apenas saídas normais.</p>
       </div>
 
       <div id="saidas-vazio" class="entradas-vazio" hidden></div>
@@ -311,8 +312,9 @@
           <li>Comissão: <code>idReuniao</code> → <code>reunioes-comissoes.xml</code> → <code>idComissao</code> → <code>comissoes-permanentes.xml</code>. Tipo, número e ementa: <code>proposituras.xml</code>; <code>Processos</code> fora de proposituras são resolvidos pela API quando possível. Ano: <code>dtReuniao</code>.</li>
           <li><strong>PL - Outros, Denominação, Utilidade Pública, Datas Comemorativas, Municípios de Interesse Turístico ou Estância Turística</strong>; prioridade Denominação &gt; Utilidade Pública &gt; Datas Comemorativas &gt; Turismo &gt; Outros, por indexador/ementa. Demais tipos: PR, PLC, PEC, PDL, Processos, Moções.</li>
           <li><strong>C/NC inferido:</strong> C quando o texto normalizado da <code>deliberacao</code> contém <code>conclusiv</code>; demais saídas normais são NC; Redação Final separada.</li>
-          <li><strong>Registros descartados:</strong> no relatório HTML detalhado, lista registros não contados com <code>idReuniao</code>, <code>nrOrdem</code>, <code>idProcesso</code>, data, <code>deliberacao</code>, tipo e motivo. Inclui <code>Aprovada cota</code>, <code>Aprovada a juntada</code>, <code>Aprovado o voto vencido</code>, <code>Ciência do vencedor</code>, <code>Ciência do voto vencedor</code>, <code>Ciência do voto vencido</code>, <code>Ciência do vencido</code>, <code>Não deliberado</code>, <code>Rejeitado o voto</code>, <code>[SEM EFEITO]</code>, outros. <strong><code>Concedida vista</code>, inclusive conjunta, é omitida.</strong></li>
+          <li><strong>Registros descartados:</strong> no relatório HTML detalhado, lista registros não contados com <code>idReuniao</code>, <code>nrOrdem</code>, <code>idProcesso</code>, data, <code>deliberacao</code>, tipo e motivo. Inclui <code>Aprovada cota</code>, <code>Aprovada a juntada</code>, <code>Aprovado o voto vencido</code>, <code>Aprovado o voto vencedor</code>, <code>Aprovado o vencedor</code>, <code>Aprovado o vencido</code>, <code>Ciência do vencedor</code>, <code>Ciência do voto vencedor</code>, <code>Ciência do voto vencido</code>, <code>Ciência do vencido</code>, <code>Não deliberado</code>, <code>[SEM EFEITO]</code>, outros. <code>Rejeitado o voto</code> já conta; <code>Ciência do vencedor</code> e variantes não contam porque a rejeição já contou. <strong><code>Concedida vista</code>, inclusive conjunta, é omitida.</strong></li>
           <li><strong><code>idReuniao + idComissao + idProcesso</code> identifica saída por comissão; <code>idReuniao + idProcesso</code> é único na fonte; <code>nrOrdem</code> sozinho não é chave única.</strong> Registros com <code>idReuniao</code> sem correspondente em <code>reunioes-comissoes.xml</code> não são contados; quando correspondem a saídas reconhecidas, são registrados em <code>inconsistencias.registros_sem_reuniao</code> no JSON.</li>
+          <li><strong>Links no relatório detalhado:</strong> onde aparecer uma proposição ou reunião, há link para a página correspondente no Portal da ALESP.</li>
           <li><strong>Reuniões conjuntas:</strong> <code>idReuniao</code> pode ter várias <code>idComissao</code>. A saída conta somente na <code>comissao_atual</code> da proposição; <code>comissoes_reuniao</code> lista comissões vinculadas; <code>comissoes_deliberacao</code> lista comissões citadas. Comissões apenas citadas não recebem contagem extra.</li>
         </ul>
       </details>
