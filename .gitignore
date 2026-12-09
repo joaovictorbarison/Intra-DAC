@@ -20,6 +20,7 @@ config.js
 dados_abertos/*
 !dados_abertos/entradas_comissoes.json
 !dados_abertos/saidas_comissoes.json
+!dados_abertos/saidas_sem_parecer_comissoes.json
 !dados_abertos/download_meta.json
 !dados_abertos/*_relatorio.html
 !dados_abertos/entradas_*_novos_criterios.csv

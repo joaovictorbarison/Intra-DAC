@@ -1,7 +1,27 @@
 /* ================================================================
-   Aba Entradas nas comissões (dados consolidados pelo script Python)
+   Aba Relatórios (Entradas, Saídas e Saídas Sem Parecer)
    Usa as variáveis de cor e medidas definidas em style.css.
    ================================================================ */
+
+.relatorios-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.relatorios-chips .pilula {
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-weight: 500;
+}
+
+.relatorios-chips .pilula.ativo,
+.relatorios-chips .pilula[aria-pressed="true"] {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--sobre-destaque);
+}
 
 .entradas-controles {
   display: flex;

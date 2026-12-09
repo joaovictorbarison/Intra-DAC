@@ -12,7 +12,7 @@ Dê um **duplo clique no arquivo `index.html`** na pasta do projeto. A página a
 
 - a **agenda de reuniões convocadas** (API do Legis) não carrega: aberta em `file://`, o navegador bloqueia a chamada, porque a API só libera origens `http`;
 - as **listas editáveis** (Telefones, Links, Despachos) não têm efeito, porque a página não consegue ler nem gravar `dados-editaveis.json`;
-- a aba **Entradas** não carrega a tabela, porque o navegador bloqueia a leitura de `dados_abertos/entradas_comissoes.json` em `file://`.
+- a aba **Relatórios → Entradas** não carrega a tabela, porque o navegador bloqueia a leitura de `dados_abertos/entradas_comissoes.json` em `file://`.
 
 Para ter tudo funcionando, rode um dos servidores do projeto (porta **8123**):
 
@@ -172,9 +172,19 @@ O bloco **"Reuniões convocadas"** no topo da aba *Início* é preenchido sozinh
 - Se a API não responder ou não houver reunião na janela, o bloco continua no topo e mostra a mensagem de "sem reuniões convocadas".
 - Ajustes (janela de dias, máximo de itens, URLs) ficam em `CONFIG_REUNIOES`, no `dados.js`. `REUNIOES_RESERVA` é uma lista manual que só aparece se a API falhar — deixe `[]` para depender só da API.
 
-### Entradas nas comissões (dados abertos)
+### Relatórios
 
-A aba **Entradas** mostra os quantitativos de entradas e reentradas por comissão e ano, a partir dos dados abertos da ALESP: tabela consolidada por tipo, Redação Final separada, C/NC e PLs por categoria. Há link para o **relatório HTML de detalhamento**, com cada proposição e o motivo da classificação. No HTML detalhado, onde aparecer uma proposição ou reunião, há link para a página correspondente no Portal da ALESP.
+A aba **Relatórios** reúne três relatórios selecionáveis por chips: **Entradas**, **Saídas** e **Saídas Sem Parecer**. Rotas:
+
+- `#relatorios` / `#relatorios/entradas` — **Entradas**;
+- `#relatorios/saidas` — **Saídas**;
+- `#relatorios/saidas-sem-parecer` — **Saídas Sem Parecer**.
+
+As rotas profundas `#relatorios/entradas/SIGLA/ANO`, `#relatorios/saidas/SIGLA/ANO` e `#relatorios/saidas-sem-parecer/SIGLA/ANO` abrem o relatório já selecionado. **Aliases legados** `#entradas...`, `#saidas...` e `#saidas-sem-parecer...` continuam funcionando, inclusive com `SIGLA/ANO`.
+
+### Relatórios: Entradas nas comissões (dados abertos)
+
+A aba **Relatórios**, no chip **Entradas**, mostra os quantitativos de entradas e reentradas por comissão e ano, a partir dos dados abertos da ALESP: tabela consolidada por tipo, Redação Final separada, C/NC e PLs por categoria. Há link para o **relatório HTML de detalhamento**, com cada proposição e o motivo da classificação. No HTML detalhado, onde aparecer uma proposição ou reunião, há link para a página correspondente no Portal da ALESP.
 
 Os arquivos ficam em `dados_abertos/` e são gerados por:
 
@@ -196,9 +206,9 @@ Redação Final só é contada na **CCJR**: a última aprovação anterior foi c
 - **Deploy:** os XMLs e CSVs grandes ficam fora do Git, mas o índice, `download_meta.json`, HTMLs `*_relatorio.html` e `entradas_*_novos_criterios.csv` são liberados.
 - **Sem `--relatorio`:** a tabela aparece, mas o botão de detalhamento fica desabilitado.
 
-### Saídas nas comissões (dados abertos)
+### Relatórios: Saídas nas comissões (dados abertos)
 
-Aba **Saídas**, no mesmo formato das **Entradas**. A intranet lê `dados_abertos/saidas_comissoes.json`, renderiza tabela consolidada por comissão/ano, cartões, PLs por categoria e demais tipos, metadados e links. Roteamento: `#saidas/SIGLA/ANO`; exemplo `#saidas/CCJR/2026`. **Detalhamento:** relatório HTML `*_saidas_relatorio.html`, incluindo `Registros descartados`, CSV completo `saidas_*`, CSV-resumo `contagem_saidas_*`.
+No chip **Saídas**, no mesmo formato das **Entradas**. A intranet lê `dados_abertos/saidas_comissoes.json`, renderiza tabela consolidada por comissão/ano, cartões, PLs por categoria e demais tipos, metadados e links. Roteamento: `#relatorios/saidas/SIGLA/ANO`; exemplo `#relatorios/saidas/CCJR/2026` (alias legado `#saidas/...`). **Detalhamento:** relatório HTML `*_saidas_relatorio.html`, incluindo `Registros descartados`, CSV completo `saidas_*`, CSV-resumo `contagem_saidas_*`.
 
 A fonte principal é `deliberacoes-comissoes.xml` dos Dados Abertos da ALESP. Conta-se registro que emite parecer da comissão — favorável, contrário ou outro —, resultado conclusivo de aprovação/rejeição, **Aprovado o projeto**, **Aprovado o substitutivo**, **Aprovado o PDL**, **Rejeitado o voto** ou equivalente reconhecido; a mesma proposição pode aparecer mais de uma vez no ano. Registros não contados são listados no relatório HTML em **Registros descartados**, com `idReuniao`, `nrOrdem`, `idProcesso`, data, `deliberacao`, tipo e motivo; **`Concedida vista` (inclusive conjunta) é omitida**.
 
@@ -220,6 +230,18 @@ A comissão vem de `reunioes-comissoes.xml` + `comissoes-permanentes.xml`; tipo/
 **Reuniões conjuntas / atribuição exclusiva:** `reunioes-comissoes.xml` pode ter várias `reuniaoComissao` com o mesmo `idReuniao`, diferentes `idComissao`. A chave lógica da reunião é `idReuniao + idComissao`. `idReuniao + idProcesso` é único na fonte; `idReuniao + idComissao + idProcesso` identifica a saída por comissão (`id_saida`); `id_saida_origem` preserva `idReuniao + idProcesso`. A saída conta **somente em uma comissão**: `comissao_atual`, inferida pela última `Entrada`/`Reentrada` corrente da proposição em `tramitacao.xml`, restrita às comissões vinculadas ao `idReuniao`. Comissões meramente citadas (`comissoes_deliberacao`, por exemplo `Aprovado como parecer da CS, CFOP`) não geram contagem extra; `comissoes_reuniao` lista comissões vinculadas. Em reunião não conjunta, `comissao_atual` é a comissão da reunião. Casos conjuntos sem `comissao_atual` verificável não são atribuídos arbitrariamente. **Exemplo verificado:** PL 50/2024, `idReuniao=1100000081`, reunião `CS + CFOP`, `Entrada na Comissão de Saúde`, `Aprovado como parecer da CS, CFOP...`; saída conta somente em **CS**, não em CFOP.
 
 Registros em `deliberacoes-comissoes.xml` cujo `idReuniao` não tem correspondente em `reunioes-comissoes.xml` **não são contados** por comissão/ano; quando correspondem a saídas reconhecidas, são listados em `saidas_comissoes.json` em `inconsistencias.registros_sem_reuniao`, com `idReuniao`, `idProcesso`, data, `nrOrdem`, `deliberacao` e motivo. No snapshot atual, há **123 registros históricos órfãos** no XML completo em **23 reuniões**; **121** correspondem a saídas reconhecidas e são listados; os outros dois são `Ciência do vencido` e `Concedida vista`, que não contariam mesmo com reunião. São em 2004, 2005, 2007, 2008 e um registro em 2017; **nenhum pertence ao recorte CCJR 2026 verificado**.
+
+### Relatórios: Saídas Sem Parecer (quadros 5a, 5b e 6)
+
+O chip **Saídas Sem Parecer**, na aba **Relatórios**, concentra, por comissão e ano, ciclos encerrados sem emissão de parecer pela comissão. A intranet lê `dados_abertos/saidas_sem_parecer_comissoes.json`, renderiza os três quadros separados — **Quadro 5a Retiradas / Arquivadas**, **Quadro 5b Retiradas por Prazo Constitucional** e **Quadro 6 Não Apreciadas - Relator Especial** — com `Propositura | NC | C | Total`, PL subdividido, os demais tipos, cartões, metadados e links. Roteamento: `#relatorios/saidas-sem-parecer/SIGLA/ANO`; exemplo `#relatorios/saidas-sem-parecer/CCJR/2026` (alias legado `#saidas-sem-parecer/...`). **Total 5 = Total 5a + Total 5b**; **Total 6** é separado. **Redação Final** não integra estes quadros.
+
+```bash
+python scripts/extrair_saidas_sem_parecer.py --comissao SIGLA --ano ANO
+```
+
+Cada execução atualiza `saidas_sem_parecer_comissoes.json`, `dados_abertos/<sigla_ano>_saidas_sem_parecer_relatorio.html` e `dados_abertos/auditoria/saidas_sem_parecer_<SIGLA>_<ANO>.csv`. Qualquer comissão cadastrada e qualquer ano disponível podem ser processados.
+
+Regras: reconstrução cronológica; mesma regra de entrada/reentrada de Entradas; um ciclo só conta se nenhuma saída anterior — incluindo **Parecer Aprovado** na própria comissão — o tiver encerrado; a primeira saída válida vence. **5a:** retirada/arquivamento. **5b:** proposição de autoria do Governador **ou** com veto + `Incluído na Ordem do Dia`, sem emissão de parecer ou outra saída após a última entrada/reentrada; `Comunicado Vencimento do Prazo` não é exigido. **6:** sem emissão de parecer após a última entrada/reentrada e `Designado Relator Especial`, `Designado como Relator Especial`, `Designado novo Relator Especial`, `Designada Relatora Especial`, `Relator Especial designado`, `Relatora Especial designada`, `Designado(a) Relator(a) Especial`, `Designado(a) como Relator(a) Especial`, ou variações `Designado`/`Designada`, `Relator`/`Relatora`, `novo`/`nova`, `como`. `C`/`NC` seguem as regras de conclusividade de Entradas. CSV de auditoria: `quadro`, `numero_ano`, `tipo`, `subtipo_pl`, `regime_nc_c`, `data_entrada_comissao`, `data_saida`, `texto_tramitacao_saida`, `ementa`.
 
 ### O que fica salvo no navegador
 
@@ -264,7 +286,7 @@ Edite o arquivo `base_conhecimento.js` e acrescente objetos ao array `BASE_CONHE
 ## Verificação rápida (depois de qualquer mudança)
 
 1. Duplo clique no `index.html` — a página abre sem erro no console (F12 no navegador → aba "Console" deve estar limpa).
-2. As abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#despachos`, `#links`, `#telefones`, `#entradas` e `#saidas`.
+2. As abas abrem e a URL mostra `#inicio`, `#checklist`, `#passo-a-passo`, `#manuais`, `#despachos`, `#links`, `#telefones` e `#relatorios`. Dentro de **Relatórios**, use `#relatorios/entradas`, `#relatorios/saidas` e `#relatorios/saidas-sem-parecer`.
 3. O botão **voltar** do navegador volta para a aba anterior.
 4. A busca funciona com e sem acento (`vista` e `vísta` encontram o mesmo).
 5. O botão **Copiar** da tabela copia o ramal (ou mostra o número no próprio botão, se o navegador bloquear).

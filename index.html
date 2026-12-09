@@ -35,8 +35,7 @@
     <button type="button" data-aba="checklist" data-editavel-texto="aba-checklist">Checklist</button>
     <button type="button" data-aba="manuais" data-editavel-texto="aba-manuais">Manuais</button>
     -->
-    <button type="button" data-aba="entradas">Entradas</button>
-    <button type="button" data-aba="saidas">Saídas</button>
+    <button type="button" data-aba="relatorios">Relatórios</button>
     <button type="button" data-aba="congresso">Pauta de Congresso</button>
     <button type="button" data-aba="despachos" data-editavel-texto="aba-despachos">Despachos Prontos</button>
     <button type="button" data-aba="links" data-editavel-texto="aba-links">Links úteis</button>
@@ -177,8 +176,22 @@
       <p id="pauta-vazio" class="sem-reunioes">Nenhuma proposição adicionada à pauta.</p>
     </section>
 
-    <!-- Aba: Entradas nas comissões (dados consolidados pelo script Python) -->
-    <section id="aba-entradas" aria-labelledby="titulo-entradas" hidden>
+    <!-- Aba: Relatórios (Entradas, Saídas e Saídas Sem Parecer) -->
+    <section id="aba-relatorios" aria-labelledby="titulo-relatorios" hidden>
+      <div class="relatorios-chips" role="group" aria-label="Escolher relatório">
+        <button type="button" class="pilula ativo" data-relatorio="entradas" aria-pressed="true">Entradas</button>
+        <button type="button" class="pilula" data-relatorio="saidas" aria-pressed="false">Saídas</button>
+        <button type="button" class="pilula" data-relatorio="saidas-sem-parecer" aria-pressed="false">Saídas Sem Parecer</button>
+      </div>
+
+      <div class="guia-cabecalho relatorios-cabecalho">
+        <p class="etiqueta">Dados abertos</p>
+        <h2 id="titulo-relatorios">Relatórios</h2>
+        <p class="lead">Consulte os relatórios de <strong>Entradas</strong>, <strong>Saídas</strong> e <strong>Saídas Sem Parecer</strong>. Escolha um dos três chips acima.</p>
+      </div>
+
+      <!-- Relatório interno: Entradas nas comissões (dados consolidados pelo script Python) -->
+      <section id="aba-entradas" aria-labelledby="titulo-entradas">
       <div class="guia-cabecalho">
         <p class="etiqueta">Dados abertos</p>
         <h2 id="titulo-entradas">Entradas nas comissões</h2>
@@ -247,8 +260,8 @@
       </details>
     </section>
 
-    <!-- Aba: Saídas nas comissões (dados consolidados pelo script Python) -->
-    <section id="aba-saidas" aria-labelledby="titulo-saidas" hidden>
+      <!-- Relatório interno: Saídas nas comissões (dados consolidados pelo script Python) -->
+      <section id="aba-saidas" aria-labelledby="titulo-saidas" hidden>
       <div class="guia-cabecalho">
         <p class="etiqueta">Dados abertos</p>
         <h2 id="titulo-saidas">Saídas nas comissões</h2>
@@ -318,6 +331,94 @@
           <li><strong>Reuniões conjuntas:</strong> <code>idReuniao</code> pode ter várias <code>idComissao</code>. A saída conta somente na <code>comissao_atual</code> da proposição; <code>comissoes_reuniao</code> lista comissões vinculadas; <code>comissoes_deliberacao</code> lista comissões citadas. Comissões apenas citadas não recebem contagem extra.</li>
         </ul>
       </details>
+    </section>
+
+      <!-- Relatório interno: Saídas Sem Parecer (quadros 5a, 5b e 6; ciclos sem emissão de parecer) -->
+      <section id="aba-saidas-sem-parecer" aria-labelledby="titulo-saidas-sem-parecer" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Dados abertos</p>
+        <h2 id="titulo-saidas-sem-parecer">Saídas Sem Parecer</h2>
+        <p class="lead">Ciclos encerrados em comissões <strong>sem emissão de parecer</strong>, por comissão e ano. Concentra os Quadros <strong>5a</strong>, <strong>5b</strong> e <strong>6</strong>, por propositura e conclusividade, com links para HTML detalhado e CSV de auditoria.</p>
+      </div>
+
+      <div class="entradas-controles">
+        <div class="campo">
+          <label for="saidas-sem-parecer-comissao">Comissão</label>
+          <select id="saidas-sem-parecer-comissao"></select>
+        </div>
+        <div class="campo">
+          <label for="saidas-sem-parecer-ano">Ano</label>
+          <select id="saidas-sem-parecer-ano"></select>
+        </div>
+        <button type="button" class="botao botao-suave" id="saidas-sem-parecer-atualizar">Atualizar</button>
+      </div>
+
+      <p id="saidas-sem-parecer-status" class="entradas-status" role="status" aria-live="polite"></p>
+      <div id="saidas-sem-parecer-meta" class="entradas-meta" hidden></div>
+      <div id="saidas-sem-parecer-cartoes" class="entradas-cartoes" hidden></div>
+
+      <div id="saidas-sem-parecer-quadro" class="entradas-quadro" hidden>
+        <div class="entradas-quadro-topo">
+          <div>
+            <h3 id="saidas-sem-parecer-titulo-tabela">Tabela consolidada</h3>
+            <p id="saidas-sem-parecer-subtitulo"></p>
+          </div>
+          <div class="entradas-acoes">
+            <a id="saidas-sem-parecer-abrir-relatorio" class="botao" href="#" target="_blank" rel="noopener">Abrir detalhamento (HTML)</a>
+            <a id="saidas-sem-parecer-baixar-csv" class="botao botao-suave" href="#" download>Baixar CSV de auditoria</a>
+          </div>
+        </div>
+
+        <p id="saidas-sem-parecer-total5" class="entradas-nota"></p>
+
+        <section class="entradas-quadro" aria-labelledby="saidas-sem-parecer-titulo-5a">
+          <h3 id="saidas-sem-parecer-titulo-5a">Quadro 5a — Retiradas / Arquivadas</h3>
+          <div class="tabela-rolante">
+            <table id="tabela-saidas-sem-parecer-5a" class="tabela-entradas">
+              <thead><tr><th scope="col">Propositura</th><th scope="col" class="num">NC</th><th scope="col" class="num">C</th><th scope="col" class="num">Total</th></tr></thead>
+              <tbody id="saidas-sem-parecer-corpo-5a"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="entradas-quadro" aria-labelledby="saidas-sem-parecer-titulo-5b">
+          <h3 id="saidas-sem-parecer-titulo-5b">Quadro 5b — Retiradas por Prazo Constitucional</h3>
+          <div class="tabela-rolante">
+            <table id="tabela-saidas-sem-parecer-5b" class="tabela-entradas">
+              <thead><tr><th scope="col">Propositura</th><th scope="col" class="num">NC</th><th scope="col" class="num">C</th><th scope="col" class="num">Total</th></tr></thead>
+              <tbody id="saidas-sem-parecer-corpo-5b"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="entradas-quadro" aria-labelledby="saidas-sem-parecer-titulo-6">
+          <h3 id="saidas-sem-parecer-titulo-6">Quadro 6 — Não Apreciadas - Relator Especial</h3>
+          <div class="tabela-rolante">
+            <table id="tabela-saidas-sem-parecer-6" class="tabela-entradas">
+              <thead><tr><th scope="col">Propositura</th><th scope="col" class="num">NC</th><th scope="col" class="num">C</th><th scope="col" class="num">Total</th></tr></thead>
+              <tbody id="saidas-sem-parecer-corpo-6"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <p class="entradas-nota"><strong>Total 5a</strong> + <strong>Total 5b</strong> = <strong>Total 5</strong>; <strong>Total 6</strong> é separado. PL é subdividido em Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística. Demais proposituras: PR, PLC, PEC, Processos, PDL, Moções. <strong>Redação Final</strong> não integra estes quadros. <strong>C</strong>/<strong>NC</strong> seguem a regra de conclusividade.</p>
+      </div>
+
+      <div id="saidas-sem-parecer-vazio" class="entradas-vazio" hidden></div>
+
+      <details class="entradas-ajuda">
+        <summary>Como os números são calculados</summary>
+        <ul>
+          <li>Ciclos cronológicos por proposição; mesma regra de <strong>Entrada/Reentrada na comissão</strong> por sigla e nome usada em Entradas.</li>
+          <li>Um ciclo só conta se nenhuma saída anterior — incluindo <strong>Parecer Aprovado</strong> na própria comissão — o tiver encerrado; a <strong>primeira saída válida</strong> vence.</li>
+          <li><strong>Quadro 5a:</strong> retiradas/arquivamentos reconhecidos; pedidos de retirada isolados e remoção apenas de pauta não contam.</li>
+          <li><strong>Quadro 5b:</strong> proposição de autoria do <strong>Governador</strong> <em>ou</em> com veto; <strong>Incluído na Ordem do Dia</strong>; sem emissão de parecer ou outra saída após a última entrada/reentrada. <strong>Comunicado Vencimento do Prazo</strong> não é exigido.</li>
+          <li><strong>Quadro 6:</strong> sem emissão de parecer após a última entrada/reentrada e uma das expressões: <code>Designado Relator Especial</code>, <code>Designado como Relator Especial</code>, <code>Designado novo Relator Especial</code>, <code>Designada Relatora Especial</code>, <code>Relator Especial designado</code>, <code>Relatora Especial designada</code>, <code>Designado(a) Relator(a) Especial</code>, <code>Designado(a) como Relator(a) Especial</code>.</li>
+          <li>O CSV traz <code>quadro</code>, <code>numero_ano</code>, <code>tipo</code>, <code>subtipo_pl</code>, <code>regime_nc_c</code>, <code>data_entrada_comissao</code>, <code>data_saida</code>, <code>texto_tramitacao_saida</code> e <code>ementa</code>.</li>
+        </ul>
+      </details>
+    </section>
+
     </section>
 
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
@@ -428,6 +529,7 @@
   <script src="config.js" defer></script>
   <script src="entradas.js?v=1" defer></script>
   <script src="saidas.js?v=1" defer></script>
+  <script src="saidas-sem-parecer.js?v=1" defer></script>
   <script src="app.js?v=50" defer></script>
 </body>
 </html>
