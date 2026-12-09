@@ -15,7 +15,8 @@ const {
   filtrarManuais,
   filtrarPorTexto,
   montaDespachoTexto,
-  buscarTudo
+  buscarTudo,
+  extrairPareceresPauta
 } = require('../app.js');
 
 /* ---------- normalizaTexto: ignora maiúsculas e acentos ---------- */
@@ -94,4 +95,61 @@ test('buscarTudo agrupa por tipo com contagem; vazio devolve três grupos vazios
 test('buscarTudo encontra por ramal e por descrição de link', () => {
   assert.strictEqual(buscarTudo('0004', DADOS_TESTE).telefones.itens.length, 1);
   assert.strictEqual(buscarTudo('tramitação', DADOS_TESTE).links.itens.length, 1);
+});
+
+/* ---------- Pauta de Congresso: emenda citada no parecer ---------- */
+function tramitacoesParecerCCJR(textoParecer) {
+  return [
+    { descricao: 'Distribuído: CCJR - Comissão de Constituição, Justiça e Redação.' },
+    { descricao: textoParecer }
+  ];
+}
+
+test('extrairPareceresPauta preserva emenda no parecer da CCJR (PL 914/2025)', () => {
+  const pareceres = extrairPareceresPauta(tramitacoesParecerCCJR(
+    'Publicado o Parecer nº 1752, de 2025, da Comissão de Constituição, Justiça e Redação, favorável à propositura com emenda. (D.A., pág. 25)'
+  ));
+  assert.deepStrictEqual(
+    pareceres.find(p => p.comissao === 'CCJR'),
+    { comissao: 'CCJR', resultado: 'favorável com emenda' }
+  );
+});
+
+test('extrairPareceresPauta reconhece emendas no parecer sem confundi-las com substitutivo', () => {
+  const comEmendas = extrairPareceresPauta(tramitacoesParecerCCJR(
+    'Publicado o Parecer da Comissão de Constituição, Justiça e Redação, favorável ao projeto com emendas.'
+  ));
+  assert.match(comEmendas[0].resultado, /\bcom emenda$/);
+  assert.doesNotMatch(comEmendas[0].resultado, /substitutivo/);
+
+  const comSubstitutivo = extrairPareceresPauta(tramitacoesParecerCCJR(
+    'Publicado o Parecer da Comissão de Constituição, Justiça e Redação, favorável ao projeto com emenda e substitutivo.'
+  ));
+  assert.match(comSubstitutivo[0].resultado, /com substitutivo/);
+  assert.match(comSubstitutivo[0].resultado, /com emenda/);
+});
+
+test('extrairPareceresPauta não inventa emenda em parecer meramente favorável', () => {
+  const pareceres = extrairPareceresPauta(tramitacoesParecerCCJR(
+    'Publicado o Parecer da Comissão de Constituição, Justiça e Redação, favorável à propositura.'
+  ));
+  assert.strictEqual(pareceres[0].resultado, 'favorável');
+  assert.doesNotMatch(pareceres[0].resultado, /emenda/);
+});
+
+test('extrairPareceresPauta respeita parecer explicitamente sem emenda', () => {
+  for (const detalhe of [
+    'favorável à propositura sem emenda',
+    'favorável à propositura sem emendas',
+    'favorável ao projeto, não há emenda',
+    'favorável ao projeto, não há emendas',
+    'favorável ao projeto, não houve emenda',
+    'favorável ao projeto, não houve emendas',
+    'favorável ao projeto, nenhuma emenda'
+  ]) {
+    const pareceres = extrairPareceresPauta(tramitacoesParecerCCJR(
+      'Publicado o Parecer da Comissão de Constituição, Justiça e Redação, ' + detalhe + '.'
+    ));
+    assert.strictEqual(pareceres[0].resultado, 'favorável', detalhe);
+  }
 });
