@@ -80,7 +80,7 @@ function buscarTudo(termo, dados) {
 
 /* ---------- Daqui para baixo: DOM e navegação ---------- */
 
-const ABAS_VALIDAS = ['inicio', 'checklist', 'manuais', 'despachos', 'links', 'telefones', 'congresso', 'entradas', 'saidas'];
+const ABAS_VALIDAS = ['inicio', 'checklist', 'manuais', 'despachos', 'links', 'telefones', 'congresso', 'relatorios'];
 
 // Histórico da conversa do Assistente Regimental (sessão atual)
 const historicoChat = [];
@@ -115,6 +115,11 @@ const ICONE_COMUNICADO = '<svg xmlns="http://www.w3.org/2000/svg" width="16" hei
 const ICONE_PAUTA = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>';
 let abaAtual = 'inicio';
 
+// Relatórios: uma aba externa, três relatórios internos escolhidos por chips.
+const RELATORIO_PADRAO = 'entradas';
+const RELATORIOS_VALIDOS = ['entradas', 'saidas', 'saidas-sem-parecer'];
+let relatorioAtivo = RELATORIO_PADRAO;
+
 // Escapa HTML para inserir dados (editados por humanos) com segurança.
 function escapeHtml(txt) {
   return String(txt).replace(/[&<>"']/g, c => ({
@@ -137,22 +142,75 @@ function trocaAba(nome) {
   });
 }
 
+// Mostra só um relatório interno e sincroniza chips + painéis.
+function mostraRelatorio(relatorio) {
+  if (!RELATORIOS_VALIDOS.includes(relatorio)) relatorio = RELATORIO_PADRAO;
+  relatorioAtivo = relatorio;
+
+  for (const nome of RELATORIOS_VALIDOS) {
+    const secao = seccionar(nome);
+    if (secao) secao.hidden = nome !== relatorio;
+  }
+
+  document.querySelectorAll('.relatorios-chips [data-relatorio]').forEach(chip => {
+    const ativo = chip.dataset.relatorio === relatorio;
+    chip.classList.toggle('ativo', ativo);
+    chip.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+  });
+}
+
+// Seleciona um relatório interno pela chip, preservando rotas profundas opcionais.
+function selecionaRelatorio(relatorio, ancora) {
+  if (!RELATORIOS_VALIDOS.includes(relatorio)) relatorio = RELATORIO_PADRAO;
+  const partes = ['relatorios', relatorio];
+  if (ancora) partes.push(...String(ancora).split('/').filter(Boolean));
+  const novoHash = '#' + partes.join('/');
+
+  mostraRelatorio(relatorio);
+  if (location.hash === novoHash) aplicarRota();
+  else location.hash = novoHash;
+}
+
 // Lê o hash da URL e aplica a aba, inclusive âncoras (#checklist/item-1).
 function aplicarRota() {
   const bruto = decodeURIComponent((location.hash || '#inicio').slice(1));
   const partes = bruto.split('/');
-  const nome = partes[0] || 'inicio';
+  const nomeOriginal = partes[0] || 'inicio';
+  let nome = nomeOriginal;
   const ancora = partes.slice(1).join('/');
+  let relatorio = RELATORIO_PADRAO;
+  let ancoraRelatorio = '';
+
+  // Rotas antigas Entradas/Saídas/Saídas Sem Parecer continuam funcionando.
+  if (RELATORIOS_VALIDOS.includes(nomeOriginal)) {
+    nome = 'relatorios';
+    relatorio = nomeOriginal;
+    ancoraRelatorio = ancora;
+  } else if (nomeOriginal === 'relatorios') {
+    nome = 'relatorios';
+    if (RELATORIOS_VALIDOS.includes(partes[1])) {
+      relatorio = partes[1];
+      ancoraRelatorio = partes.slice(2).join('/');
+    }
+  }
+
   const campoBusca = el('busca');
   if (campoBusca) campoBusca.value = '';
   trocaAba(nome);
   if (ancora && typeof irParaAncoraGuia === 'function') irParaAncoraGuia(nome, ancora);
   if (nome === 'despachos' && typeof renderizaDespachos === 'function') renderizaDespachos();
-  if (nome === 'entradas' && typeof selecionaEntradasDaRota === 'function') {
-    selecionaEntradasDaRota(ancora);
-  }
-  if (nome === 'saidas' && typeof selecionaSaidasDaRota === 'function') {
-    selecionaSaidasDaRota(ancora);
+
+  if (nome === 'relatorios') {
+    if (relatorio === 'entradas' && typeof selecionaEntradasDaRota === 'function') {
+      selecionaEntradasDaRota(ancoraRelatorio);
+    }
+    if (relatorio === 'saidas' && typeof selecionaSaidasDaRota === 'function') {
+      selecionaSaidasDaRota(ancoraRelatorio);
+    }
+    if (relatorio === 'saidas-sem-parecer' && typeof selecionaSaidasSemParecerDaRota === 'function') {
+      selecionaSaidasSemParecerDaRota(ancoraRelatorio);
+    }
+    mostraRelatorio(relatorio);
   }
 }
 
@@ -1903,6 +1961,15 @@ function inicializa() {
     }
   }
 
+  // Saídas Sem Parecer (quadros 5a, 5b e 6; dados consolidados pelo script Python).
+  if (typeof inicializaSaidasSemParecer === 'function') {
+    try {
+      inicializaSaidasSemParecer();
+    } catch (erro) {
+      console.error('Falha ao inicializar Saídas Sem Parecer:', erro);
+    }
+  }
+
   // Conferência de Pareceres
   const confTexto = document.getElementById('conf-texto-parecer');
   const confContador = document.getElementById('conf-contador');
@@ -2037,6 +2104,10 @@ function inicializa() {
   document.querySelectorAll('.abas button[data-aba]').forEach(b =>
     b.addEventListener('click', () => { location.hash = b.dataset.aba; }));
 
+  // Chips da aba Relatórios: escolhe o relatório interno sem duplicar renderização.
+  document.querySelectorAll('.relatorios-chips [data-relatorio]').forEach(chip =>
+    chip.addEventListener('click', () => selecionaRelatorio(chip.dataset.relatorio)));
+
   // Cartões de acesso rápido levam à aba correspondente.
   document.querySelectorAll('[data-ir-para]').forEach(b =>
     b.addEventListener('click', () => { location.hash = b.dataset.irPara; }));
@@ -2106,10 +2177,11 @@ function inicializa() {
   });
 
   aplicarRota();
+  mostraRelatorio(relatorioAtivo); // sincroniza chips/painéis após inicialização
 }
 
 // Exporta a lógica pura para os testes (node --test); no navegador, ignora.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { normalizaTexto, slugCategoria, filtrarManuais, filtrarPorTexto, montaDespachoTexto, buscarTudo };
+  module.exports = { normalizaTexto, slugCategoria, filtrarManuais, filtrarPorTexto, montaDespachoTexto, buscarTudo, mostraRelatorio, selecionaRelatorio };
 }
 if (typeof document !== 'undefined') inicializa();

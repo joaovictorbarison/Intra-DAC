@@ -260,13 +260,23 @@
     status('');
   }
 
+  function rotaAtivaDoRelatorio(relatorio) {
+    var hash = location.hash || '';
+    var raizRelatorio = '#relatorios/' + relatorio;
+    var raizLegado = '#' + relatorio;
+    return hash === raizRelatorio
+      || hash.indexOf(raizRelatorio + '/') === 0
+      || hash === raizLegado
+      || hash.indexOf(raizLegado + '/') === 0;
+  }
+
   function sincronizaHash() {
-    if (location.hash.indexOf('#saidas') !== 0) return;
+    if (!rotaAtivaDoRelatorio('saidas')) return;
     var sigla = el('saidas-comissao').value;
     var ano = el('saidas-ano').value;
     if (!sigla || !ano) return;
     try {
-      history.replaceState(null, '', '#saidas/' + sigla + '/' + ano);
+      history.replaceState(null, '', '#relatorios/saidas/' + sigla + '/' + ano);
     } catch (erro) { /* ambiente sem history: ignora */ }
   }
 
@@ -340,7 +350,7 @@
     };
   }
 
-  // Chamada pelo app.js ao aplicar o hash (#saidas/CCJR/2026).
+  // Chamada pelo app.js ao aplicar o hash (#relatorios/saidas/CCJR/2026; legado #saidas/...).
   window.selecionaSaidasDaRota = function (ancora) {
     var rota = parseRota(ancora);
     if (!rota) return;

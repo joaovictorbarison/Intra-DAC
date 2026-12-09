@@ -9,7 +9,7 @@ const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const saidas = fs.readFileSync(path.join(root, 'saidas.js'), 'utf8');
 
 test('aba Saídas existe, tem tabela completa e navegação', () => {
-  assert.match(html, /data-aba="saidas"[^>]*>Saídas</);
+  assert.match(html, /data-relatorio="saidas"[^>]*>Saídas</);
   assert.match(html, /<section id="aba-saidas"/);
   assert.match(html, /id="saidas-comissao"/);
   assert.match(html, /id="saidas-ano"/);
@@ -26,8 +26,8 @@ test('aba Saídas existe, tem tabela completa e navegação', () => {
 });
 
 test('app inclui saidas em rotas e inicialização', () => {
-  assert.match(app, /ABAS_VALIDAS = \[[^\]]*'saidas'[^\]]*\]/s);
-  assert.match(app, /nome === 'saidas'.*selecionaSaidasDaRota/s);
+  assert.match(app, /ABAS_VALIDAS = \[[^\]]*'relatorios'[^\]]*\]/s);
+  assert.match(app, /nome === 'relatorios'.*relatorio === 'saidas'.*selecionaSaidasDaRota/s);
   assert.match(app, /typeof inicializaSaidas === 'function'/);
   assert.match(app, /inicializaSaidas\(\)/);
 });
@@ -47,7 +47,7 @@ test('saidas.js lê o índice correto e campos de Saídas', () => {
   assert.match(saidas, /csv_saidas/);
   assert.match(saidas, /csv_resumo/);
   assert.match(saidas, /relatorio_html/);
-  assert.match(saidas, /#saidas\/' \+ sigla \+ '\/' \+ ano/);
+  assert.match(saidas, /#relatorios\/saidas\/' \+ sigla \+ '\/' \+ ano/);
   assert.match(saidas, /window\.selecionaSaidasDaRota/);
   assert.match(saidas, /window\.inicializaSaidas/);
 });
