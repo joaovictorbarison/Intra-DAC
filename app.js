@@ -1404,6 +1404,11 @@ function extrairPareceresPauta(tramitacoes) {
     const sigla = mapa.get(normalizarNomeComissaoPauta(nomeCompleto)) || (nomeCompleto.match(/^(\S+)/) || [''])[0];
     const rm = desc.match(/(Favor[aá]vel|Contr[aá]rio|Desfavor[aá]vel|Pela inadmissibilidade|Pela prejudicialidade)/i);
     let resultado = rm ? rm[1].toLowerCase() : '';
+    const semMencoesNegadas = desc.replace(
+      /\b(?:sem|n[aã]o\s+h[aá]|n[aã]o\s+houve|nenhuma)\s+emendas?\b/gi,
+      ''
+    );
+    const comEmenda = /\bemendas?\b/i.test(semMencoesNegadas);
     if (/substitut/i.test(desc)) {
       if (resultado) resultado += ' com substitutivo';
       else resultado = 'com substitutivo';
@@ -1415,6 +1420,7 @@ function extrairPareceresPauta(tramitacoes) {
       const rm2 = desc.match(/propondo ([^.]+)/i);
       resultado = rm2 ? rm2[1].trim().slice(0, 80).toLowerCase() : 'publicado';
     }
+    if (comEmenda) resultado += ' com emenda';
     const chave = sigla + '|' + resultado;
     if (vistos.has(chave)) continue;
     vistos.add(chave);
@@ -2182,6 +2188,6 @@ function inicializa() {
 
 // Exporta a lógica pura para os testes (node --test); no navegador, ignora.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { normalizaTexto, slugCategoria, filtrarManuais, filtrarPorTexto, montaDespachoTexto, buscarTudo, mostraRelatorio, selecionaRelatorio };
+  module.exports = { normalizaTexto, slugCategoria, filtrarManuais, filtrarPorTexto, montaDespachoTexto, buscarTudo, mostraRelatorio, selecionaRelatorio, extrairPareceresPauta };
 }
 if (typeof document !== 'undefined') inicializa();
