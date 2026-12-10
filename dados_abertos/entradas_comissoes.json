@@ -1,19 +1,19 @@
 {
  "versao": 1,
- "atualizado_em": "2026-12-07T15:08:35-03:00",
+ "atualizado_em": "2026-12-10T15:04:10-03:00",
  "fonte": {
   "nome": "Dados Abertos da ALESP",
   "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/",
   "arquivos": {
    "tramitacao.xml": {
-    "obtido_em": "2026-12-07T11:57:29-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:10:50 GMT",
-    "tamanho": 603593074
+    "obtido_em": "2026-12-10T15:03:18-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:10:49 GMT",
+    "tamanho": 603853571
    },
    "proposituras.xml": {
-    "obtido_em": "2026-12-07T11:56:36-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:06:49 GMT",
-    "tamanho": 144102778
+    "obtido_em": "2026-12-10T15:02:26-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:06:56 GMT",
+    "tamanho": 144193169
    }
   }
  },
@@ -6832,8 +6832,8 @@
    "sigla": "CTC",
    "nome": "Comissão de Transportes e Comunicações",
    "ano": 2026,
-   "gerado_em": "2026-12-07T12:44:03-03:00",
-   "dados_obtidos_em": "2026-12-07T11:57:29-03:00",
+   "gerado_em": "2026-12-10T15:04:10-03:00",
+   "dados_obtidos_em": "2026-12-10T15:03:18-03:00",
    "totais": {
     "entradas": 94,
     "redacoes_finais": 0,

@@ -1,44 +1,44 @@
 {
   "proposituras.xml": {
     "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/proposituras.xml",
-    "obtido_em": "2026-12-07T11:56:36-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:06:49 GMT",
-    "tamanho": 144102778
+    "obtido_em": "2026-12-10T15:02:26-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:06:56 GMT",
+    "tamanho": 144193169
   },
   "tramitacao.xml": {
     "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/tramitacao.xml",
-    "obtido_em": "2026-12-07T11:57:29-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:10:50 GMT",
-    "tamanho": 603593074
+    "obtido_em": "2026-12-10T15:03:18-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:10:49 GMT",
+    "tamanho": 603853571
   },
   "comissoes-permanentes.xml": {
     "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/comissoes-permanentes.xml",
-    "obtido_em": "2026-12-07T11:57:30-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:01:26 GMT",
+    "obtido_em": "2026-12-10T15:03:18-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:01:28 GMT",
     "tamanho": 200541
   },
   "palavras-chave.xml": {
     "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/palavras-chave.xml",
-    "obtido_em": "2026-12-07T11:57:30-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:04:59 GMT",
-    "tamanho": 467752
+    "obtido_em": "2026-12-10T15:03:20-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:05:05 GMT",
+    "tamanho": 468284
   },
   "palavras-chave-processo.xml": {
     "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/palavras-chave-processo.xml",
-    "obtido_em": "2026-12-07T11:57:33-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:05:35 GMT",
-    "tamanho": 23605547
+    "obtido_em": "2026-12-10T15:03:22-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:05:40 GMT",
+    "tamanho": 23607435
   },
   "deliberacoes-comissoes.xml": {
     "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/deliberacoes-comissoes.xml",
-    "obtido_em": "2026-12-07T15:57:18-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:01:34 GMT",
-    "tamanho": 9674049
+    "obtido_em": "2026-12-10T15:03:19-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:01:36 GMT",
+    "tamanho": 9717528
   },
   "reunioes-comissoes.xml": {
     "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/reunioes-comissoes.xml",
-    "obtido_em": "2026-12-07T15:57:19-03:00",
-    "last_modified": "Mon, 07 Dec 2026 10:08:37 GMT",
-    "tamanho": 2134137
+    "obtido_em": "2026-12-10T15:03:20-03:00",
+    "last_modified": "Thu, 10 Dec 2026 10:08:38 GMT",
+    "tamanho": 2145027
   }
 }
