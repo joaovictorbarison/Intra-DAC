@@ -356,6 +356,44 @@ class RegistrosDescartadosTest(unittest.TestCase):
         self.assertIn("Aprovada cota", html)
         self.assertNotIn("Concedida vista ao", html)
 
+    def test_tabela_descartados_inclui_tipo_numero_ano_e_mantem_id_processo(self) -> None:
+        html = saidas._tabela_descartados(
+            [
+                {
+                    "id_documento": "1125940",
+                    "id_reuniao": "11804",
+                    "nr_ordem": "17",
+                    "data_iso": "2013-12-11",
+                    "deliberacao": "Apovada cota",
+                    "tipo_descartado": "Aprovada cota",
+                    "motivo": "Cota aprovada/inserida",
+                    "tipo": "Moções",
+                    "numero_ano": "24/2013",
+                }
+            ]
+        )
+        self.assertIn("Moções 24/2013", html)
+        self.assertIn("idProcesso", html)
+        self.assertIn("1125940", html)
+
+    def test_tabela_descartados_tipo_numero_ano_nao_informado_nao_remove_registro(self) -> None:
+        html = saidas._tabela_descartados(
+            [
+                {
+                    "id_documento": "P1",
+                    "id_reuniao": "R1",
+                    "nr_ordem": "1",
+                    "data_iso": "2026-01-02",
+                    "deliberacao": "Aprovada cota",
+                    "tipo_descartado": "Aprovada cota",
+                    "motivo": "Cota",
+                }
+            ]
+        )
+        self.assertIn("tipo + nº/ano não informado", html)
+        self.assertIn("idProcesso", html)
+        self.assertIn("P1", html)
+
 
 class LinksAlespTest(unittest.TestCase):
     def test_tabela_saidas_linka_proposicao_e_reuniao_no_portal_da_alesp(self) -> None:

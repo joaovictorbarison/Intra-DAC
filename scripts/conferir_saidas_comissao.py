@@ -1315,7 +1315,11 @@ def _tabela_descartados(itens: list[dict]) -> str:
         data = data_br(o["data_iso"]) if o.get("data_iso") else ""
         id_documento = o.get("id_documento", "")
         id_reuniao = o.get("id_reuniao", "")
+        tipo_numero = " ".join(
+            str(o.get(campo) or "").strip() for campo in ("tipo", "numero_ano")
+        ).strip()
         proposicao = (
+            f"<strong>{escape(tipo_numero or 'tipo + nº/ano não informado')}</strong><br>"
             f'idProcesso {entradas.link_proposicao_alesp(id_documento, id_documento)}<br>'
             f'<span class="id">idReuniao {entradas.link_reuniao_alesp(id_reuniao, id_reuniao)}</span><br>'
             f'<span class="id">nrOrdem {escape(o.get("nr_ordem", ""))}</span>'
@@ -2064,6 +2068,16 @@ def main() -> int:
             sigla,
             ano,
         )
+        # Enriquece somente a renderização; não altera seleção nem contagens.
+        for registro in registros_descartados:
+            id_documento = registro.get("id_documento", "")
+            if id_documento in proposituras:
+                tipo, numero, ano_prop = proposituras[id_documento]
+                registro["tipo"] = tipo
+                registro["numero_ano"] = f"{numero}/{ano_prop}"
+            else:
+                registro.setdefault("tipo", "")
+                registro.setdefault("numero_ano", "")
         print(
             f"Registros descartados listados: {mil(len(registros_descartados))}; "
             f"Concedida vista omitida: {mil(concedida_vista_omitida)}."
