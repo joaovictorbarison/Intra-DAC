@@ -174,13 +174,14 @@ O bloco **"Reuniões convocadas"** no topo da aba *Início* é preenchido sozinh
 
 ### Relatórios
 
-A aba **Relatórios** reúne três relatórios selecionáveis por chips: **Entradas**, **Saídas** e **Saídas Sem Parecer**. Rotas:
+A aba **Relatórios** reúne relatórios selecionáveis por chips: **Entradas**, **Saídas**, **Saídas Sem Parecer** e **Reuniões Conjuntas** (experimental). Rotas:
 
 - `#relatorios` / `#relatorios/entradas` — **Entradas**;
 - `#relatorios/saidas` — **Saídas**;
-- `#relatorios/saidas-sem-parecer` — **Saídas Sem Parecer**.
+- `#relatorios/saidas-sem-parecer` — **Saídas Sem Parecer**;
+- `#relatorios/reunioes-conjuntas` — **Reuniões Conjuntas**.
 
-As rotas profundas `#relatorios/entradas/SIGLA/ANO`, `#relatorios/saidas/SIGLA/ANO` e `#relatorios/saidas-sem-parecer/SIGLA/ANO` abrem o relatório já selecionado. **Aliases legados** `#entradas...`, `#saidas...` e `#saidas-sem-parecer...` continuam funcionando, inclusive com `SIGLA/ANO`.
+As rotas profundas `#relatorios/entradas/SIGLA/ANO`, `#relatorios/saidas/SIGLA/ANO`, `#relatorios/saidas-sem-parecer/SIGLA/ANO` e `#relatorios/reunioes-conjuntas/ANO` abrem o relatório já selecionado. **Aliases legados** `#entradas...`, `#saidas...` e `#saidas-sem-parecer...` continuam funcionando, inclusive com `SIGLA/ANO`.
 
 ### Relatórios: Entradas nas comissões (dados abertos)
 
@@ -230,6 +231,19 @@ A comissão vem de `reunioes-comissoes.xml` + `comissoes-permanentes.xml`; tipo/
 **Reuniões conjuntas / atribuição exclusiva:** `reunioes-comissoes.xml` pode ter várias `reuniaoComissao` com o mesmo `idReuniao`, diferentes `idComissao`. A chave lógica da reunião é `idReuniao + idComissao`. `idReuniao + idProcesso` é único na fonte; `idReuniao + idComissao + idProcesso` identifica a saída por comissão (`id_saida`); `id_saida_origem` preserva `idReuniao + idProcesso`. A saída conta **somente em uma comissão**: `comissao_atual`, inferida pela última `Entrada`/`Reentrada` corrente da proposição em `tramitacao.xml`, restrita às comissões vinculadas ao `idReuniao`. Comissões meramente citadas (`comissoes_deliberacao`, por exemplo `Aprovado como parecer da CS, CFOP`) não geram contagem extra; `comissoes_reuniao` lista comissões vinculadas. Em reunião não conjunta, `comissao_atual` é a comissão da reunião. Casos conjuntos sem `comissao_atual` verificável não são atribuídos arbitrariamente. **Exemplo verificado:** PL 50/2024, `idReuniao=1100000081`, reunião `CS + CFOP`, `Entrada na Comissão de Saúde`, `Aprovado como parecer da CS, CFOP...`; saída conta somente em **CS**, não em CFOP.
 
 Registros em `deliberacoes-comissoes.xml` cujo `idReuniao` não tem correspondente em `reunioes-comissoes.xml` **não são contados** por comissão/ano; quando correspondem a saídas reconhecidas, são listados em `saidas_comissoes.json` em `inconsistencias.registros_sem_reuniao`, com `idReuniao`, `idProcesso`, data, `nrOrdem`, `deliberacao` e motivo. No snapshot atual, há **123 registros históricos órfãos** no XML completo em **23 reuniões**; **121** correspondem a saídas reconhecidas e são listados; os outros dois são `Ciência do vencido` e `Concedida vista`, que não contariam mesmo com reunião. São em 2004, 2005, 2007, 2008 e um registro em 2017; **nenhum pertence ao recorte CCJR 2026 verificado**.
+
+### Relatórios: Reuniões Conjuntas (experimental)
+
+O chip **Reuniões Conjuntas** lista, por ano, todas as saídas registradas em **tramitacao.xml** com `Aprovado como parecer` ou `Aprovado na reunião conjunta`, quando a tramitação lista **mais de uma comissão**. As comissões podem aparecer por sigla ou nome; formas vistas incluem `CCJR, CEC, CFOP`, `CCJR e CFOP`, e listas nomeadas como `Comissões de Constituição, Justiça e Redação, de Segurança Pública e Assuntos Penitenciários, e de Finanças, Orçamento e Planejamento`. **Não há filtro por comissão**; só se escolhe `--ano` / o ano na intranet.
+
+```bash
+python scripts/baixar_dados_abertos.py --only tramitacao,comissoes,proposituras
+python scripts/extrair_reunioes_conjuntas.py --ano 2025
+```
+
+O script lê `tramitacao.xml` em streaming; `comissoes-permanentes.xml` ajuda a reconhecer nomes/siglas e `proposituras.xml`, quando presente, acrescenta tipo, número e ementa. A fonte principal não é `deliberacoes-comissoes.xml`, porque reuniões conjuntas antigas ou ainda não publicadas podem faltar lá.
+
+Gera `dados_abertos/reunioes_conjuntas_<ANO>.csv`, `dados_abertos/reunioes_conjuntas_<ANO>_relatorio.html` e atualiza `dados_abertos/reunioes_conjuntas.json`, mantendo outros anos já gerados. Reexecutar o mesmo ano substitui apenas esse ano. Roteamento: `#relatorios/reunioes-conjuntas/ANO`.
 
 ### Relatórios: Saídas Sem Parecer (quadros 5a, 5b e 6)
 

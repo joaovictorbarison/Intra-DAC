@@ -176,18 +176,19 @@
       <p id="pauta-vazio" class="sem-reunioes">Nenhuma proposição adicionada à pauta.</p>
     </section>
 
-    <!-- Aba: Relatórios (Entradas, Saídas e Saídas Sem Parecer) -->
+    <!-- Aba: Relatórios (Entradas, Saídas, Saídas Sem Parecer e Reuniões Conjuntas) -->
     <section id="aba-relatorios" aria-labelledby="titulo-relatorios" hidden>
       <div class="relatorios-chips" role="group" aria-label="Escolher relatório">
         <button type="button" class="pilula ativo" data-relatorio="entradas" aria-pressed="true">Entradas</button>
         <button type="button" class="pilula" data-relatorio="saidas" aria-pressed="false">Saídas</button>
         <button type="button" class="pilula" data-relatorio="saidas-sem-parecer" aria-pressed="false">Saídas Sem Parecer</button>
+        <button type="button" class="pilula" data-relatorio="reunioes-conjuntas" aria-pressed="false">Reuniões Conjuntas</button>
       </div>
 
       <div class="guia-cabecalho relatorios-cabecalho">
         <p class="etiqueta">Dados abertos</p>
         <h2 id="titulo-relatorios">Relatórios</h2>
-        <p class="lead">Consulte os relatórios de <strong>Entradas</strong>, <strong>Saídas</strong> e <strong>Saídas Sem Parecer</strong>. Escolha um dos três chips acima.</p>
+        <p class="lead">Consulte os relatórios de <strong>Entradas</strong>, <strong>Saídas</strong>, <strong>Saídas Sem Parecer</strong> e <strong>Reuniões Conjuntas</strong>. Escolha um dos quatro chips acima.</p>
       </div>
 
       <!-- Relatório interno: Entradas nas comissões (dados consolidados pelo script Python) -->
@@ -419,6 +420,57 @@
       </details>
     </section>
 
+      <!-- Relatório interno experimental: Reuniões Conjuntas (aprovações com mais de uma comissão) -->
+      <section id="aba-reunioes-conjuntas" aria-labelledby="titulo-reunioes-conjuntas" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Dados abertos · experimental</p>
+        <h2 id="titulo-reunioes-conjuntas">Reuniões Conjuntas</h2>
+        <p class="lead">Relatório único de <strong>saídas em reuniões conjuntas</strong>: aprovações registradas em <code>tramitacao.xml</code> com <code>Aprovado como parecer</code> ou <code>Aprovado na reunião conjunta</code>, quando listam <strong>mais de uma comissão</strong>, por sigla ou nome. <strong>Sem filtro por comissão</strong>; escolha apenas o ano.</p>
+      </div>
+
+      <div class="entradas-controles">
+        <div class="campo">
+          <label for="reunioes-conjuntas-ano">Ano</label>
+          <select id="reunioes-conjuntas-ano"></select>
+        </div>
+        <button type="button" class="botao botao-suave" id="reunioes-conjuntas-atualizar">Atualizar</button>
+      </div>
+
+      <p id="reunioes-conjuntas-status" class="entradas-status" role="status" aria-live="polite"></p>
+      <div id="reunioes-conjuntas-meta" class="entradas-meta" hidden></div>
+      <div id="reunioes-conjuntas-cartoes" class="entradas-cartoes" hidden></div>
+
+      <div id="reunioes-conjuntas-quadro" class="entradas-quadro" hidden>
+        <div class="entradas-quadro-topo">
+          <div>
+            <h3 id="reunioes-conjuntas-titulo-tabela">Reuniões Conjuntas</h3>
+            <p id="reunioes-conjuntas-subtitulo"></p>
+          </div>
+          <div class="entradas-acoes">
+            <a id="reunioes-conjuntas-abrir-relatorio" class="botao" href="#" target="_blank" rel="noopener">Abrir detalhamento (HTML)</a>
+            <a id="reunioes-conjuntas-baixar-csv" class="botao botao-suave" href="#" download>Baixar CSV</a>
+          </div>
+        </div>
+        <div class="tabela-rolante">
+          <table id="tabela-reunioes-conjuntas" class="tabela-entradas tabela-reunioes-conjuntas">
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Propositura</th>
+                <th scope="col">Comissões</th>
+                <th scope="col">Forma</th>
+                <th scope="col">Texto da tramitação</th>
+              </tr>
+            </thead>
+            <tbody id="reunioes-conjuntas-corpo"></tbody>
+          </table>
+        </div>
+        <p class="entradas-nota">Cada registro aprovado em reunião conjunta listando duas ou mais comissões conta; comissões citadas apenas depois de <code>o voto</code> ou em outro contexto não entram. Formas reconhecidas: <code>Aprovado como parecer</code> e <code>Aprovado na reunião conjunta</code>. Comissões podem aparecer como siglas ou nomes.</p>
+      </div>
+
+      <div id="reunioes-conjuntas-vazio" class="entradas-vazio" hidden></div>
+    </section>
+
     </section>
 
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
@@ -530,6 +582,7 @@
   <script src="entradas.js?v=1" defer></script>
   <script src="saidas.js?v=1" defer></script>
   <script src="saidas-sem-parecer.js?v=1" defer></script>
+  <script src="reunioes-conjuntas.js?v=1" defer></script>
   <script src="app.js?v=50" defer></script>
 </body>
 </html>
