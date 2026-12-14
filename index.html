@@ -425,13 +425,19 @@
       <div class="guia-cabecalho">
         <p class="etiqueta">Dados abertos · experimental</p>
         <h2 id="titulo-reunioes-conjuntas">Reuniões Conjuntas</h2>
-        <p class="lead">Relatório único de <strong>saídas em reuniões conjuntas</strong>: aprovações registradas em <code>tramitacao.xml</code> com <code>Aprovado como parecer</code> ou <code>Aprovado na reunião conjunta</code>, quando listam <strong>mais de uma comissão</strong>, por sigla ou nome. <strong>Sem filtro por comissão</strong>; escolha apenas o ano.</p>
+        <p class="lead">Relatório único de <strong>saídas em reuniões conjuntas</strong>: aprovações registradas em <code>tramitacao.xml</code> com <code>Aprovado como parecer</code> ou <code>Aprovado na reunião conjunta</code>, quando listam <strong>mais de uma comissão</strong>, por sigla ou nome. Escolha o ano e, opcionalmente, filtre por uma comissão permanente.</p>
       </div>
 
       <div class="entradas-controles">
         <div class="campo">
           <label for="reunioes-conjuntas-ano">Ano</label>
           <select id="reunioes-conjuntas-ano"></select>
+        </div>
+        <div class="campo">
+          <label for="reunioes-conjuntas-comissao">Comissão</label>
+          <select id="reunioes-conjuntas-comissao">
+            <option value="">Todas as comissões</option>
+          </select>
         </div>
         <button type="button" class="botao botao-suave" id="reunioes-conjuntas-atualizar">Atualizar</button>
       </div>

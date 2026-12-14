@@ -439,14 +439,14 @@ mark {
   #despacho-campos { grid-template-columns: 1fr; }
 }
 
-/* ---------- Impressão: checklist limpo ---------- */
+/* ---------- Impressão: apenas o conteúdo exibido na tela ---------- */
 @media print {
   .aviso-prototipo, .cabecalho, .abas, .rodape, .barra-ferramentas-guia,
   .manual-indice,
   .manual-barra, .despachos, .aviso-manual, .aviso-guia, .fonte-guia,
   .referencias-checklist { display: none !important; }
   body { background: #fff; color: #000; }
-  #aba-checklist, #aba-passo-a-passo { display: block !important; }
+  [hidden] { display: none !important; }
   .item-checklist, .procedimento { border-color: #999; break-inside: avoid; }
   .procedimento > .proc-corpo { display: block !important; }
   .procedimento summary { border-bottom: 1px solid #999; }

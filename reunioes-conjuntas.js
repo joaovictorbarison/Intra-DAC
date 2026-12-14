@@ -10,6 +10,7 @@
 
   var CAMINHO_INDICE = 'dados_abertos/reunioes_conjuntas.json';
   var PASTA_DADOS = 'dados_abertos/';
+  var COMISSOES_PERMANENTES = ['CAD', 'CAE', 'CAMM', 'CAPRT', 'CCJR', 'CCTI', 'CDD', 'CDDC', 'CDDM', 'CDDPD', 'CEC', 'CFC', 'CFOP', 'CHDRU', 'CI', 'CMADS', 'CRI', 'CS', 'CSPAP', 'CT', 'CTC'];
 
   var estado = {
     indice: null,
@@ -50,6 +51,32 @@
     return rel && Array.isArray(rel.registros) ? rel.registros : [];
   }
 
+  function comissaoSelecionada() {
+    var sel = el('reunioes-conjuntas-comissao');
+    return sel ? String(sel.value || '').trim().toUpperCase() : '';
+  }
+
+  function registrosFiltrados(rel) {
+    var linhas = registros(rel);
+    var sigla = comissaoSelecionada();
+    if (!sigla) return linhas;
+    return linhas.filter(function (r) {
+      var comissoes = Array.isArray(r.comissoes) ? r.comissoes : [];
+      return comissoes.some(function (c) { return String(c || '').trim().toUpperCase() === sigla; });
+    });
+  }
+
+  function preencheComissoes() {
+    var sel = el('reunioes-conjuntas-comissao');
+    if (!sel) return;
+    var atual = comissaoSelecionada();
+    sel.innerHTML = '<option value="">Todas as comissões</option>'
+      + COMISSOES_PERMANENTES.map(function (sigla) {
+        return '<option value="' + escapeHtml(sigla) + '">' + escapeHtml(sigla) + '</option>';
+      }).join('');
+    if (atual && COMISSOES_PERMANENTES.indexOf(atual) >= 0) sel.value = atual;
+  }
+
   function status(texto, erro) {
     var alvo = el('reunioes-conjuntas-status');
     if (!alvo) return;
@@ -83,15 +110,35 @@
       + '</div>';
   }
 
-  function renderizaCartoes(rel) {
+  function totaisDeLinhas(linhas) {
+    var proposicoes = {};
+    var comissoes = {};
+    var comoParecer = 0;
+    var reuniaoConjunta = 0;
+    linhas.forEach(function (r) {
+      if (r.id_processo != null && r.id_processo !== '') proposicoes[String(r.id_processo)] = true;
+      (Array.isArray(r.comissoes) ? r.comissoes : []).forEach(function (c) { if (c) comissoes[String(c).toUpperCase()] = true; });
+      var forma = String(r.forma || '');
+      if (forma === 'Aprovado como parecer') comoParecer += 1;
+      else if (forma === 'Aprovado na reunião conjunta') reuniaoConjunta += 1;
+    });
+    return {
+      registros: linhas.length,
+      proposicoes: Object.keys(proposicoes).length,
+      comissoes: Object.keys(comissoes).length,
+      aprovado_como_parecer: comoParecer,
+      aprovado_na_reuniao_conjunta: reuniaoConjunta
+    };
+  }
+
+  function renderizaCartoes(rel, linhas) {
     var alvo = el('reunioes-conjuntas-cartoes');
     if (!alvo) return;
-    var t = rel.totais || {};
-    var total = t.registros != null ? t.registros : rel.total;
+    var t = totaisDeLinhas(linhas);
     alvo.innerHTML = [
-      cartao('Reuniões conjuntas / saídas', total),
+      cartao('Reuniões conjuntas / saídas', t.registros),
       cartao('Proposituras', t.proposicoes),
-      cartao('Comissões envolvidas', t.comissoes != null ? t.comissoes : t.comissoes_envolvidas),
+      cartao('Comissões envolvidas', t.comissoes),
       cartao('Aprovado como parecer', t.aprovado_como_parecer),
       cartao('Reunião conjunta', t.aprovado_na_reuniao_conjunta)
     ].join('');
@@ -113,10 +160,9 @@
     return html;
   }
 
-  function renderizaTabela(rel) {
+  function renderizaTabela(rel, linhas) {
     var corpo = el('reunioes-conjuntas-corpo');
     if (!corpo) return;
-    var linhas = registros(rel);
     corpo.innerHTML = linhas.map(function (r) {
       var comissoes = Array.isArray(r.comissoes) ? r.comissoes : [];
       var comissoesNomes = Array.isArray(r.comissoes_nomes) ? r.comissoes_nomes : [];
@@ -135,20 +181,26 @@
     }).join('');
   }
 
-  function renderizaMeta(rel) {
+  function renderizaMeta(rel, linhas) {
     var alvo = el('reunioes-conjuntas-meta');
     if (!alvo) return;
     var fonte = (estado.indice && estado.indice.fonte) || {};
+    var sigla = comissaoSelecionada();
+    var total = rel.total != null ? rel.total : registros(rel).length;
+    var contagem = '<strong>Registros:</strong> ' + numero(linhas.length);
+    if (sigla) contagem += ' (de ' + numero(total) + ' no ano; filtro: ' + escapeHtml(sigla) + ')';
+    else contagem += ' (ano completo)';
+    contagem += '.';
     var partes = [
-      '<p><strong>Ano:</strong> ' + escapeHtml(rel.ano) + '. '
-        + '<strong>Registros:</strong> ' + numero(rel.total != null ? rel.total : registros(rel).length) + '.</p>',
+      '<p><strong>Ano:</strong> ' + escapeHtml(rel.ano) + '. ' + contagem + '</p>',
       '<p class="entradas-meta-fonte"><strong>Fonte:</strong> <code>tramitacao.xml</code>'
         + (fonte.url ? ' — <a href="' + escapeHtml(fonte.url) + '" target="_blank" rel="noopener">'
           + escapeHtml(fonte.nome || 'Dados Abertos da ALESP') + '</a>' : '')
         + '.</p>',
       '<p class="entradas-meta-fonte"><strong>Critério:</strong> '
         + '<code>Aprovado como parecer</code> ou <code>Aprovado na reunião conjunta</code>, '
-        + 'com duas ou mais comissões (siglas ou nomes). Sem filtro por comissão.</p>'
+        + 'com duas ou mais comissões (siglas ou nomes).' 
+        + (sigla ? ' Exibindo apenas reuniões em que <strong>' + escapeHtml(sigla) + '</strong> participou.' : ' Todas as comissões.') + '</p>'
     ];
     if (rel.gerado_em) partes.push('<p class="entradas-meta-fonte">Relatório gerado em ' + escapeHtml(rel.gerado_em) + '.</p>');
     alvo.innerHTML = partes.join('');
@@ -207,16 +259,20 @@
     }
 
     mostraVazio('');
+    var linhas = registrosFiltrados(rel);
+    var sigla = comissaoSelecionada();
     var titulo = el('reunioes-conjuntas-titulo-tabela');
-    if (titulo) titulo.textContent = 'Reuniões Conjuntas — ' + rel.ano;
+    if (titulo) titulo.textContent = 'Reuniões Conjuntas — ' + rel.ano + (sigla ? ' — ' + sigla : '');
     var sub = el('reunioes-conjuntas-subtitulo');
-    if (sub) sub.textContent = 'Aprovações com mais de uma comissão · todas as comissões';
-    renderizaMeta(rel);
-    renderizaCartoes(rel);
-    renderizaTabela(rel);
+    if (sub) sub.textContent = sigla
+      ? 'Aprovações em reunião conjunta com participação da ' + sigla
+      : 'Aprovações com mais de uma comissão — todas as comissões';
+    renderizaMeta(rel, linhas);
+    renderizaCartoes(rel, linhas);
+    renderizaTabela(rel, linhas);
     renderizaAcoes(rel);
     if (quadro) quadro.hidden = false;
-    status('');
+    status(linhas.length ? '' : (sigla ? 'Nenhum registro encontrado para ' + sigla + ' em ' + rel.ano + '.' : ''));
   }
 
   function rotaAtivaDoRelatorio(relatorio) {
@@ -309,9 +365,14 @@
   window.inicializaReunioesConjuntas = function () {
     var selAno = el('reunioes-conjuntas-ano');
     if (!selAno) return;
+    preencheComissoes();
     selAno.addEventListener('change', function () {
       renderiza();
       sincronizaHash();
+    });
+    var selComissao = el('reunioes-conjuntas-comissao');
+    if (selComissao) selComissao.addEventListener('change', function () {
+      renderiza();
     });
     var atualizar = el('reunioes-conjuntas-atualizar');
     if (atualizar) atualizar.addEventListener('click', function () { carregaIndice(true); });
