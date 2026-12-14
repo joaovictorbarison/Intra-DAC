@@ -1,0 +1,135 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+import extrair_remanescentes as remanescentes  # noqa: E402
+
+
+def evento(data, tipo, sigla="", texto=""):
+    return (data, "t" + data, tipo, sigla, texto)
+
+
+class AvaliarAbertosTest(unittest.TestCase):
+    def test_entrada_sem_saida_fica_aberta(self):
+        eventos = {
+            "1": [evento("2024-03-10", "entrada", "CCJR", "Entrada na CCJR")],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertIn("1", abertos)
+        self.assertEqual(abertos["1"]["data_entrada"], "2024-03-10")
+
+    def test_saida_anterior_fecha_o_ciclo(self):
+        eventos = {
+            "1": [
+                evento("2024-03-10", "entrada", "CCJR"),
+                evento("2025-05-01", "saida"),
+            ],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertNotIn("1", abertos)
+
+    def test_reentrada_depois_da_saida_abre_novo_ciclo(self):
+        eventos = {
+            "1": [
+                evento("2023-01-10", "entrada", "CCJR"),
+                evento("2023-06-01", "saida"),
+                evento("2025-02-02", "entrada", "CCJR"),
+            ],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertEqual(abertos["1"]["data_entrada"], "2025-02-02")
+
+    def test_entrada_em_outra_comissao_nao_conta(self):
+        eventos = {
+            "1": [
+                evento("2024-01-01", "entrada", "CFOP"),
+                evento("2025-01-01", "entrada", "CCJR"),
+            ],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertEqual(abertos["1"]["data_entrada"], "2025-01-01")
+
+    def test_quadro_5b_com_veto_fecha(self):
+        eventos = {
+            "1": [
+                evento("2022-01-01", "veto"),
+                evento("2024-03-10", "entrada", "CCJR"),
+                evento("2025-05-01", "ordem_dia"),
+            ],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertNotIn("1", abertos)
+
+    def test_quadro_5b_com_governador_fecha(self):
+        eventos = {
+            "1": [
+                evento("2024-03-10", "entrada", "CCJR"),
+                evento("2025-05-01", "ordem_dia"),
+            ],
+        }
+        self.assertIn("1", remanescentes.avaliar_abertos(eventos, "CCJR", set()))
+        self.assertNotIn("1", remanescentes.avaliar_abertos(eventos, "CCJR", {"1"}))
+
+    def test_quadro_5b_sem_veto_nem_governador_fica_aberto(self):
+        eventos = {
+            "1": [
+                evento("2024-03-10", "entrada", "CCJR"),
+                evento("2025-05-01", "ordem_dia"),
+            ],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertEqual(abertos["1"]["ordem_dia"], "2025-05-01")
+        self.assertEqual(
+            remanescentes.candidatos_quadro_5b(abertos), {"1"}
+        )
+
+
+class TabelaTest(unittest.TestCase):
+    def _linha(self, tipo, data, subtipo=""):
+        return {
+            "id_documento": f"{tipo}-{data}-{subtipo}",
+            "tipo": tipo,
+            "subtipo_pl": subtipo,
+            "data_entrada_comissao": data,
+        }
+
+    def test_total_e_subtipos(self):
+        linhas = [
+            self._linha("PL", "2011-01-01", "PL - Outros"),
+            self._linha("PL", "2025-02-02", "PL - Denominação"),
+            self._linha("PR", "2024-03-03"),
+        ]
+        tabela = remanescentes.construir_tabela(linhas)
+        por_rotulo = {l["rotulo"]: l for l in tabela}
+        self.assertEqual(por_rotulo["PL"]["total"], 2)
+        self.assertEqual(por_rotulo["Outros"]["total"], 1)
+        self.assertEqual(por_rotulo["Denominação"]["total"], 1)
+        self.assertEqual(por_rotulo["PR"]["total"], 1)
+        self.assertEqual(por_rotulo["TOTAL"]["total"], 3)
+        self.assertEqual(por_rotulo["PL"]["mais_antiga"], "2011")
+        self.assertEqual(por_rotulo["TOTAL"]["mais_antiga"], "2011")
+
+    def test_totais(self):
+        linhas = [
+            self._linha("PL", "2011-01-01", "PL - Outros"),
+            self._linha("PL", "2011-02-02", "PL - Outros"),
+            self._linha("PR", "2024-03-03"),
+        ]
+        totais = remanescentes.calcular_totais(linhas)
+        self.assertEqual(totais["remanescentes"], 3)
+        self.assertEqual(totais["proposicoes"], 3)
+        self.assertEqual(totais["tipos"], 2)
+        self.assertEqual(totais["mais_antiga"], "2011")
+        self.assertEqual(totais["por_ano_entrada"], {"2011": 2, "2024": 1})
+
+    def test_inicio_do_ano(self):
+        self.assertEqual(remanescentes.inicio_do_ano("2026"), "2026-01-01")
+
+
+if __name__ == "__main__":
+    unittest.main()

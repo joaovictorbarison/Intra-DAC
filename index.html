@@ -183,12 +183,13 @@
         <button type="button" class="pilula" data-relatorio="saidas" aria-pressed="false">Saídas</button>
         <button type="button" class="pilula" data-relatorio="saidas-sem-parecer" aria-pressed="false">Saídas Sem Parecer</button>
         <button type="button" class="pilula" data-relatorio="reunioes-conjuntas" aria-pressed="false">Reuniões Conjuntas</button>
+        <button type="button" class="pilula" data-relatorio="remanescentes" aria-pressed="false">Remanescentes de anos anteriores</button>
       </div>
 
       <div class="guia-cabecalho relatorios-cabecalho">
         <p class="etiqueta">Dados abertos</p>
         <h2 id="titulo-relatorios">Relatórios</h2>
-        <p class="lead">Consulte os relatórios de <strong>Entradas</strong>, <strong>Saídas</strong>, <strong>Saídas Sem Parecer</strong> e <strong>Reuniões Conjuntas</strong>. Escolha um dos quatro chips acima.</p>
+        <p class="lead">Consulte os relatórios de <strong>Entradas</strong>, <strong>Saídas</strong>, <strong>Saídas Sem Parecer</strong>, <strong>Reuniões Conjuntas</strong> e <strong>Remanescentes de anos anteriores</strong>. Escolha um dos cinco chips acima.</p>
       </div>
 
       <!-- Relatório interno: Entradas nas comissões (dados consolidados pelo script Python) -->
@@ -477,6 +478,70 @@
       <div id="reunioes-conjuntas-vazio" class="entradas-vazio" hidden></div>
     </section>
 
+      <!-- Relatório interno: Remanescentes de anos anteriores -->
+      <section id="aba-remanescentes" aria-labelledby="titulo-remanescentes" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Dados abertos</p>
+        <h2 id="titulo-remanescentes">Remanescentes de anos anteriores</h2>
+        <p class="lead">Proposituras que já estavam na comissão em 1º de janeiro do ano escolhido, sem saída reconhecida até essa data. Extrato de quantitativos por tipo de proposição. Escolha a comissão e o ano.</p>
+      </div>
+
+      <div class="entradas-controles">
+        <div class="campo">
+          <label for="remanescentes-comissao">Comissão</label>
+          <select id="remanescentes-comissao"></select>
+        </div>
+        <div class="campo">
+          <label for="remanescentes-ano">Ano</label>
+          <select id="remanescentes-ano"></select>
+        </div>
+        <button type="button" class="botao botao-suave" id="remanescentes-atualizar">Atualizar</button>
+      </div>
+
+      <p id="remanescentes-status" class="entradas-status" role="status" aria-live="polite"></p>
+      <div id="remanescentes-meta" class="entradas-meta" hidden></div>
+      <div id="remanescentes-cartoes" class="entradas-cartoes" hidden></div>
+
+      <div id="remanescentes-quadro" class="entradas-quadro" hidden>
+        <div class="entradas-quadro-topo">
+          <div>
+            <h3 id="remanescentes-titulo-tabela">Remanescentes de anos anteriores</h3>
+            <p id="remanescentes-subtitulo"></p>
+          </div>
+          <div class="entradas-acoes">
+            <a id="remanescentes-abrir-relatorio" class="botao" href="#" target="_blank" rel="noopener">Abrir detalhamento (HTML)</a>
+            <a id="remanescentes-baixar-csv" class="botao botao-suave" href="#" download>Baixar CSV</a>
+          </div>
+        </div>
+        <div class="tabela-rolante">
+          <table id="tabela-remanescentes" class="tabela-entradas">
+            <thead>
+              <tr>
+                <th scope="col">Tipo / categoria</th>
+                <th scope="col" class="num">Remanescentes</th>
+                <th scope="col" class="num">Entrada mais antiga</th>
+              </tr>
+            </thead>
+            <tbody id="remanescentes-corpo"></tbody>
+          </table>
+        </div>
+        <p class="entradas-nota">Conta o ciclo de entrada/reentrada na comissão que seguia aberto no início do ano. Saída reconhecida = união das regras de Saídas e de Saídas Sem Parecer; saídas dentro do ano escolhido não removem a propositura. PL é subdividido em Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística.</p>
+      </div>
+
+      <div id="remanescentes-vazio" class="entradas-vazio" hidden></div>
+
+      <details class="entradas-ajuda">
+        <summary>Como os números são calculados</summary>
+        <ul>
+          <li>Fonte: <code>tramitacao.xml</code> para entradas e eventos; <code>deliberacoes-comissoes.xml</code> para saídas da comissão atribuídas a ela.</li>
+          <li>Entrada/reentrada: mesmas formas de Entradas (<code>Entrada na SIGLA</code>, <code>Entrada na comissão</code>, <code>Reentrada na SIGLA</code>, <code>Reentrada na comissão</code>).</li>
+          <li>O snapshot é 1º de janeiro do ano: só contam eventos anteriores. Uma propositura que entrou em ano anterior e saiu dentro do ano ainda aparece.</li>
+          <li>Saída reconhecida: parecer/resultado da comissão, Quadro 5a, Quadro 5b (Governador ou veto + Ordem do Dia, sem parecer depois) e Quadro 6, além das saídas de deliberações atribuídas à comissão.</li>
+          <li>O CSV traz uma linha por ocorrência: <code>id_documento</code>, <code>numero_ano</code>, <code>tipo</code>, <code>subtipo_pl</code>, <code>data_entrada_comissao</code>, <code>texto_entrada</code>, <code>anos_remanescentes</code> e <code>ementa</code>.</li>
+        </ul>
+      </details>
+    </section>
+
     </section>
 
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
@@ -589,6 +654,7 @@
   <script src="saidas.js?v=1" defer></script>
   <script src="saidas-sem-parecer.js?v=1" defer></script>
   <script src="reunioes-conjuntas.js?v=1" defer></script>
-  <script src="app.js?v=50" defer></script>
+  <script src="remanescentes.js?v=1" defer></script>
+  <script src="app.js?v=51" defer></script>
 </body>
 </html>

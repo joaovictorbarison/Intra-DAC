@@ -117,7 +117,7 @@ let abaAtual = 'inicio';
 
 // Relatórios: uma aba externa, relatórios internos escolhidos por chips.
 const RELATORIO_PADRAO = 'entradas';
-const RELATORIOS_VALIDOS = ['entradas', 'saidas', 'saidas-sem-parecer', 'reunioes-conjuntas'];
+const RELATORIOS_VALIDOS = ['entradas', 'saidas', 'saidas-sem-parecer', 'reunioes-conjuntas', 'remanescentes'];
 let relatorioAtivo = RELATORIO_PADRAO;
 
 // Escapa HTML para inserir dados (editados por humanos) com segurança.
@@ -212,6 +212,9 @@ function aplicarRota() {
     }
     if (relatorio === 'reunioes-conjuntas' && typeof selecionaReunioesConjuntasDaRota === 'function') {
       selecionaReunioesConjuntasDaRota(ancoraRelatorio);
+    }
+    if (relatorio === 'remanescentes' && typeof selecionaRemanescentesDaRota === 'function') {
+      selecionaRemanescentesDaRota(ancoraRelatorio);
     }
     mostraRelatorio(relatorio);
   }
@@ -1985,6 +1988,15 @@ function inicializa() {
       inicializaReunioesConjuntas();
     } catch (erro) {
       console.error('Falha ao inicializar Reuniões Conjuntas:', erro);
+    }
+  }
+
+  // Remanescentes de anos anteriores (dados consolidados pelo script Python).
+  if (typeof inicializaRemanescentes === 'function') {
+    try {
+      inicializaRemanescentes();
+    } catch (erro) {
+      console.error('Falha ao inicializar Remanescentes:', erro);
     }
   }
 

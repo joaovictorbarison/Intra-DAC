@@ -174,14 +174,15 @@ O bloco **"Reuniões convocadas"** no topo da aba *Início* é preenchido sozinh
 
 ### Relatórios
 
-A aba **Relatórios** reúne relatórios selecionáveis por chips: **Entradas**, **Saídas**, **Saídas Sem Parecer** e **Reuniões Conjuntas** (experimental). Rotas:
+A aba **Relatórios** reúne relatórios selecionáveis por chips: **Entradas**, **Saídas**, **Saídas Sem Parecer**, **Reuniões Conjuntas** (experimental) e **Remanescentes de anos anteriores**. Rotas:
 
 - `#relatorios` / `#relatorios/entradas` — **Entradas**;
 - `#relatorios/saidas` — **Saídas**;
 - `#relatorios/saidas-sem-parecer` — **Saídas Sem Parecer**;
-- `#relatorios/reunioes-conjuntas` — **Reuniões Conjuntas**.
+- `#relatorios/reunioes-conjuntas` — **Reuniões Conjuntas**;
+- `#relatorios/remanescentes` — **Remanescentes de anos anteriores**.
 
-As rotas profundas `#relatorios/entradas/SIGLA/ANO`, `#relatorios/saidas/SIGLA/ANO`, `#relatorios/saidas-sem-parecer/SIGLA/ANO` e `#relatorios/reunioes-conjuntas/ANO` abrem o relatório já selecionado. **Aliases legados** `#entradas...`, `#saidas...` e `#saidas-sem-parecer...` continuam funcionando, inclusive com `SIGLA/ANO`.
+As rotas profundas `#relatorios/entradas/SIGLA/ANO`, `#relatorios/saidas/SIGLA/ANO`, `#relatorios/saidas-sem-parecer/SIGLA/ANO`, `#relatorios/reunioes-conjuntas/ANO` e `#relatorios/remanescentes/SIGLA/ANO` abrem o relatório já selecionado. **Aliases legados** `#entradas...`, `#saidas...` e `#saidas-sem-parecer...` continuam funcionando, inclusive com `SIGLA/ANO`.
 
 ### Relatórios: Entradas nas comissões (dados abertos)
 
@@ -244,6 +245,19 @@ python scripts/extrair_reunioes_conjuntas.py --ano 2025
 O script lê `tramitacao.xml` em streaming; `comissoes-permanentes.xml` ajuda a reconhecer nomes/siglas e `proposituras.xml`, quando presente, acrescenta tipo, número e ementa. A fonte principal não é `deliberacoes-comissoes.xml`, porque reuniões conjuntas antigas ou ainda não publicadas podem faltar lá.
 
 Gera `dados_abertos/reunioes_conjuntas_<ANO>.csv`, `dados_abertos/reunioes_conjuntas_<ANO>_relatorio.html` e atualiza `dados_abertos/reunioes_conjuntas.json`, mantendo outros anos já gerados. Reexecutar o mesmo ano substitui apenas esse ano. Roteamento: `#relatorios/reunioes-conjuntas/ANO`.
+
+### Relatórios: Remanescentes de anos anteriores
+
+O chip **Remanescentes de anos anteriores** mostra, por comissão e ano, o extrato de quantitativos por tipo de proposição do que já estava na comissão em **1º de janeiro do ano** e não tinha saída reconhecida até essa data. A intranet lê `dados_abertos/remanescentes_comissoes.json`, renderiza cartões, a tabela por tipo (PL subdividido), metadados e links para o **relatório HTML** e o **CSV**. Roteamento: `#relatorios/remanescentes/SIGLA/ANO`; exemplo `#relatorios/remanescentes/CCJR/2026`.
+
+```bash
+python scripts/baixar_dados_abertos.py --only proposituras,comissoes,reunioes,deliberacoes,tramitacao,palavras_chave,palavras_chave_processo
+python scripts/extrair_remanescentes.py --comissao CCJR --ano 2026
+```
+
+Regra: a propositura tem Entrada/Reentrada na comissão antes do ano e nenhuma saída reconhecida entre a entrada e o início do ano. **Saídas dentro do ano não removem a propositura**: ela ainda era remanescente quando o ano começou. Saída reconhecida é a união das regras de **Saídas** (deliberações da comissão atribuídas a ela) com as de **Saídas Sem Parecer** (parecer, Quadro 5a, Quadro 5b e Quadro 6 em `tramitacao.xml`); as funções são importadas dos dois scripts, sem reimplementar regra. A tabela conta o ciclo de entrada/reentrada aberto no snapshot.
+
+Gera `dados_abertos/remanescentes_<SIGLA>_<ANO>.csv`, `dados_abertos/<SIGLA>_<ANO>_remanescentes_relatorio.html` e atualiza `dados_abertos/remanescentes_comissoes.json`, mantendo outros pares comissão/ano. Reexecutar o mesmo par substitui apenas ele. `--sem-api` evita a consulta de autoria do Governador no Quadro 5b.
 
 ### Relatórios: Saídas Sem Parecer (quadros 5a, 5b e 6)
 
