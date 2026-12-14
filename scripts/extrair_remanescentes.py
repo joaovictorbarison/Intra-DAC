@@ -24,6 +24,13 @@ extrair_saidas_sem_parecer (parecer, Quadro 5a, Quadro 5b e Quadro 6 em
 tramitacao.xml). Nenhuma regra dos dois scripts é reimplementada aqui: as
 funções e expressões são importadas deles.
 
+Duas regras adicionais valem SÓ neste relatório:
+    - entrada em outra comissão depois da entrada nesta comissão (cobre
+      falhas de registro de saída em sistemas antigos);
+    - anexação/juntada da propositura (ex.: "Anexado ao projeto de lei ...",
+      "Junte-se ESTE Projeto de Lei ao Projeto de Lei ..."): a propositura
+      anexada não é remanescente.
+
 Fontes:
     dados_abertos/tramitacao.xml
     dados_abertos/deliberacoes-comissoes.xml
@@ -188,6 +195,10 @@ def coletar_eventos(
                     eventos[id_documento].append(
                         (data, id_tramitacao, "veto", "", texto)
                     )
+                if sem_parecer.RE_ANEXACAO.search(low):
+                    eventos[id_documento].append(
+                        (data, id_tramitacao, "anexacao", "", texto)
+                    )
             finally:
                 elem.clear()
     for lista in eventos.values():
@@ -279,7 +290,13 @@ def avaliar_abertos(
                         "ordem_dia": "",
                     }
                 continue
-            if tipo == "saida":
+            # Saída reconhecida, anexação/juntada (regra própria deste
+            # relatório) ou entrada em OUTRA comissão (regra própria deste
+            # relatório, para cobrir falhas de registro de sistemas antigos)
+            # encerram o ciclo na comissão.
+            if tipo in {"saida", "anexacao"}:
+                aberto = None
+            elif tipo == "entrada" and valor != sigla:
                 aberto = None
             elif tipo == "ordem_dia" and not aberto["ordem_dia"]:
                 # Quadro 5b: Ordem do Dia sem parecer depois, com veto ou

@@ -49,6 +49,11 @@ Relatório HTML com resumo e detalhamento por quadro/propositura/categoria,
 links, texto original, conclusividade, origem e ementa:
     dados_abertos/<sigla_ano>_saidas_sem_parecer_relatorio.html
 
+O HTML traz também uma seção de conferência de anexações/juntadas do ano
+("Anexado ao projeto de lei ...", "Junte-se ...", etc.), com a primeira
+saída reconhecida depois de cada uma. A anexação NÃO é contada como saída
+sem parecer nos Quadros 5a, 5b e 6.
+
 Campos CSV:
     quadro, numero_ano, tipo, subtipo_pl, regime_nc_c,
     data_entrada_comissao, data_saida, texto_tramitacao_saida, ementa
@@ -162,6 +167,19 @@ RE_VETO_RECEBIDO = re.compile(
     r"|\bopondo\s+veto\b"
     r"|\bveto\s+(?:total|parcial)\b"
     r"|\bmensagem.{0,120}\bopondo\s+veto\b",
+    re.IGNORECASE,
+)
+
+# Anexação/juntada de proposições. NÃO é saída sem parecer: serve apenas para
+# conferência no detalhamento (o secretário verifica se a anexação resultou em
+# saída). Em Remanescentes de anos anteriores, a anexação exclui a propositura.
+_RE_PROJETO = r"(?:projeto\s+de\s+lei|propositura|processo)"
+RE_ANEXACAO = re.compile(
+    rf"\banexad[oa]s?\b.{{0,120}}\b{_RE_PROJETO}\b"
+    rf"|\b{_RE_PROJETO}\b.{{0,120}}\banexad[oa]s?\b"
+    r"|\bjunte-se\b"
+    r"|\banexa[cç][aã]o\b"
+    r"|\bpor\s+força\s+da\s+juntada\b",
     re.IGNORECASE,
 )
 
@@ -540,9 +558,18 @@ def coletar_ids_relevantes(
     *,
     ano: str,
     alvos: set[str],
-) -> set[str]:
-    """Primeira varredura streaming: ids com evento relevante no ano."""
+) -> tuple[set[str], list[dict]]:
+    """Primeira varredura streaming do ano.
+
+    Devolve os ids com evento relevante no ano e as anexações do ano em
+    proposituras que já tiveram entrada na comissão até o fim do ano. As
+    anexações servem só para conferência no detalhamento; não entram nas
+    contagens dos Quadros 5a, 5b e 6.
+    """
+    fim_ano = f"{ano}-12-31"
     ids: set[str] = set()
+    ids_com_entrada: set[str] = set()
+    anexacoes_brutas: list[dict] = []
     with open(caminho, "rb") as fh:
         for _, elem in ET.iterparse(fh, events=("end",)):
             if elem.tag != "tramitacao":
@@ -550,16 +577,94 @@ def coletar_ids_relevantes(
             try:
                 data = (elem.findtext("data") or "").strip()[:10]
                 id_documento = (elem.findtext("idProcesso") or "").strip()
-                if not id_documento or not data.startswith(f"{ano}-"):
+                if not id_documento or not data:
                     continue
                 texto = limpar_texto(elem.findtext("descricao") or "")
-                if evento_entrada(texto, alvos) or evento_saida_ou_candidato(
-                    normalizar(texto)
-                ):
+                low = normalizar(texto)
+                if evento_entrada(texto, alvos) and data <= fim_ano:
+                    ids_com_entrada.add(id_documento)
+                if not data.startswith(f"{ano}-"):
+                    continue
+                if evento_entrada(texto, alvos) or evento_saida_ou_candidato(low):
                     ids.add(id_documento)
+                if RE_ANEXACAO.search(low):
+                    anexacoes_brutas.append(
+                        {
+                            "id_documento": id_documento,
+                            "data_anexacao": data,
+                            "id_tramitacao": (
+                                elem.findtext("idTramitacao") or ""
+                            ).strip(),
+                            "texto_anexacao": texto,
+                        }
+                    )
             finally:
                 elem.clear()
-    return ids
+    anexacoes = [
+        anexacao
+        for anexacao in anexacoes_brutas
+        if anexacao["id_documento"] in ids_com_entrada
+    ]
+    ids.update(anexacao["id_documento"] for anexacao in anexacoes)
+    return ids, anexacoes
+
+
+def coletar_anexacoes(
+    historico: dict[str, list[dict]],
+    *,
+    ano: str,
+    anexacoes_brutas: list[dict],
+) -> list[dict]:
+    """Anexações do ano com a primeira saída reconhecida depois de cada uma."""
+    registros: list[dict] = []
+    for bruta in anexacoes_brutas:
+        id_documento = bruta["id_documento"]
+        eventos = historico.get(id_documento, [])
+        data_anexacao = bruta["data_anexacao"]
+        indice = next(
+            (
+                i
+                for i, ev in enumerate(eventos)
+                if (ev.get("data") or "")[:10] == data_anexacao
+                and (ev.get("id_tramitacao") or "") == bruta["id_tramitacao"]
+                and limpar_texto(ev.get("texto") or "")
+                == bruta["texto_anexacao"]
+            ),
+            None,
+        )
+        saida_apos: dict = {}
+        proximos: list[dict] = []
+        if indice is not None:
+            for posterior in eventos[indice + 1 :]:
+                data = (posterior.get("data") or "")[:10]
+                texto = limpar_texto(posterior.get("texto") or "")
+                if data < data_anexacao:
+                    continue
+                if len(proximos) < 5:
+                    proximos.append({"data": data, "texto": texto})
+                if saida_apos:
+                    continue
+                if classificar_evento_ciclo(texto):
+                    saida_apos = {"data": data, "texto": texto}
+                elif RE_INCLUSAO_ORDEM_DIA.search(
+                    posterior.get("low") or normalizar(texto)
+                ):
+                    saida_apos = {
+                        "data": data,
+                        "texto": texto,
+                        "candidato_5b": True,
+                    }
+        registros.append(
+            {
+                **bruta,
+                "saida_apos": saida_apos,
+                "proximos_eventos": proximos,
+                "numero_ano": "",
+                "tipo": "",
+                "ementa": "",
+            }
+        )
+    return registros
 
 
 def coletar_historico_streaming(caminho: Path, ids: set[str]) -> dict[str, list[dict]]:
@@ -1270,6 +1375,64 @@ def _render_quadro_html(titulo: str, linhas: list[dict], quadro: str) -> str:
     return "".join(secoes)
 
 
+def _render_anexacoes_html(anexacoes: list[dict]) -> str:
+    """Seção de conferência de anexações/juntadas; não altera as contagens."""
+    partes = [
+        '<section id="anexacoes"><h2>Anexações / juntadas (conferência)</h2>',
+        (
+            '<p class="aviso">Esta seção é apenas para conferência: a anexação '
+            "<b>não</b> é contada como saída sem parecer nos Quadros 5a, 5b e 6. "
+            "Confira se a anexação resultou (ou não) em saída da comissão.</p>"
+        ),
+    ]
+    if not anexacoes:
+        partes.append(
+            "<p>Nenhuma anexação/juntada registrada no ano para proposituras "
+            "desta comissão.</p></section>"
+        )
+        return "".join(partes)
+    linhas = []
+    for item in anexacoes:
+        saida = item.get("saida_apos") or {}
+        if saida:
+            rotulo = escape(data_br(saida.get("data", "")))
+            if saida.get("candidato_5b"):
+                rotulo += " (Incluído na Ordem do Dia - conferir Quadro 5b)"
+            detalhe = (
+                f"<b>{rotulo}</b><br><small>"
+                f"{escape(_truncar(saida.get('texto', ''), 240))}</small>"
+            )
+        else:
+            detalhe = "<b>Nenhuma saída reconhecida após a anexação</b>"
+        proximos = item.get("proximos_eventos") or []
+        if proximos:
+            detalhe += (
+                "<br><small>Próximos eventos:<br>"
+                + "<br>".join(
+                    f"{escape(data_br(ev.get('data', '')))} - "
+                    f"{escape(_truncar(ev.get('texto', ''), 160))}"
+                    for ev in proximos
+                )
+                + "</small>"
+            )
+        linhas.append(
+            "<tr>"
+            f"<td>{escape(item.get('numero_ano') or item.get('id_documento') or '')}"
+            f"<br><small>{escape(item.get('tipo', ''))}</small></td>"
+            f"<td>{escape(data_br(item.get('data_anexacao', '')))}</td>"
+            f"<td>{escape(_truncar(item.get('texto_anexacao', ''), 240))}</td>"
+            f"<td>{detalhe}</td>"
+            f"<td>{escape(_truncar(item.get('ementa', ''), 200))}</td>"
+            "</tr>"
+        )
+    partes.append(
+        "<table><thead><tr><th>Propositura</th><th>Data da anexação</th>"
+        "<th>Texto da anexação</th><th>Saída posterior</th><th>Ementa</th>"
+        "</tr></thead><tbody>" + "".join(linhas) + "</tbody></table></section>"
+    )
+    return "".join(partes)
+
+
 def gerar_relatorio_html(
     caminho: Path,
     *,
@@ -1277,6 +1440,7 @@ def gerar_relatorio_html(
     nome: str,
     ano: str,
     linhas: list[dict],
+    anexacoes: list[dict] | None = None,
 ) -> None:
     """Relatório HTML navegável, no mesmo modelo dos relatórios anteriores."""
     total = len(linhas)
@@ -1319,6 +1483,12 @@ def gerar_relatorio_html(
             "a mesma detecção de `conferir_saidas_comissao`.</li>"
         ),
         (
+            "<li><b>Anexações</b>: a seção de conferência lista juntadas/"
+            "anexações do ano (<i>Anexado ao projeto de lei</i>, <i>Junte-se ...</i>, "
+            "etc.) e a primeira saída reconhecida depois de cada uma. "
+            "<b>Não</b> altera os totais dos Quadros 5a/5b/6.</li>"
+        ),
+        (
             "<li><b>Fontes</b>: <code>tramitacao.xml</code>, "
             "<code>proposituras.xml</code>, <code>comissoes-permanentes.xml</code>, "
             "palavras-chave e API pública do portal para autoria/veto quando "
@@ -1333,6 +1503,7 @@ def gerar_relatorio_html(
         navegacao.append(f'<li><a href="#quadro-{quadro}">{escape(titulo)}</a></li>')
     navegacao.extend(
         [
+            '<li><a href="#anexacoes">Anexações / juntadas (conferência)</a></li>',
             '<li><a href="#notas">Como ler</a></li>',
             "</ul></nav>",
         ]
@@ -1370,6 +1541,8 @@ def gerar_relatorio_html(
                 f"<b>Total 6</b>: {mil(total_6)}.</p></section>\n"
             ),
             "\n".join(secoes),
+            "\n",
+            _render_anexacoes_html(anexacoes or []),
             "\n",
             "".join(notas),
             "\n</main>\n</body>\n</html>\n",
@@ -1476,10 +1649,16 @@ def main() -> int:
     print(f"  {mil(total_prop)} lidas; {mil(len(proposituras))} dos 7 grupos indexadas")
 
     print(f"\n[Etapa 1 + 2] Reconstruindo ciclos da {sigla} em {ano} (streaming)...")
-    ids_relevantes = coletar_ids_relevantes(TRAMITACOES_XML, ano=ano, alvos=alvos)
+    ids_relevantes, anexacoes_brutas = coletar_ids_relevantes(
+        TRAMITACOES_XML, ano=ano, alvos=alvos
+    )
     print(f"  {mil(len(ids_relevantes))} proposição(ões) com eventos relevantes no ano")
     historico = coletar_historico_streaming(TRAMITACOES_XML, ids_relevantes)
     print(f"  histórico completo carregado para {mil(len(historico))} proposição(ões)")
+    anexacoes = coletar_anexacoes(
+        historico, ano=ano, anexacoes_brutas=anexacoes_brutas
+    )
+    print(f"  {mil(len(anexacoes))} anexação(ões) no ano para conferência (não contam)")
 
     brutas, eventos_em_ciclo, eventos_internos = reconstruir_ciclos(
         historico,
@@ -1561,6 +1740,23 @@ def main() -> int:
             "motivo", "Despacho inicial de distribuição não encontrado"
         )
 
+    anexacoes_resolvidas: list[dict] = []
+    for anexacao in anexacoes:
+        meta = resolver_proposicao(
+            anexacao["id_documento"],
+            proposituras,
+            ementas,
+            data_saida=anexacao["data_anexacao"],
+            id_tramitacao=anexacao["id_tramitacao"],
+        )
+        if meta is None:
+            continue
+        tipo, numero_ano, ementa = meta
+        anexacao["tipo"] = tipo
+        anexacao["numero_ano"] = numero_ano
+        anexacao["ementa"] = ementa or ementas.get(anexacao["id_documento"], "")
+        anexacoes_resolvidas.append(anexacao)
+
     print("\n=== ETAPA 2 — QUADROS DE SAÍDA SEM PARECER ===")
     for quadro, titulo in QUADROS:
         renderizar_tabela(titulo, saidas_sem_parecer, quadro)
@@ -1602,6 +1798,7 @@ def main() -> int:
         nome=nome,
         ano=ano,
         linhas=saidas_sem_parecer,
+        anexacoes=anexacoes_resolvidas,
     )
     print(f"Relatório HTML de detalhamento: {html_relatorio}")
 

@@ -54,6 +54,36 @@ class AvaliarAbertosTest(unittest.TestCase):
         abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
         self.assertEqual(abertos["1"]["data_entrada"], "2025-01-01")
 
+    def test_entrada_em_outra_comissao_depois_fecha_o_ciclo(self):
+        eventos = {
+            "1": [
+                evento("2024-01-01", "entrada", "CCJR"),
+                evento("2025-01-01", "entrada", "CFOP"),
+            ],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertNotIn("1", abertos)
+
+    def test_reentrada_na_mesma_comissao_nao_fecha(self):
+        eventos = {
+            "1": [
+                evento("2024-01-01", "entrada", "CCJR"),
+                evento("2025-01-01", "entrada", "CCJR"),
+            ],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertEqual(abertos["1"]["data_entrada"], "2024-01-01")
+
+    def test_anexacao_fecha_o_ciclo(self):
+        eventos = {
+            "1": [
+                evento("2009-12-09", "entrada", "CCJR"),
+                evento("2010-10-20", "anexacao", texto="Anexado ao Projeto de lei 974/2009"),
+            ],
+        }
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        self.assertNotIn("1", abertos)
+
     def test_quadro_5b_com_veto_fecha(self):
         eventos = {
             "1": [

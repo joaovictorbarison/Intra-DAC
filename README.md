@@ -257,6 +257,8 @@ python scripts/extrair_remanescentes.py --comissao CCJR --ano 2026
 
 Regra: a propositura tem Entrada/Reentrada na comissão antes do ano e nenhuma saída reconhecida entre a entrada e o início do ano. **Saídas dentro do ano não removem a propositura**: ela ainda era remanescente quando o ano começou. Saída reconhecida é a união das regras de **Saídas** (deliberações da comissão atribuídas a ela) com as de **Saídas Sem Parecer** (parecer, Quadro 5a, Quadro 5b e Quadro 6 em `tramitacao.xml`); as funções são importadas dos dois scripts, sem reimplementar regra. A tabela conta o ciclo de entrada/reentrada aberto no snapshot.
 
+Duas regras adicionais valem **só** neste relatório: (1) entrada em **outra comissão** depois da entrada nesta comissão também encerra o ciclo (cobre falhas de registro de saída em sistemas antigos); (2) **anexação/juntada** da propositura (`Anexado ao projeto de lei ...`, `Junte-se ESTE Projeto de Lei ao Projeto de Lei ...`) exclui a propositura dos remanescentes.
+
 Gera `dados_abertos/remanescentes_<SIGLA>_<ANO>.csv`, `dados_abertos/<SIGLA>_<ANO>_remanescentes_relatorio.html` e atualiza `dados_abertos/remanescentes_comissoes.json`, mantendo outros pares comissão/ano. Reexecutar o mesmo par substitui apenas ele. `--sem-api` evita a consulta de autoria do Governador no Quadro 5b.
 
 ### Relatórios: Saídas Sem Parecer (quadros 5a, 5b e 6)
@@ -268,6 +270,8 @@ python scripts/extrair_saidas_sem_parecer.py --comissao SIGLA --ano ANO
 ```
 
 Cada execução atualiza `saidas_sem_parecer_comissoes.json`, `dados_abertos/<sigla_ano>_saidas_sem_parecer_relatorio.html` e `dados_abertos/auditoria/saidas_sem_parecer_<SIGLA>_<ANO>.csv`. Qualquer comissão cadastrada e qualquer ano disponível podem ser processados.
+
+O HTML traz uma seção de **conferência de anexações/juntadas** do ano (`Anexado ao projeto de lei ...`, `Junte-se ...`, etc.) com a primeira saída reconhecida depois de cada uma e os próximos eventos. Ela serve para o secretário verificar se a anexação resultou em saída; **a anexação não é contada** nos Quadros 5a, 5b e 6.
 
 Regras: reconstrução cronológica; mesma regra de entrada/reentrada de Entradas; um ciclo só conta se nenhuma saída anterior — incluindo **Parecer Aprovado** na própria comissão — o tiver encerrado; a primeira saída válida vence. **5a:** retirada/arquivamento. **5b:** proposição de autoria do Governador **ou** com veto + `Incluído na Ordem do Dia`, sem emissão de parecer ou outra saída após a última entrada/reentrada; `Comunicado Vencimento do Prazo` não é exigido. **6:** sem emissão de parecer após a última entrada/reentrada e `Designado Relator Especial`, `Designado como Relator Especial`, `Designado novo Relator Especial`, `Designada Relatora Especial`, `Relator Especial designado`, `Relatora Especial designada`, `Designado(a) Relator(a) Especial`, `Designado(a) como Relator(a) Especial`, ou variações `Designado`/`Designada`, `Relator`/`Relatora`, `novo`/`nova`, `como`. `C`/`NC` seguem as regras de conclusividade de Entradas. CSV de auditoria: `quadro`, `numero_ano`, `tipo`, `subtipo_pl`, `regime_nc_c`, `data_entrada_comissao`, `data_saida`, `texto_tramitacao_saida`, `ementa`.
 
