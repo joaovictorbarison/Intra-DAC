@@ -11,6 +11,12 @@
   var CAMINHO_INDICE = 'dados_abertos/saidas_comissoes.json';
   var PASTA_DADOS = 'dados_abertos/';
 
+  function permitida(sigla) {
+    var lista = (typeof window !== 'undefined' && window.COMISSOES_PERMANENTES) || null;
+    return !lista || lista.indexOf(String(sigla || '').toUpperCase()) >= 0;
+  }
+
+
   var estado = {
     indice: null,
     carregando: false,
@@ -51,8 +57,8 @@
   function listaComissoes() {
     var mapa = new Map();
     var cadastradas = (estado.indice && estado.indice.comissoes) || [];
-    cadastradas.forEach(function (c) { if (c && c.sigla) mapa.set(c.sigla, c.nome || ''); });
-    relatorios().forEach(function (r) { if (r && r.sigla && !mapa.has(r.sigla)) mapa.set(r.sigla, r.nome || ''); });
+    cadastradas.forEach(function (c) { if (c && c.sigla && permitida(c.sigla)) mapa.set(c.sigla, c.nome || ''); });
+    relatorios().forEach(function (r) { if (r && r.sigla && permitida(r.sigla) && !mapa.has(r.sigla)) mapa.set(r.sigla, r.nome || ''); });
     return Array.from(mapa.entries())
       .map(function (par) { return { sigla: par[0], nome: par[1] }; })
       .sort(function (a, b) { return a.sigla.localeCompare(b.sigla); });
@@ -112,28 +118,6 @@
     }).join('');
     if (anos.indexOf(atual) >= 0) selAno.value = String(atual);
     else if (anos.length) selAno.value = String(anos[0]);
-  }
-
-  function cartao(rotulo, valor, classe) {
-    return '<div class="entradas-cartao ' + (classe || '') + '">'
-      + '<span class="rotulo">' + escapeHtml(rotulo) + '</span>'
-      + '<span class="valor">' + numero(valor) + '</span>'
-      + '</div>';
-  }
-
-  function renderizaCartoes(rel) {
-    var alvo = el('saidas-cartoes');
-    if (!alvo) return;
-    var t = rel.totais || {};
-    alvo.innerHTML = [
-      cartao('Total de saídas', t.total_saidas),
-      cartao('Saídas normais', t.saidas),
-      cartao('Redações finais', t.redacoes_finais, 'cartao-rf'),
-      cartao('Conclusivas (C)', t.saidas_conclusivas, 'cartao-c'),
-      cartao('Não conclusivas (NC)', t.saidas_nao_conclusivas, 'cartao-nc'),
-      cartao('Proposições', t.proposicoes_com_saida)
-    ].join('');
-    alvo.hidden = false;
   }
 
   function renderizaTabela(rel) {
@@ -238,7 +222,7 @@
     var quadro = el('saidas-quadro');
     if (!rel) {
       if (quadro) quadro.hidden = true;
-      ['saidas-cartoes', 'saidas-meta'].forEach(function (id) {
+      ['saidas-meta'].forEach(function (id) {
         var no = el(id); if (no) no.hidden = true;
       });
       mostraVazio('<p>Não há relatório consolidado para esta comissão e ano.</p>'
@@ -253,7 +237,6 @@
     var sub = el('saidas-subtitulo');
     if (sub) sub.textContent = rel.nome || '';
     renderizaMeta(rel);
-    renderizaCartoes(rel);
     renderizaTabela(rel);
     renderizaAcoes(rel);
     if (quadro) quadro.hidden = false;
@@ -326,8 +309,6 @@
       status('Não foi possível carregar os relatórios consolidados.', true);
       var quadro = el('saidas-quadro');
       if (quadro) quadro.hidden = true;
-      var cartoes = el('saidas-cartoes');
-      if (cartoes) cartoes.hidden = true;
       var meta = el('saidas-meta');
       if (meta) meta.hidden = true;
       mostraVazio('<p>O arquivo <code>dados_abertos/saidas_comissoes.json</code> não'

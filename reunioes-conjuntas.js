@@ -10,7 +10,6 @@
 
   var CAMINHO_INDICE = 'dados_abertos/reunioes_conjuntas.json';
   var PASTA_DADOS = 'dados_abertos/';
-  var COMISSOES_PERMANENTES = ['CAD', 'CAE', 'CAMM', 'CAPRT', 'CCJR', 'CCTI', 'CDD', 'CDDC', 'CDDM', 'CDDPD', 'CEC', 'CFC', 'CFOP', 'CHDRU', 'CI', 'CMADS', 'CRI', 'CS', 'CSPAP', 'CT', 'CTC'];
 
   var estado = {
     indice: null,
@@ -70,11 +69,12 @@
     var sel = el('reunioes-conjuntas-comissao');
     if (!sel) return;
     var atual = comissaoSelecionada();
+    var permanentes = (typeof window !== 'undefined' && window.COMISSOES_PERMANENTES) || [];
     sel.innerHTML = '<option value="">Todas as comissões</option>'
-      + COMISSOES_PERMANENTES.map(function (sigla) {
+      + permanentes.map(function (sigla) {
         return '<option value="' + escapeHtml(sigla) + '">' + escapeHtml(sigla) + '</option>';
       }).join('');
-    if (atual && COMISSOES_PERMANENTES.indexOf(atual) >= 0) sel.value = atual;
+    if (atual && permanentes.indexOf(atual) >= 0) sel.value = atual;
   }
 
   function status(texto, erro) {
@@ -113,21 +113,18 @@
   function totaisDeLinhas(linhas) {
     var proposicoes = {};
     var comissoes = {};
-    var comoParecer = 0;
-    var reuniaoConjunta = 0;
+    var reunioes = {};
     linhas.forEach(function (r) {
       if (r.id_processo != null && r.id_processo !== '') proposicoes[String(r.id_processo)] = true;
       (Array.isArray(r.comissoes) ? r.comissoes : []).forEach(function (c) { if (c) comissoes[String(c).toUpperCase()] = true; });
-      var forma = String(r.forma || '');
-      if (forma === 'Aprovado como parecer') comoParecer += 1;
-      else if (forma === 'Aprovado na reunião conjunta') reuniaoConjunta += 1;
+      var data = String(r.data_iso || r.data || '').slice(0, 10);
+      if (data) reunioes[data] = true;
     });
     return {
       registros: linhas.length,
       proposicoes: Object.keys(proposicoes).length,
       comissoes: Object.keys(comissoes).length,
-      aprovado_como_parecer: comoParecer,
-      aprovado_na_reuniao_conjunta: reuniaoConjunta
+      reunioes: Object.keys(reunioes).length
     };
   }
 
@@ -139,8 +136,7 @@
       cartao('Reuniões conjuntas / saídas', t.registros),
       cartao('Proposituras', t.proposicoes),
       cartao('Comissões envolvidas', t.comissoes),
-      cartao('Aprovado como parecer', t.aprovado_como_parecer),
-      cartao('Reunião conjunta', t.aprovado_na_reuniao_conjunta)
+      cartao('Quantidade de Reuniões', t.reunioes)
     ].join('');
     alvo.hidden = false;
   }

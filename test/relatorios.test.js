@@ -10,12 +10,12 @@ const css = fs.readFileSync(path.join(root, 'entradas.css'), 'utf8');
 const app = require('../app.js');
 
 const RELATORIOS = [
+  { rota: 'remanescentes', rotulo: 'Remanescentes de anos anteriores', painel: 'aba-remanescentes' },
   { rota: 'entradas', rotulo: 'Entradas', painel: 'aba-entradas' },
   { rota: 'saidas', rotulo: 'Saídas', painel: 'aba-saidas' },
   { rota: 'saidas-sem-parecer', rotulo: 'Saídas Sem Parecer', painel: 'aba-saidas-sem-parecer' },
-  { rota: 'reunioes-conjuntas', rotulo: 'Reuniões Conjuntas', painel: 'aba-reunioes-conjuntas' },
-  { rota: 'remanescentes', rotulo: 'Remanescentes de anos anteriores', painel: 'aba-remanescentes' },
-  { rota: 'para-julgamento', rotulo: 'Na comissão para julgamento', painel: 'aba-para-julgamento' }
+  { rota: 'para-julgamento', rotulo: 'Na comissão para julgamento', painel: 'aba-para-julgamento' },
+  { rota: 'reunioes-conjuntas', rotulo: 'Reuniões Conjuntas', painel: 'aba-reunioes-conjuntas' }
 ];
 
 test('menu principal tem Relatórios no lugar das três páginas separadas', () => {
@@ -50,7 +50,8 @@ test('Relatórios tem exatamente seis chips e preserva os seis painéis internos
   for (const relatorio of RELATORIOS) {
     assert.ok(pagina.includes(`id="${relatorio.painel}"`), relatorio.painel);
   }
-  assert.ok(pagina.includes('id="titulo-relatorios">Relatórios</h2>'));
+  assert.ok(!pagina.includes('id="titulo-relatorios"'));
+  assert.ok(!pagina.includes('Consulte os relatórios'));
   const conteudoPagina = pagina.slice(pagina.indexOf('>') + 1).trimStart();
   assert.ok(conteudoPagina.startsWith('<div class="relatorios-chips"'));
   assert.match(css, /\.relatorios-chips\s*\{/);
@@ -105,7 +106,8 @@ test('mostraRelatorio alterna um painel e chip por vez; Entradas é padrão; sel
     assert.equal(Object.values(paineis).filter(p => !p.hidden).length, 1);
     assert.ok(!paineis.entradas.hidden);
     assert.equal(chips.filter(c => c.atributos['aria-pressed'] === 'true').length, 1);
-    assert.equal(chips[0].atributos['aria-pressed'], 'true');
+    const chipEntradas = chips.find(c => c.dataset.relatorio === 'entradas');
+    assert.equal(chipEntradas.atributos['aria-pressed'], 'true');
 
     for (const relatorio of RELATORIOS) {
       app.mostraRelatorio(relatorio.rota);

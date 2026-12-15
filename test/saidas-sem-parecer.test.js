@@ -47,9 +47,6 @@ test('JS lê índice próprio, totais e arquivos HTML/CSV', () => {
     'total_5a',
     'total_5b',
     'total_5',
-    'total_6',
-    'total_nc',
-    'total_c',
     'tabela_por_quadro',
     'relatorio_html',
     'csv_auditoria'

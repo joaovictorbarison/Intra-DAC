@@ -14,7 +14,6 @@ test('aba Saídas existe, tem tabela completa e navegação', () => {
   assert.match(html, /id="saidas-comissao"/);
   assert.match(html, /id="saidas-ano"/);
   assert.match(html, /id="saidas-corpo"/);
-  assert.match(html, /id="saidas-cartoes"/);
   assert.match(html, /id="saidas-meta"/);
   assert.match(html, /id="saidas-abrir-relatorio"/);
   assert.match(html, /id="saidas-baixar-csv"/);

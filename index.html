@@ -176,21 +176,15 @@
       <p id="pauta-vazio" class="sem-reunioes">Nenhuma proposição adicionada à pauta.</p>
     </section>
 
-    <!-- Aba: Relatórios (Entradas, Saídas, Saídas Sem Parecer e Reuniões Conjuntas) -->
-    <section id="aba-relatorios" aria-labelledby="titulo-relatorios" hidden>
+    <!-- Aba: Relatórios (chips internos) -->
+    <section id="aba-relatorios" aria-label="Relatórios" hidden>
       <div class="relatorios-chips" role="group" aria-label="Escolher relatório">
+        <button type="button" class="pilula" data-relatorio="remanescentes" aria-pressed="false">Remanescentes de anos anteriores</button>
         <button type="button" class="pilula ativo" data-relatorio="entradas" aria-pressed="true">Entradas</button>
         <button type="button" class="pilula" data-relatorio="saidas" aria-pressed="false">Saídas</button>
         <button type="button" class="pilula" data-relatorio="saidas-sem-parecer" aria-pressed="false">Saídas Sem Parecer</button>
-        <button type="button" class="pilula" data-relatorio="reunioes-conjuntas" aria-pressed="false">Reuniões Conjuntas</button>
-        <button type="button" class="pilula" data-relatorio="remanescentes" aria-pressed="false">Remanescentes de anos anteriores</button>
         <button type="button" class="pilula" data-relatorio="para-julgamento" aria-pressed="false">Na comissão para julgamento</button>
-      </div>
-
-      <div class="guia-cabecalho relatorios-cabecalho">
-        <p class="etiqueta">Dados abertos</p>
-        <h2 id="titulo-relatorios">Relatórios</h2>
-        <p class="lead">Consulte os relatórios de <strong>Entradas</strong>, <strong>Saídas</strong>, <strong>Saídas Sem Parecer</strong>, <strong>Reuniões Conjuntas</strong>, <strong>Remanescentes de anos anteriores</strong> e <strong>Na comissão para julgamento</strong>. Escolha um dos seis chips acima.</p>
+        <button type="button" class="pilula" data-relatorio="reunioes-conjuntas" aria-pressed="false">Reuniões Conjuntas</button>
       </div>
 
       <!-- Relatório interno: Entradas nas comissões (dados consolidados pelo script Python) -->
@@ -216,7 +210,6 @@
       <p id="entradas-status" class="entradas-status" role="status" aria-live="polite"></p>
 
       <div id="entradas-meta" class="entradas-meta" hidden></div>
-      <div id="entradas-cartoes" class="entradas-cartoes" hidden></div>
 
       <div id="entradas-quadro" class="entradas-quadro" hidden>
         <div class="entradas-quadro-topo">
@@ -286,7 +279,6 @@
       <p id="saidas-status" class="entradas-status" role="status" aria-live="polite"></p>
 
       <div id="saidas-meta" class="entradas-meta" hidden></div>
-      <div id="saidas-cartoes" class="entradas-cartoes" hidden></div>
 
       <div id="saidas-quadro" class="entradas-quadro" hidden>
         <div class="entradas-quadro-topo">
@@ -358,7 +350,6 @@
 
       <p id="saidas-sem-parecer-status" class="entradas-status" role="status" aria-live="polite"></p>
       <div id="saidas-sem-parecer-meta" class="entradas-meta" hidden></div>
-      <div id="saidas-sem-parecer-cartoes" class="entradas-cartoes" hidden></div>
 
       <div id="saidas-sem-parecer-quadro" class="entradas-quadro" hidden>
         <div class="entradas-quadro-topo">
@@ -501,7 +492,6 @@
 
       <p id="remanescentes-status" class="entradas-status" role="status" aria-live="polite"></p>
       <div id="remanescentes-meta" class="entradas-meta" hidden></div>
-      <div id="remanescentes-cartoes" class="entradas-cartoes" hidden></div>
 
       <div id="remanescentes-quadro" class="entradas-quadro" hidden>
         <div class="entradas-quadro-topo">
@@ -565,7 +555,6 @@
 
       <p id="para-julgamento-status" class="entradas-status" role="status" aria-live="polite"></p>
       <div id="para-julgamento-meta" class="entradas-meta" hidden></div>
-      <div id="para-julgamento-cartoes" class="entradas-cartoes" hidden></div>
 
       <div id="para-julgamento-quadro" class="entradas-quadro" hidden>
         <div class="entradas-quadro-topo">

@@ -118,6 +118,16 @@ let abaAtual = 'inicio';
 // Relatórios: uma aba externa, relatórios internos escolhidos por chips.
 const RELATORIO_PADRAO = 'entradas';
 const RELATORIOS_VALIDOS = ['entradas', 'saidas', 'saidas-sem-parecer', 'reunioes-conjuntas', 'remanescentes', 'para-julgamento'];
+
+// Única lista de comissões exibida nos seletores dos relatórios. Os índices de
+// dados podem conter órgãos históricos (CCJ, MESA, CERLOM...); a intranet
+// mostra apenas as comissões permanentes.
+const COMISSOES_PERMANENTES = [
+  'CAD', 'CAE', 'CAMM', 'CAPRT', 'CCJR', 'CCTI', 'CDD', 'CDDC', 'CDDM', 'CDDPD',
+  'CEC', 'CFC', 'CFOP', 'CHDRU', 'CI', 'CMADS', 'CRI', 'CS', 'CSPAP', 'CT', 'CTC'
+];
+if (typeof window !== 'undefined') window.COMISSOES_PERMANENTES = COMISSOES_PERMANENTES;
+
 let relatorioAtivo = RELATORIO_PADRAO;
 
 // Escapa HTML para inserir dados (editados por humanos) com segurança.

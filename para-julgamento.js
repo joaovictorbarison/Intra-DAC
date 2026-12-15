@@ -45,6 +45,11 @@
     rota: null
   };
 
+  function permitida(sigla) {
+    var lista = (typeof window !== 'undefined' && window.COMISSOES_PERMANENTES) || null;
+    return !lista || lista.indexOf(String(sigla || '').toUpperCase()) >= 0;
+  }
+
   function el(id) { return document.getElementById(id); }
 
   function escapeHtml(txt) {
@@ -257,10 +262,10 @@
       var indice = estado.indices[chave];
       if (!indice) return;
       (indice.comissoes || []).forEach(function (c) {
-        if (c && c.sigla && !mapa.has(c.sigla)) mapa.set(c.sigla, c.nome || '');
+        if (c && c.sigla && permitida(c.sigla) && !mapa.has(c.sigla)) mapa.set(c.sigla, c.nome || '');
       });
       relatorios(indice).forEach(function (r) {
-        if (r && r.sigla && !mapa.has(r.sigla)) mapa.set(r.sigla, r.nome || '');
+        if (r && r.sigla && permitida(r.sigla) && !mapa.has(r.sigla)) mapa.set(r.sigla, r.nome || '');
       });
     });
     return Array.from(mapa.entries())
@@ -335,26 +340,6 @@
     alvo.hidden = !html;
   }
 
-  function cartao(rotulo, valor, classe) {
-    return '<div class="entradas-cartao ' + (classe || '') + '">'
-      + '<span class="rotulo">' + escapeHtml(rotulo) + '</span>'
-      + '<span class="valor">' + escapeHtml(valor) + '</span>'
-      + '</div>';
-  }
-
-  function renderizaCartoes(conta) {
-    var alvo = el('para-julgamento-cartoes');
-    if (!alvo) return;
-    alvo.innerHTML = [
-      cartao('Na comissão para julgamento', numero(conta.resultado), 'cartao-rf'),
-      cartao('Remanescentes', numero(conta.remanescentes)),
-      cartao('Entradas', numero(conta.entradas)),
-      cartao('Saídas', numero(conta.saidas)),
-      cartao('Saídas sem parecer', numero(conta.semParecer))
-    ].join('');
-    alvo.hidden = false;
-  }
-
   function renderizaTabela(conta) {
     var corpo = el('para-julgamento-corpo');
     if (!corpo) return;
@@ -417,7 +402,7 @@
     var ausentes = fontesAusentes(item.rels);
     if (ausentes.length === Object.keys(FONTES).length) {
       if (quadro) quadro.hidden = true;
-      ['para-julgamento-cartoes', 'para-julgamento-meta'].forEach(function (id) {
+      ['para-julgamento-meta'].forEach(function (id) {
         var no = el(id); if (no) no.hidden = true;
       });
       mostraAviso('<p>Não há dados publicados para esta comissão/ano.</p>');
@@ -430,7 +415,6 @@
     var sub = el('para-julgamento-subtitulo');
     if (sub) sub.textContent = 'Remanescentes + entradas - saídas - saídas sem parecer';
     renderizaMeta(item, conta);
-    renderizaCartoes(conta);
     renderizaTabela(conta);
     if (quadro) quadro.hidden = false;
     status(ausentes.length ? 'Conta incompleta: faltam fontes para esta comissão/ano.' : '', ausentes.length > 0);

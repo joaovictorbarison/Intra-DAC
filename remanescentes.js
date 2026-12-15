@@ -11,6 +11,12 @@
   var CAMINHO_INDICE = 'dados_abertos/remanescentes_comissoes.json';
   var PASTA_DADOS = 'dados_abertos/';
 
+  function permitida(sigla) {
+    var lista = (typeof window !== 'undefined' && window.COMISSOES_PERMANENTES) || null;
+    return !lista || lista.indexOf(String(sigla || '').toUpperCase()) >= 0;
+  }
+
+
   var estado = {
     indice: null,
     carregando: false,
@@ -37,8 +43,8 @@
   function listaComissoes() {
     var mapa = new Map();
     var cadastradas = (estado.indice && estado.indice.comissoes) || [];
-    cadastradas.forEach(function (c) { if (c && c.sigla) mapa.set(c.sigla, c.nome || ''); });
-    relatorios().forEach(function (r) { if (r && r.sigla && !mapa.has(r.sigla)) mapa.set(r.sigla, r.nome || ''); });
+    cadastradas.forEach(function (c) { if (c && c.sigla && permitida(c.sigla)) mapa.set(c.sigla, c.nome || ''); });
+    relatorios().forEach(function (r) { if (r && r.sigla && permitida(r.sigla) && !mapa.has(r.sigla)) mapa.set(r.sigla, r.nome || ''); });
     return Array.from(mapa.entries())
       .map(function (par) { return { sigla: par[0], nome: par[1] }; })
       .sort(function (a, b) { return a.sigla.localeCompare(b.sigla); });
@@ -98,26 +104,6 @@
     }).join('');
     if (anos.indexOf(atual) >= 0) selAno.value = String(atual);
     else if (anos.length) selAno.value = String(anos[0]);
-  }
-
-  function cartao(rotulo, valor, classe) {
-    return '<div class="entradas-cartao ' + (classe || '') + '">'
-      + '<span class="rotulo">' + escapeHtml(rotulo) + '</span>'
-      + '<span class="valor">' + escapeHtml(valor) + '</span>'
-      + '</div>';
-  }
-
-  function renderizaCartoes(rel) {
-    var alvo = el('remanescentes-cartoes');
-    if (!alvo) return;
-    var t = rel.totais || {};
-    alvo.innerHTML = [
-      cartao('Remanescentes', numero(t.remanescentes), 'cartao-rf'),
-      cartao('Proposituras distintas', numero(t.proposicoes)),
-      cartao('Tipos', numero(t.tipos)),
-      cartao('Entrada mais antiga', t.mais_antiga || '-')
-    ].join('');
-    alvo.hidden = false;
   }
 
   function renderizaTabela(rel) {
@@ -202,7 +188,7 @@
     var quadro = el('remanescentes-quadro');
     if (!rel) {
       if (quadro) quadro.hidden = true;
-      ['remanescentes-cartoes', 'remanescentes-meta'].forEach(function (id) {
+      ['remanescentes-meta'].forEach(function (id) {
         var no = el(id); if (no) no.hidden = true;
       });
       mostraVazio('<p>Não há relatório consolidado para esta comissão e ano.</p>'
@@ -217,7 +203,6 @@
     var sub = el('remanescentes-subtitulo');
     if (sub) sub.textContent = 'Quantitativos por tipo de proposição (ocorrências em aberto no início do ano)';
     renderizaMeta(rel);
-    renderizaCartoes(rel);
     renderizaTabela(rel);
     renderizaAcoes(rel);
     if (quadro) quadro.hidden = false;
@@ -290,8 +275,6 @@
       status('Não foi possível carregar os relatórios consolidados.', true);
       var quadro = el('remanescentes-quadro');
       if (quadro) quadro.hidden = true;
-      var cartoes = el('remanescentes-cartoes');
-      if (cartoes) cartoes.hidden = true;
       var meta = el('remanescentes-meta');
       if (meta) meta.hidden = true;
       mostraVazio('<p>O arquivo <code>dados_abertos/remanescentes_comissoes.json</code> não'
