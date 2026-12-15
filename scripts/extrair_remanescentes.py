@@ -409,10 +409,50 @@ def gravar_csv(caminho: Path, linhas: list[dict]) -> None:
             escritor.writerow({campo: linha.get(campo, "") for campo in CAMPOS_CSV})
 
 
+def _truncar_texto(texto: str, limite: int) -> str:
+    limpo = limpar_texto(texto)
+    if len(limpo) <= limite:
+        return limpo
+    return limpo[:limite].rstrip() + "…"
+
+
 def _link_proposicao(linha: dict) -> str:
+    """Tipo + número/ano (ex.: PL 1264/2009), com o subtipo do PL abaixo."""
     url = entradas.url_proposicao_alesp(linha.get("id_documento", ""))
-    rotulo = escape(linha.get("numero_ano") or linha.get("id_documento") or "")
-    return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{rotulo}</a>'
+    tipo = (linha.get("tipo") or "").strip()
+    numero = (linha.get("numero_ano") or "").strip()
+    rotulo = " ".join(parte for parte in (tipo, numero) if parte)
+    if not rotulo:
+        rotulo = linha.get("id_documento") or ""
+    html = f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(rotulo)}</a>'
+    if tipo == "PL" and linha.get("subtipo_pl"):
+        html += f"<br><small>{escape(linha['subtipo_pl'])}</small>"
+    return html
+
+
+def _tramitacoes_html(historico: dict[str, list[dict]], id_documento: str) -> str:
+    """Última tramitação visível; ao expandir, todas, com 'Exibir menos'."""
+    eventos = historico.get(id_documento) or []
+    if not eventos:
+        return "<small>Sem tramitação registrada.</small>"
+    ultima = eventos[-1]
+    resumo = (
+        f"{escape(data_br(ultima.get('data', '')))} - "
+        f"{escape(_truncar_texto(ultima.get('texto', ''), 300))}"
+    )
+    itens = "".join(
+        f"<li>{escape(data_br(ev.get('data', '')))} - "
+        f"{escape(_truncar_texto(ev.get('texto', ''), 400))}</li>"
+        for ev in eventos
+    )
+    return (
+        '<details class="tramitacoes">'
+        f"<summary>{resumo}</summary>"
+        f"<ol>{itens}</ol>"
+        '<a href="#" class="exibir-menos" onclick="this.closest(\'details\')'
+        '.removeAttribute(\'open\'); return false;">Exibir menos</a>'
+        "</details>"
+    )
 
 
 def _tabela_resumo(tabela: list[dict]) -> str:
@@ -432,29 +472,30 @@ def _tabela_resumo(tabela: list[dict]) -> str:
     )
 
 
-def _tabela_detalhe(linhas: list[dict]) -> str:
+def _tabela_detalhe(
+    linhas: list[dict], historico: dict[str, list[dict]] | None = None
+) -> str:
+    historico = historico or {}
     corpo = []
     for linha in sorted(
         linhas,
         key=lambda l: (l.get("data_entrada_comissao") or "", l.get("numero_ano") or ""),
     ):
-        tipo = escape(linha.get("tipo") or "")
-        if linha.get("subtipo_pl"):
-            tipo += f"<br><small>{escape(linha['subtipo_pl'])}</small>"
+        anos = linha.get("anos_remanescentes")
+        entrada = escape(data_br(linha.get("data_entrada_comissao", "")))
+        if anos not in (None, ""):
+            entrada += f" ({mil(anos)} {'ano' if int(anos) == 1 else 'anos'})"
         corpo.append(
             "<tr>"
             f"<td>{_link_proposicao(linha)}</td>"
-            f"<td>{tipo}</td>"
-            f"<td>{escape(data_br(linha.get('data_entrada_comissao', '')))}</td>"
-            f"<td class=\"num\">{mil(linha.get('anos_remanescentes', 0))}</td>"
-            f"<td>{escape(linha.get('texto_entrada', ''))}</td>"
             f"<td>{escape(linha.get('ementa', ''))}</td>"
+            f"<td>{entrada}</td>"
+            f"<td>{_tramitacoes_html(historico, linha.get('id_documento', ''))}</td>"
             "</tr>"
         )
     return (
-        "<table><thead><tr><th>Propositura</th><th>Tipo</th>"
-        "<th>Entrada</th><th class=\"num\">Anos</th>"
-        "<th>Texto da entrada</th><th>Ementa</th></tr></thead>"
+        "<table><thead><tr><th>Propositura</th><th>Ementa</th>"
+        "<th>Entrada</th><th>Tramitações</th></tr></thead>"
         "<tbody>" + "".join(corpo) + "</tbody></table>"
     )
 
@@ -468,6 +509,7 @@ def renderizar_html(
     tabela: list[dict],
     totais: dict,
     gerado_em: str,
+    historico: dict[str, list[dict]] | None = None,
 ) -> str:
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -476,6 +518,12 @@ def renderizar_html(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Remanescentes de anos anteriores - {escape(sigla)} {escape(ano)}</title>
 <style>{ESTILO_RELATORIO}</style>
+<style>
+details.tramitacoes summary {{ cursor: pointer; }}
+details.tramitacoes ol {{ margin: 0.5rem 0 0.25rem 1.25rem; padding: 0; }}
+details.tramitacoes li {{ margin-bottom: 0.35rem; }}
+details.tramitacoes .exibir-menos {{ font-size: 0.9em; }}
+</style>
 </head>
 <body>
 <h1>Remanescentes de anos anteriores</h1>
@@ -490,7 +538,7 @@ Saídas durante {escape(ano)} não removem a propositura deste extrato. Critéri
 <h2>Quantitativos por tipo</h2>
 {_tabela_resumo(tabela)}
 <h2>Detalhamento</h2>
-{_tabela_detalhe(linhas)}
+{_tabela_detalhe(linhas, historico)}
 </body>
 </html>
 """
@@ -677,6 +725,11 @@ def main() -> int:
     tabela = construir_tabela(linhas)
     totais = calcular_totais(linhas)
 
+    print("Carregando as tramitações completas para o detalhamento...")
+    historico = sem_parecer.coletar_historico_streaming(
+        TRAMITACOES_XML, {linha["id_documento"] for linha in linhas}
+    )
+
     slug = f"{_slug(sigla)}_{ano}"
     csv_path = DADOS_DIR / f"remanescentes_{slug}.csv"
     html_path = DADOS_DIR / f"{slug}_remanescentes_relatorio.html"
@@ -691,6 +744,7 @@ def main() -> int:
             tabela=tabela,
             totais=totais,
             gerado_em=gerado_em,
+            historico=historico,
         ),
         encoding="utf-8",
     )

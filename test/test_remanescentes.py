@@ -161,5 +161,51 @@ class TabelaTest(unittest.TestCase):
         self.assertEqual(remanescentes.inicio_do_ano("2026"), "2026-01-01")
 
 
+class DetalheHtmlTest(unittest.TestCase):
+    def _historico(self):
+        return {
+            "1": [
+                {"data": "2009-12-09", "texto": "Entrada na Comissão de Constituição"},
+                {"data": "2010-10-20", "texto": "Anexado ao Projeto de lei 974/2009"},
+                {"data": "2013-03-15", "texto": "Publicado Parecer nº 303/2013"},
+            ]
+        }
+
+    def test_tramitacoes_mostra_ultima_e_todas_ao_expandir(self):
+        html = remanescentes._tramitacoes_html(self._historico(), "1")
+        self.assertIn("15/03/2013", html)
+        self.assertIn("Publicado Parecer nº 303/2013", html)
+        self.assertIn("Entrada na Comissão de Constituição", html)
+        self.assertIn("Anexado ao Projeto de lei 974/2009", html)
+        self.assertIn("Exibir menos", html)
+        self.assertIn("<details", html)
+
+    def test_tramitacoes_sem_historico(self):
+        html = remanescentes._tramitacoes_html({}, "1")
+        self.assertIn("Sem tramitação registrada", html)
+
+    def test_tabela_detalhe_colunas_e_entrada(self):
+        linhas = [
+            {
+                "id_documento": "1",
+                "tipo": "PL",
+                "numero_ano": "1264/2009",
+                "subtipo_pl": "PL - Outros",
+                "ementa": "Ementa X",
+                "data_entrada_comissao": "2009-12-09",
+                "anos_remanescentes": 17,
+                "texto_entrada": "Entrada na CCJR",
+            }
+        ]
+        html = remanescentes._tabela_detalhe(linhas, self._historico())
+        self.assertIn("<th>Propositura</th><th>Ementa</th>", html)
+        self.assertIn("<th>Entrada</th><th>Tramitações</th>", html)
+        self.assertNotIn("<th>Tipo</th>", html)
+        self.assertNotIn("Anos</th>", html)
+        self.assertIn("PL 1264/2009", html)
+        self.assertIn("09/12/2009 (17 anos)", html)
+        self.assertIn("Ementa X", html)
+
+
 if __name__ == "__main__":
     unittest.main()

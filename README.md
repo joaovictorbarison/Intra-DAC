@@ -261,6 +261,8 @@ Duas regras adicionais valem **só** neste relatório: (1) entrada em **outra co
 
 Gera `dados_abertos/remanescentes_<SIGLA>_<ANO>.csv`, `dados_abertos/<SIGLA>_<ANO>_remanescentes_relatorio.html` e atualiza `dados_abertos/remanescentes_comissoes.json`, mantendo outros pares comissão/ano. Reexecutar o mesmo par substitui apenas ele. `--sem-api` evita a consulta de autoria do Governador no Quadro 5b.
 
+No HTML detalhado, a tabela tem **Propositura** (tipo + número/ano, com subtipo do PL abaixo), **Ementa**, **Entrada** (data + anos remanescentes entre parênteses) e **Tramitações**: a última tramitação fica visível e, ao expandir, aparecem todas as tramitações da propositura, com o link **Exibir menos** para recolher.
+
 ### Relatórios: Saídas Sem Parecer (quadros 5a, 5b e 6)
 
 O chip **Saídas Sem Parecer**, na aba **Relatórios**, concentra, por comissão e ano, ciclos encerrados sem emissão de parecer pela comissão. A intranet lê `dados_abertos/saidas_sem_parecer_comissoes.json`, renderiza os três quadros separados — **Quadro 5a Retiradas / Arquivadas**, **Quadro 5b Retiradas por Prazo Constitucional** e **Quadro 6 Não Apreciadas - Relator Especial** — com `Propositura | NC | C | Total`, PL subdividido, os demais tipos, cartões, metadados e links. Roteamento: `#relatorios/saidas-sem-parecer/SIGLA/ANO`; exemplo `#relatorios/saidas-sem-parecer/CCJR/2026` (alias legado `#saidas-sem-parecer/...`). **Total 5 = Total 5a + Total 5b**; **Total 6** é separado. **Redação Final** não integra estes quadros.
