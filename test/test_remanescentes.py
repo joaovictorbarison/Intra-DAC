@@ -180,6 +180,15 @@ class DetalheHtmlTest(unittest.TestCase):
         self.assertIn("Exibir menos", html)
         self.assertIn("<details", html)
 
+    def test_tramitacoes_expandidas_em_ordem_decrescente(self):
+        html = remanescentes._tramitacoes_html(self._historico(), "1")
+        lista = html[html.index("<ol>") : html.index("</ol>")]
+        pos_2013 = lista.index("15/03/2013")
+        pos_2010 = lista.index("20/10/2010")
+        pos_2009 = lista.index("09/12/2009")
+        self.assertLess(pos_2013, pos_2010)
+        self.assertLess(pos_2010, pos_2009)
+
     def test_tramitacoes_sem_historico(self):
         html = remanescentes._tramitacoes_html({}, "1")
         self.assertIn("Sem tramitação registrada", html)

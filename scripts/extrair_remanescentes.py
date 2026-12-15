@@ -440,10 +440,11 @@ def _tramitacoes_html(historico: dict[str, list[dict]], id_documento: str) -> st
         f"{escape(data_br(ultima.get('data', '')))} - "
         f"{escape(_truncar_texto(ultima.get('texto', ''), 300))}"
     )
+    # Da tramitação mais recente para a mais antiga.
     itens = "".join(
         f"<li>{escape(data_br(ev.get('data', '')))} - "
         f"{escape(_truncar_texto(ev.get('texto', ''), 400))}</li>"
-        for ev in eventos
+        for ev in reversed(eventos)
     )
     return (
         '<details class="tramitacoes">'
