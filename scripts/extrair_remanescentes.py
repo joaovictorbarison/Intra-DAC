@@ -33,7 +33,8 @@ Regras adicionais que valem SÓ neste relatório:
     - inclusão/constância na Ordem do Dia depois da entrada
       ("Incluído na Ordem do Dia", "CONSTANDO NA ORDEM DO DIA"): a
       propositura saiu da comissão sem parecer;
-    - "Aprovado no congresso de comissões ..." conta como saída com parecer.
+    - "Aprovado no congresso de comissões ..." e
+      "Aprovado na reunião conjunta ..." contam como saída com parecer.
 
 Fontes:
     dados_abertos/tramitacao.xml
@@ -112,11 +113,16 @@ RE_ORDEM_DIA = re.compile(
     re.IGNORECASE,
 )
 
-# Congresso de comissões: "Aprovado no congresso de comissões ... o voto do
-# relator ..., favorável" é saída com parecer. A detecção de Saídas não cobre
-# esta forma; é uma regra própria deste relatório.
+# Formas de aprovação/rejeição colegiada que a detecção de Saídas não cobre:
+# "Aprovado no congresso de comissões ..." e "Aprovado na reunião conjunta das
+# Comissões ... o voto do relator ..., favorável". São regras próprias deste
+# relatório.
 RE_CONGRESSO_COMISSOES = re.compile(
     r"\b(?:aprovad[oa]s?|rejeitad[oa]s?)\b.{0,120}\bcongresso\s+de\s+comiss[õo]es\b",
+    re.IGNORECASE,
+)
+RE_REUNIAO_CONJUNTA = re.compile(
+    r"\b(?:aprovad[oa]s?|rejeitad[oa]s?)\b.{0,120}\breuni[ãa]o\s+conjunta\b",
     re.IGNORECASE,
 )
 
@@ -137,10 +143,13 @@ def limpar_texto(texto: str) -> str:
 
 
 def evento_de_saida(texto: str) -> bool:
-    """Saída pelas regras dos dois scripts ou pelo congresso de comissões."""
+    """Saída pelas regras dos dois scripts ou pelas formas colegiadas extras."""
     if sem_parecer.classificar_evento_ciclo(texto):
         return True
-    return bool(RE_CONGRESSO_COMISSOES.search(normalizar(texto)))
+    low = normalizar(texto)
+    return bool(
+        RE_CONGRESSO_COMISSOES.search(low) or RE_REUNIAO_CONJUNTA.search(low)
+    )
 
 
 def inicio_do_ano(ano: str) -> str:

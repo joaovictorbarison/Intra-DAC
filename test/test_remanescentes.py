@@ -135,6 +135,17 @@ class CongressoComissoesTest(unittest.TestCase):
             )
         )
 
+    def test_aprovado_na_reuniao_conjunta_e_saida(self):
+        self.assertTrue(
+            remanescentes.evento_de_saida(
+                "Aprovado na reunião conjunta das Comissões de Constituição, "
+                "Justiça e Redação, de Meio Ambiente e Desenvolvimento "
+                "Sustentável, e de Finanças, Orçamento e Planejamento, o voto "
+                "da relatora Dra. Damaris Moura, favorável ao projeto de lei "
+                "e à emenda nº1"
+            )
+        )
+
     def test_entrada_na_comissao_nao_e_saida(self):
         self.assertFalse(
             remanescentes.evento_de_saida(
