@@ -32,7 +32,8 @@ Regras adicionais que valem SÓ neste relatório:
       anexada não é remanescente;
     - inclusão/constância na Ordem do Dia depois da entrada
       ("Incluído na Ordem do Dia", "CONSTANDO NA ORDEM DO DIA"): a
-      propositura saiu da comissão sem parecer.
+      propositura saiu da comissão sem parecer;
+    - "Aprovado no congresso de comissões ..." conta como saída com parecer.
 
 Fontes:
     dados_abertos/tramitacao.xml
@@ -111,6 +112,14 @@ RE_ORDEM_DIA = re.compile(
     re.IGNORECASE,
 )
 
+# Congresso de comissões: "Aprovado no congresso de comissões ... o voto do
+# relator ..., favorável" é saída com parecer. A detecção de Saídas não cobre
+# esta forma; é uma regra própria deste relatório.
+RE_CONGRESSO_COMISSOES = re.compile(
+    r"\b(?:aprovad[oa]s?|rejeitad[oa]s?)\b.{0,120}\bcongresso\s+de\s+comiss[õo]es\b",
+    re.IGNORECASE,
+)
+
 CAMPOS_CSV = [
     "id_documento",
     "numero_ano",
@@ -125,6 +134,13 @@ CAMPOS_CSV = [
 
 def limpar_texto(texto: str) -> str:
     return re.sub(r"\s+", " ", (texto or "").strip())
+
+
+def evento_de_saida(texto: str) -> bool:
+    """Saída pelas regras dos dois scripts ou pelo congresso de comissões."""
+    if sem_parecer.classificar_evento_ciclo(texto):
+        return True
+    return bool(RE_CONGRESSO_COMISSOES.search(normalizar(texto)))
 
 
 def inicio_do_ano(ano: str) -> str:
@@ -193,7 +209,7 @@ def coletar_eventos(
                     eventos[id_documento].append(
                         (data, id_tramitacao, "entrada", sigla_entrada, texto)
                     )
-                if sem_parecer.classificar_evento_ciclo(texto):
+                if evento_de_saida(texto):
                     eventos[id_documento].append(
                         (data, id_tramitacao, "saida", "", texto)
                     )

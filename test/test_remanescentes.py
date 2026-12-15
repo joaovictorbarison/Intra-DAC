@@ -124,6 +124,25 @@ class OrdemDiaRegexTest(unittest.TestCase):
         )
 
 
+class CongressoComissoesTest(unittest.TestCase):
+    def test_aprovado_no_congresso_de_comissoes_e_saida(self):
+        self.assertTrue(
+            remanescentes.evento_de_saida(
+                "175ª Sessão Ordinária - Aprovado no congresso de comissões "
+                "Comissão de Transportes e Comunicações, Comissão de Constituição "
+                "Justiça e Redação, Comissão de Finanças Orçamento e Planejamento, "
+                "o voto do relator Célia Leão, favorável"
+            )
+        )
+
+    def test_entrada_na_comissao_nao_e_saida(self):
+        self.assertFalse(
+            remanescentes.evento_de_saida(
+                "Entrada na Comissão de Constituição, Justiça e Redação"
+            )
+        )
+
+
 class TabelaTest(unittest.TestCase):
     def _linha(self, tipo, data, subtipo=""):
         return {
