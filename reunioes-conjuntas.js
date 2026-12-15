@@ -114,29 +114,44 @@
     var proposicoes = {};
     var comissoes = {};
     var reunioes = {};
+    var tipos = { PL: 0, PLC: 0, PR: 0 };
     linhas.forEach(function (r) {
       if (r.id_processo != null && r.id_processo !== '') proposicoes[String(r.id_processo)] = true;
-      (Array.isArray(r.comissoes) ? r.comissoes : []).forEach(function (c) { if (c) comissoes[String(c).toUpperCase()] = true; });
+      var siglas = (Array.isArray(r.comissoes) ? r.comissoes : [])
+        .map(function (c) { return String(c || '').toUpperCase(); })
+        .filter(Boolean)
+        .sort();
+      siglas.forEach(function (c) { comissoes[c] = true; });
       var data = String(r.data_iso || r.data || '').slice(0, 10);
-      if (data) reunioes[data] = true;
+      // Reunião = mesma data + mesmo conjunto de comissões (aproximação).
+      if (data) reunioes[data + '|' + siglas.join(',')] = true;
+      var tipo = String(r.tipo || '').toUpperCase();
+      if (tipos[tipo] != null) tipos[tipo] += 1;
     });
     return {
       registros: linhas.length,
       proposicoes: Object.keys(proposicoes).length,
       comissoes: Object.keys(comissoes).length,
-      reunioes: Object.keys(reunioes).length
+      reunioes: Object.keys(reunioes).length,
+      PL: tipos.PL,
+      PLC: tipos.PLC,
+      PR: tipos.PR
     };
   }
+
+  window.totaisDeLinhasReunioes = totaisDeLinhas;
 
   function renderizaCartoes(rel, linhas) {
     var alvo = el('reunioes-conjuntas-cartoes');
     if (!alvo) return;
     var t = totaisDeLinhas(linhas);
     alvo.innerHTML = [
-      cartao('Reuniões conjuntas / saídas', t.registros),
-      cartao('Proposituras', t.proposicoes),
+      cartao('Aprovações em Reuniões Conjuntas', t.registros),
+      cartao('Projetos de Lei', t.PL),
+      cartao('Projetos de Lei Complementar', t.PLC),
+      cartao('Projetos de Resolução', t.PR),
       cartao('Comissões envolvidas', t.comissoes),
-      cartao('Quantidade de Reuniões', t.reunioes)
+      cartao('Quantidade de Reuniões*', t.reunioes)
     ].join('');
     alvo.hidden = false;
   }

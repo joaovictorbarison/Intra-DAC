@@ -6,6 +6,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const appSource = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const jsSource = fs.readFileSync(path.join(root, 'para-julgamento.js'), 'utf8');
 
 global.window = {};
 require('../para-julgamento.js');
@@ -27,6 +28,14 @@ test('app registra rota e inicialização de Na comissão para julgamento', () =
   assert.ok(appSource.includes('selecionaParaJulgamentoDaRota(ancoraRelatorio)'));
   assert.ok(appSource.includes('inicializaParaJulgamento()'));
   assert.ok(html.includes('<script src="para-julgamento.js?v=1" defer></script>'));
+});
+
+test('mostra a data de cada fonte e oferece detalhamento HTML', () => {
+  assert.ok(jsSource.includes('dados_obtidos_em'));
+  assert.ok(jsSource.includes('fontesComData'));
+  assert.ok(jsSource.includes('htmlDetalhado'));
+  assert.ok(html.includes('id="para-julgamento-abrir-relatorio"'));
+  assert.ok(jsSource.includes('para-julgamento-abrir-relatorio'));
 });
 
 test('conta: remanescentes + entradas - saídas - saídas sem parecer', () => {

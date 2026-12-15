@@ -362,6 +362,29 @@
     corpo.innerHTML = linhas.join('');
   }
 
+  function dataCurta(iso) {
+    var texto = String(iso || '');
+    var m = texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return texto;
+    return m[3] + '/' + m[2] + '/' + m[1];
+  }
+
+  function dataDaFonte(chave, rel) {
+    var indice = estado.indices && estado.indices[chave];
+    return (rel && (rel.dados_obtidos_em || rel.gerado_em))
+      || (indice && indice.atualizado_em) || '';
+  }
+
+  function fontesComData(item) {
+    var rels = item.rels || {};
+    return Object.keys(FONTES).map(function (chave) {
+      var rel = rels[chave];
+      if (!rel) return FONTES[chave].rotulo + ' (sem dados)';
+      var data = dataCurta(dataDaFonte(chave, rel));
+      return FONTES[chave].rotulo + (data ? ' (fonte de ' + data + ')' : '');
+    });
+  }
+
   function renderizaMeta(item, conta) {
     var alvo = el('para-julgamento-meta');
     if (!alvo) return;
@@ -375,11 +398,8 @@
         + numero(conta.semParecer5a) + ' · 5b ' + numero(conta.semParecer5b)
         + ' · 6 ' + numero(conta.semParecer6) + ').</p>'
     ];
-    var statusFontes = Object.keys(FONTES).map(function (chave) {
-      var ok = !!item.rels[chave];
-      return (ok ? 'OK ' : 'sem dados ') + FONTES[chave].rotulo;
-    }).join(' · ');
-    partes.push('<p class="entradas-meta-fonte"><strong>Fontes:</strong> ' + escapeHtml(statusFontes) + '.</p>');
+    partes.push('<p class="entradas-meta-fonte"><strong>Fontes:</strong> '
+      + escapeHtml(fontesComData(item).join(' · ')) + '.</p>');
     if (ausentes.length) {
       partes.push('<p class="entradas-meta-fonte"><strong>Atenção:</strong> sem dados de '
         + escapeHtml(ausentes.map(function (c) { return FONTES[c].rotulo; }).join(', '))
@@ -387,6 +407,76 @@
     }
     alvo.innerHTML = partes.join('');
     alvo.hidden = false;
+  }
+
+  function htmlDetalhado(item, conta) {
+    var cabecalho = [
+      ['Tipo / categoria', false],
+      ['Remanescentes', true], ['Entradas', true], ['Saídas', true],
+      ['Sem parecer', true], ['Na comissão', true],
+      ['Concl. (C)', true], ['Não concl. (NC)', true]
+    ].map(function (par) {
+      return '<th' + (par[1] ? ' class="num"' : '') + '>' + escapeHtml(par[0]) + '</th>';
+    }).join('');
+    var corpo = (conta.linhas || []).map(function (l) {
+      return '<tr' + (l.sub ? ' class="sub"' : '') + '>'
+        + '<td>' + escapeHtml(l.rotulo) + '</td>'
+        + [l.remanescentes, l.entradas, l.saidas, l.semParecer, l.resultado, l.c, l.nc]
+          .map(function (v) { return '<td class="num">' + numero(v) + '</td>'; }).join('')
+        + '</tr>';
+    }).join('');
+    var total = '<tr class="total"><td>TOTAL</td>'
+      + [conta.remanescentes, conta.entradas, conta.saidas, conta.semParecer,
+        conta.resultado, conta.c, conta.nc]
+        .map(function (v) { return '<td class="num">' + numero(v) + '</td>'; }).join('')
+      + '</tr>';
+    var fontes = fontesComData(item).map(function (t) {
+      return '<li>' + escapeHtml(t) + '</li>';
+    }).join('');
+    return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
+      + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+      + '<title>Na comissão para julgamento - ' + escapeHtml(item.sigla) + ' ' + escapeHtml(item.ano) + '</title>'
+      + '<style>'
+      + 'body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:1200px;padding:0 1rem;color:#1f2933}'
+      + 'h1{font-size:1.4rem} h2{font-size:1.1rem;margin-top:2rem}'
+      + 'table{border-collapse:collapse;width:100%;font-size:.9rem}'
+      + 'th,td{border:1px solid #cfd6dd;padding:.35rem .5rem;text-align:left;vertical-align:top}'
+      + 'th{background:#eef2f5} .num{text-align:right;white-space:nowrap}'
+      + 'tr.sub td:first-child{padding-left:1.6rem;color:#52606d}'
+      + 'tr.total td{font-weight:700;background:#f5f7fa}'
+      + '.nota{color:#52606d;font-size:.85rem} code{background:#eef2f5;padding:0 .2rem}'
+      + '</style></head><body>'
+      + '<h1>Na comissão para julgamento</h1>'
+      + '<p><strong>Comissão:</strong> ' + escapeHtml(item.sigla)
+      + ' &middot; <strong>Ano:</strong> ' + escapeHtml(item.ano) + '</p>'
+      + '<p><strong>Conta:</strong> remanescentes + entradas - saídas - saídas sem parecer = '
+      + '<strong>' + numero(conta.resultado) + '</strong></p>'
+      + '<h2>Fontes</h2><ul>' + fontes + '</ul>'
+      + '<h2>Quantitativos por tipo</h2>'
+      + '<table><thead><tr>' + cabecalho + '</tr></thead><tbody>' + corpo + total + '</tbody></table>'
+      + '<p class="nota">C e NC aplicam a mesma conta às parcelas conclusivas e não conclusivas; '
+      + 'a diferença entre o total e C + NC vem das Redações Finais, que não têm regime. '
+      + 'Este relatório é derivado dos índices de Remanescentes, Entradas, Saídas e Saídas Sem Parecer.</p>'
+      + '</body></html>';
+  }
+
+  window.geraHtmlParaJulgamento = htmlDetalhado;
+
+  function abreDetalhamento() {
+    var item = relsAtuais();
+    if (!item.sigla || !item.ano) return;
+    var html = htmlDetalhado(item, calcula(item.rels));
+    var url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    var janela = window.open(url, '_blank');
+    if (!janela) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'para_julgamento_' + item.sigla + '_' + item.ano + '.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   }
 
   function renderiza() {
@@ -529,6 +619,8 @@
     });
     var atualizar = el('para-julgamento-atualizar');
     if (atualizar) atualizar.addEventListener('click', function () { carregaIndices(true); });
+    var abrir = el('para-julgamento-abrir-relatorio');
+    if (abrir) abrir.addEventListener('click', abreDetalhamento);
     carregaIndices(false);
   };
 })();

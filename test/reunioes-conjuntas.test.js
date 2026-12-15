@@ -45,3 +45,19 @@ test('relatório HTML detalhado lista fonte, comissões e registros', () => {
   assert.ok(jsSource.includes('arquivos.relatorio_html'));
   assert.ok(jsSource.includes('arquivos.csv'));
 });
+
+test('conta reuniões por data + conjunto de comissões e tipos de projeto', () => {
+  global.window = {};
+  require('../reunioes-conjuntas.js');
+  const totais = global.window.totaisDeLinhasReunioes;
+  const resultado = totais([
+    { data_iso: '2026-01-01', comissoes: ['CFOP', 'CCJR'], tipo: 'PL', id_processo: '1' },
+    { data_iso: '2026-01-01', comissoes: ['CCJR', 'CFOP'], tipo: 'PLC', id_processo: '2' },
+    { data_iso: '2026-01-01', comissoes: ['CS'], tipo: 'PR', id_processo: '3' },
+    { data_iso: '2026-01-02', comissoes: ['CFOP', 'CCJR'], tipo: 'PL', id_processo: '4' }
+  ]);
+  assert.equal(resultado.reunioes, 3);
+  assert.equal(resultado.PL, 2);
+  assert.equal(resultado.PLC, 1);
+  assert.equal(resultado.PR, 1);
+});
