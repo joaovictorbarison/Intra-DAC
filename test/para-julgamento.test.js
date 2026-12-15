@@ -56,6 +56,56 @@ test('usa os campos de fallback e calcula 5a+5b+6 quando não há total', () => 
   assert.equal(conta.resultado, -3);
 });
 
+test('reproduz cada linha dos outros relatórios por tipo e subtipo de PL', () => {
+  const conta = calcula({
+    remanescentes: {
+      totais: { remanescentes: 10 },
+      tabela: [
+        { tipo: 'PL', subtipo_pl: '', total: 6 },
+        { tipo: 'PL', subtipo_pl: 'PL - Outros', total: 4 },
+        { tipo: 'PL', subtipo_pl: 'PL - Denominação', total: 2 },
+        { tipo: 'PDL', subtipo_pl: '', total: 4 }
+      ]
+    },
+    entradas: {
+      totais: { total_entradas: 5 },
+      tabela: [
+        { tipo: 'PL', total_entradas: 3 },
+        { tipo: 'PL - Outros', total_entradas: 2 },
+        { tipo: 'PL - Denominação', total_entradas: 1 },
+        { tipo: 'PDL', total_entradas: 2 }
+      ]
+    },
+    saidas: {
+      totais: { total_saidas: 3 },
+      tabela: [
+        { tipo: 'PL', total_saidas: 2 },
+        { tipo: 'PL - Outros', total_saidas: 1 },
+        { tipo: 'PL - Denominação', total_saidas: 1 },
+        { tipo: 'PDL', total_saidas: 1 }
+      ]
+    },
+    semParecer: {
+      totais: { total: 2 },
+      tabela: [
+        { quadro: '5a', tipo: 'PL', subtipo_pl: '', total: 1 },
+        { quadro: '5a', tipo: 'PL', subtipo_pl: 'PL - Outros', total: 1 },
+        { quadro: '6', tipo: 'PDL', subtipo_pl: '', total: 1 }
+      ]
+    }
+  });
+  const rotulos = conta.linhas.map(l => l.rotulo);
+  assert.equal(rotulos[0], 'PL');
+  assert.equal(rotulos[1], 'Outros');
+  assert.equal(rotulos[2], 'Denominação');
+  const porRotulo = {};
+  conta.linhas.filter(l => !l.sub).forEach(l => { porRotulo[l.rotulo] = l; });
+  assert.equal(porRotulo.PL.resultado, 6 + 3 - 2 - 1);
+  assert.equal(porRotulo.PDL.resultado, 4 + 2 - 1 - 1);
+  const outros = conta.linhas.filter(l => l.rotulo === 'Outros')[0];
+  assert.equal(outros.resultado, 4 + 2 - 1 - 1);
+});
+
 test('fonte ausente conta como zero sem quebrar', () => {
   const conta = calcula({
     remanescentes: { totais: { remanescentes: 4 } },

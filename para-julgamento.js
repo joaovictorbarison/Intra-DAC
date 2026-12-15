@@ -30,6 +30,15 @@
     }
   };
 
+  var ORDEM_TIPOS = ['PL', 'PR', 'PLC', 'PEC', 'Processos', 'PDL', 'Moções'];
+  var CATEGORIAS_PL = [
+    'PL - Outros',
+    'PL - Denominação',
+    'PL - Utilidade Pública',
+    'PL - Datas Comemorativas',
+    'PL - Municípios de Interesse Turístico ou Estância Turística'
+  ];
+
   var estado = {
     indices: null,
     carregando: false,
@@ -106,8 +115,98 @@
       semParecer5b: num(t.total_5b),
       semParecer6: num(t.total_6),
       total5: t.total_5 != null ? num(t.total_5) : num(t.total_5a) + num(t.total_5b),
-      resultado: remanescentes + entradas - saidas - semParecer
+      resultado: remanescentes + entradas - saidas - semParecer,
+      linhas: linhasPorTipo(rels)
     };
+  }
+
+  // ---- Linhas por tipo / categoria (as mesmas dos outros relatórios) -----
+
+  // Normaliza a chave de uma linha das tabelas dos outros índices.
+  // Entradas/Saídas usam `tipo` = "PL - Outros"; os demais usam
+  // `tipo` = "PL" + `subtipo_pl` = "PL - Outros".
+  function chaveDaLinha(linha) {
+    var tipo = String(linha.tipo || '');
+    var subtipo = String(linha.subtipo_pl || '');
+    if (!subtipo && tipo.indexOf('PL - ') === 0) {
+      subtipo = tipo;
+      tipo = 'PL';
+    }
+    return tipo + '|' + subtipo;
+  }
+
+  function mapaPorTipo(rel, campo, alternativa) {
+    var mapa = {};
+    var tabela = (rel && Array.isArray(rel.tabela)) ? rel.tabela : [];
+    tabela.forEach(function (linha) {
+      if (!linha || linha.tipo === 'Total') return;
+      var chave = chaveDaLinha(linha);
+      if (chave.indexOf('Total|') === 0) return;
+      var valor = campo && linha[campo] != null
+        ? num(linha[campo])
+        : (alternativa ? num(linha[alternativa]) : num(linha.total));
+      mapa[chave] = (mapa[chave] || 0) + valor;
+    });
+    return mapa;
+  }
+
+  function chavesDeTabela(mapas) {
+    var subtipos = new Set();
+    mapas.forEach(function (mapa) {
+      Object.keys(mapa).forEach(function (chave) {
+        var partes = chave.split('|');
+        if (partes[0] === 'PL' && partes[1]) subtipos.add(partes[1]);
+      });
+    });
+    var ordenados = [];
+    CATEGORIAS_PL.forEach(function (categoria) {
+      if (subtipos.has(categoria)) {
+        ordenados.push(categoria);
+        subtipos.delete(categoria);
+      }
+    });
+    Array.from(subtipos).sort().forEach(function (categoria) { ordenados.push(categoria); });
+
+    var chaves = [];
+    ORDEM_TIPOS.forEach(function (tipo) {
+      chaves.push({ chave: tipo + '|', rotulo: tipo, tipo: tipo, subtipo: '', sub: false });
+      if (tipo === 'PL') {
+        ordenados.forEach(function (subtipo) {
+          chaves.push({
+            chave: 'PL|' + subtipo,
+            rotulo: subtipo.replace(/^PL - /, ''),
+            tipo: 'PL',
+            subtipo: subtipo,
+            sub: true
+          });
+        });
+      }
+    });
+    return chaves;
+  }
+
+  function linhasPorTipo(rels) {
+    var mapaRem = mapaPorTipo(rels.remanescentes, 'total');
+    var mapaEnt = mapaPorTipo(rels.entradas, 'total_entradas', 'entradas');
+    var mapaSai = mapaPorTipo(rels.saidas, 'total_saidas', 'saidas');
+    var mapaSem = mapaPorTipo(rels.semParecer, 'total');
+    return chavesDeTabela([mapaRem, mapaEnt, mapaSai, mapaSem]).map(function (chave) {
+      var rem = mapaRem[chave.chave] || 0;
+      var ent = mapaEnt[chave.chave] || 0;
+      var sai = mapaSai[chave.chave] || 0;
+      var sem = mapaSem[chave.chave] || 0;
+      return {
+        rotulo: chave.rotulo,
+        tipo: chave.tipo,
+        subtipo_pl: chave.subtipo,
+        sub: chave.sub,
+        remanescentes: rem,
+        entradas: ent,
+        saidas: sai,
+        semParecer: sem,
+        resultado: rem + ent - sai - sem
+      };
+    });
   }
 
   window.calculaParaJulgamento = calcula;
@@ -219,26 +318,26 @@
     alvo.hidden = false;
   }
 
-  function linha(rotulo, valor, classe) {
-    return '<tr' + (classe ? ' class="' + classe + '"' : '') + '>'
-      + '<td>' + rotulo + '</td>'
-      + '<td class="num">' + numero(valor) + '</td>'
-      + '</tr>';
-  }
-
   function renderizaTabela(conta) {
     var corpo = el('para-julgamento-corpo');
     if (!corpo) return;
-    corpo.innerHTML = [
-      linha('Remanescentes de anos anteriores', conta.remanescentes),
-      linha('(+) Entradas no ano', conta.entradas),
-      linha('(-) Saídas no ano', conta.saidas),
-      linha('(-) Saídas sem parecer no ano', conta.semParecer),
-      linha('Quadro 5a - Retiradas / Arquivadas', conta.semParecer5a, 'sub'),
-      linha('Quadro 5b - Retiradas por Prazo Constitucional', conta.semParecer5b, 'sub'),
-      linha('Quadro 6 - Não Apreciadas - Relator Especial', conta.semParecer6, 'sub'),
-      linha('(=) Na comissão para julgamento', conta.resultado, 'total')
-    ].join('');
+    function celulas(valores) {
+      return valores.map(function (valor) {
+        return '<td class="num">' + numero(valor) + '</td>';
+      }).join('');
+    }
+    var linhas = (conta.linhas || []).map(function (l) {
+      return '<tr' + (l.sub ? ' class="sub"' : '') + '>'
+        + '<td>' + escapeHtml(l.rotulo) + '</td>'
+        + celulas([l.remanescentes, l.entradas, l.saidas, l.semParecer, l.resultado])
+        + '</tr>';
+    });
+    linhas.push(
+      '<tr class="total"><td>TOTAL</td>'
+      + celulas([conta.remanescentes, conta.entradas, conta.saidas, conta.semParecer, conta.resultado])
+      + '</tr>'
+    );
+    corpo.innerHTML = linhas.join('');
   }
 
   function renderizaMeta(item, conta) {
@@ -249,7 +348,10 @@
       '<p><strong>Comissão:</strong> ' + escapeHtml(item.sigla)
         + '. <strong>Ano:</strong> ' + escapeHtml(item.ano) + '.</p>',
       '<p class="entradas-meta-fonte"><strong>Conta:</strong> remanescentes + entradas '
-        + '- saídas - saídas sem parecer = <strong>' + numero(conta.resultado) + '</strong>.</p>'
+        + '- saídas - saídas sem parecer = <strong>' + numero(conta.resultado) + '</strong>. '
+        + 'Saídas sem parecer: ' + numero(conta.semParecer) + ' (5a '
+        + numero(conta.semParecer5a) + ' · 5b ' + numero(conta.semParecer5b)
+        + ' · 6 ' + numero(conta.semParecer6) + ').</p>'
     ];
     var statusFontes = Object.keys(FONTES).map(function (chave) {
       var ok = !!item.rels[chave];
