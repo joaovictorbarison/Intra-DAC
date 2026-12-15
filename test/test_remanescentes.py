@@ -19,7 +19,7 @@ class AvaliarAbertosTest(unittest.TestCase):
         eventos = {
             "1": [evento("2024-03-10", "entrada", "CCJR", "Entrada na CCJR")],
         }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
         self.assertIn("1", abertos)
         self.assertEqual(abertos["1"]["data_entrada"], "2024-03-10")
 
@@ -30,7 +30,7 @@ class AvaliarAbertosTest(unittest.TestCase):
                 evento("2025-05-01", "saida"),
             ],
         }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
         self.assertNotIn("1", abertos)
 
     def test_reentrada_depois_da_saida_abre_novo_ciclo(self):
@@ -41,7 +41,7 @@ class AvaliarAbertosTest(unittest.TestCase):
                 evento("2025-02-02", "entrada", "CCJR"),
             ],
         }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
         self.assertEqual(abertos["1"]["data_entrada"], "2025-02-02")
 
     def test_entrada_em_outra_comissao_nao_conta(self):
@@ -51,7 +51,7 @@ class AvaliarAbertosTest(unittest.TestCase):
                 evento("2025-01-01", "entrada", "CCJR"),
             ],
         }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
         self.assertEqual(abertos["1"]["data_entrada"], "2025-01-01")
 
     def test_entrada_em_outra_comissao_depois_fecha_o_ciclo(self):
@@ -61,7 +61,7 @@ class AvaliarAbertosTest(unittest.TestCase):
                 evento("2025-01-01", "entrada", "CFOP"),
             ],
         }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
         self.assertNotIn("1", abertos)
 
     def test_reentrada_na_mesma_comissao_nao_fecha(self):
@@ -71,7 +71,7 @@ class AvaliarAbertosTest(unittest.TestCase):
                 evento("2025-01-01", "entrada", "CCJR"),
             ],
         }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
         self.assertEqual(abertos["1"]["data_entrada"], "2024-01-01")
 
     def test_anexacao_fecha_o_ciclo(self):
@@ -81,41 +81,46 @@ class AvaliarAbertosTest(unittest.TestCase):
                 evento("2010-10-20", "anexacao", texto="Anexado ao Projeto de lei 974/2009"),
             ],
         }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
         self.assertNotIn("1", abertos)
 
-    def test_quadro_5b_com_veto_fecha(self):
+    def test_ordem_do_dia_fecha_o_ciclo(self):
         eventos = {
             "1": [
-                evento("2022-01-01", "veto"),
-                evento("2024-03-10", "entrada", "CCJR"),
-                evento("2025-05-01", "ordem_dia"),
+                evento("2012-06-22", "entrada", "CCJR"),
+                evento("2012-10-23", "ordem_dia"),
             ],
         }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
         self.assertNotIn("1", abertos)
 
-    def test_quadro_5b_com_governador_fecha(self):
+    def test_ordem_do_dia_antes_da_entrada_nao_fecha(self):
         eventos = {
             "1": [
-                evento("2024-03-10", "entrada", "CCJR"),
-                evento("2025-05-01", "ordem_dia"),
+                evento("2012-01-01", "ordem_dia"),
+                evento("2012-06-22", "entrada", "CCJR"),
             ],
         }
-        self.assertIn("1", remanescentes.avaliar_abertos(eventos, "CCJR", set()))
-        self.assertNotIn("1", remanescentes.avaliar_abertos(eventos, "CCJR", {"1"}))
+        abertos = remanescentes.avaliar_abertos(eventos, "CCJR")
+        self.assertIn("1", abertos)
 
-    def test_quadro_5b_sem_veto_nem_governador_fica_aberto(self):
-        eventos = {
-            "1": [
-                evento("2024-03-10", "entrada", "CCJR"),
-                evento("2025-05-01", "ordem_dia"),
-            ],
-        }
-        abertos = remanescentes.avaliar_abertos(eventos, "CCJR", set())
-        self.assertEqual(abertos["1"]["ordem_dia"], "2025-05-01")
-        self.assertEqual(
-            remanescentes.candidatos_quadro_5b(abertos), {"1"}
+
+class OrdemDiaRegexTest(unittest.TestCase):
+    def test_constando_na_ordem_do_dia(self):
+        self.assertTrue(remanescentes.RE_ORDEM_DIA.search("CONSTANDO NA ORDEM DO DIA"))
+
+    def test_sessao_incluido_na_ordem_do_dia(self):
+        self.assertTrue(
+            remanescentes.RE_ORDEM_DIA.search(
+                "147ª Sessão Ordinária – incluído na Ordem do Dia"
+            )
+        )
+
+    def test_texto_comum_nao_casa(self):
+        self.assertFalse(
+            remanescentes.RE_ORDEM_DIA.search(
+                "Entrada na Comissão de Constituição, Justiça e Redação"
+            )
         )
 
 

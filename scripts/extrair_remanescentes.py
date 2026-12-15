@@ -24,12 +24,15 @@ extrair_saidas_sem_parecer (parecer, Quadro 5a, Quadro 5b e Quadro 6 em
 tramitacao.xml). Nenhuma regra dos dois scripts é reimplementada aqui: as
 funções e expressões são importadas deles.
 
-Duas regras adicionais valem SÓ neste relatório:
+Regras adicionais que valem SÓ neste relatório:
     - entrada em outra comissão depois da entrada nesta comissão (cobre
       falhas de registro de saída em sistemas antigos);
     - anexação/juntada da propositura (ex.: "Anexado ao projeto de lei ...",
       "Junte-se ESTE Projeto de Lei ao Projeto de Lei ..."): a propositura
-      anexada não é remanescente.
+      anexada não é remanescente;
+    - inclusão/constância na Ordem do Dia depois da entrada
+      ("Incluído na Ordem do Dia", "CONSTANDO NA ORDEM DO DIA"): a
+      propositura saiu da comissão sem parecer.
 
 Fontes:
     dados_abertos/tramitacao.xml
@@ -100,6 +103,13 @@ normalizar = entradas.normalizar
 chave_busca = entradas.chave_busca
 mil = entradas.mil
 data_br = entradas.data_br
+
+# Ordem do Dia: além da forma usada em Saídas Sem Parecer, o ALESP registra
+# "CONSTANDO NA ORDEM DO DIA" e "Nª Sessão Ordinária - incluído na Ordem do Dia".
+RE_ORDEM_DIA = re.compile(
+    r"\b(?:const[ãa]ndo|inclu[íi]d[oa]s?)\s+na\s+ordem\s+do\s+dia\b",
+    re.IGNORECASE,
+)
 
 CAMPOS_CSV = [
     "id_documento",
@@ -187,13 +197,9 @@ def coletar_eventos(
                     eventos[id_documento].append(
                         (data, id_tramitacao, "saida", "", texto)
                     )
-                if sem_parecer.RE_INCLUSAO_ORDEM_DIA.search(low):
+                if RE_ORDEM_DIA.search(low):
                     eventos[id_documento].append(
                         (data, id_tramitacao, "ordem_dia", "", texto)
-                    )
-                if sem_parecer.RE_VETO_RECEBIDO.search(low):
-                    eventos[id_documento].append(
-                        (data, id_tramitacao, "veto", "", texto)
                     )
                 if sem_parecer.RE_ANEXACAO.search(low):
                     eventos[id_documento].append(
@@ -270,48 +276,34 @@ def coletar_saidas_deliberacoes(
 def avaliar_abertos(
     eventos: dict[str, list[tuple]],
     sigla: str,
-    governador: set[str],
 ) -> dict[str, dict]:
     """Ciclos de entrada na comissão ainda abertos no início do ano."""
     abertos: dict[str, dict] = {}
     for id_documento, lista in eventos.items():
         aberto: dict | None = None
-        veto_visto = False
         for data, id_tramitacao, tipo, valor, texto in lista:
-            if tipo == "veto":
-                veto_visto = True
-                continue
             if aberto is None:
                 if tipo == "entrada" and valor == sigla:
                     aberto = {
                         "data_entrada": data,
                         "id_tramitacao": id_tramitacao,
                         "texto_entrada": texto,
-                        "ordem_dia": "",
                     }
                 continue
-            # Saída reconhecida, anexação/juntada (regra própria deste
-            # relatório) ou entrada em OUTRA comissão (regra própria deste
-            # relatório, para cobrir falhas de registro de sistemas antigos)
-            # encerram o ciclo na comissão.
-            if tipo in {"saida", "anexacao"}:
+            # Encerram o ciclo na comissão:
+            # - saída reconhecida;
+            # - anexação/juntada (regra própria deste relatório);
+            # - entrada em OUTRA comissão (regra própria deste relatório,
+            #   para cobrir falhas de registro em sistemas antigos);
+            # - inclusão/constância na Ordem do Dia (regra própria deste
+            #   relatório: a propositura saiu da comissão sem parecer).
+            if tipo in {"saida", "anexacao", "ordem_dia"}:
                 aberto = None
             elif tipo == "entrada" and valor != sigla:
                 aberto = None
-            elif tipo == "ordem_dia" and not aberto["ordem_dia"]:
-                # Quadro 5b: Ordem do Dia sem parecer depois, com veto ou
-                # autoria do Governador.
-                if veto_visto or id_documento in governador:
-                    aberto = None
-                else:
-                    aberto["ordem_dia"] = data
         if aberto is not None:
             abertos[id_documento] = aberto
     return abertos
-
-
-def candidatos_quadro_5b(abertos: dict[str, dict]) -> set[str]:
-    return {idp for idp, info in abertos.items() if info.get("ordem_dia")}
 
 
 # ---------------------------------------------------------------------------
@@ -622,11 +614,6 @@ def main() -> int:
     )
     parser.add_argument("--comissao", required=True, help="Sigla ou nome da comissão.")
     parser.add_argument("--ano", required=True, help="Ano de referência (ex.: 2026).")
-    parser.add_argument(
-        "--sem-api",
-        action="store_true",
-        help="Não consulta a API do portal para autoria do Governador (Quadro 5b).",
-    )
     args = parser.parse_args()
 
     for caminho in (TRAMITACOES_XML, COMISSOES_XML, PROPOSITURAS_XML):
@@ -673,19 +660,7 @@ def main() -> int:
         for lista in eventos.values():
             lista.sort(key=lambda ev: (ev[0], ev[1]))
 
-    abertos = avaliar_abertos(eventos, sigla, set())
-    candidatos = candidatos_quadro_5b(abertos)
-    governador: set[str] = set()
-    if candidatos and not args.sem_api:
-        print(f"  Verificando autoria do Governador para {mil(len(candidatos))} candidato(s)...")
-        metadados = sem_parecer.buscar_metadados_api_processos(candidatos)
-        governador = {
-            idp
-            for idp, meta in metadados.items()
-            if sem_parecer.autoria_governador_api(meta)
-        }
-        if governador:
-            abertos = avaliar_abertos(eventos, sigla, governador)
+    abertos = avaliar_abertos(eventos, sigla)
 
     print("Montando extrato...")
     linhas: list[dict] = []
