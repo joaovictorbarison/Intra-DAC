@@ -52,15 +52,68 @@
 
   function anosDa(sigla) {
     var anos = relatorios()
-      .filter(function (r) { return r.sigla === sigla; })
+      .filter(function (r) { return !sigla || r.sigla === sigla; })
       .map(function (r) { return Number(r.ano); })
       .filter(function (a) { return !isNaN(a); });
     return Array.from(new Set(anos)).sort(function (a, b) { return b - a; });
   }
 
+  function relatoriosDoAno(ano) {
+    var porSigla = {};
+    relatorios().forEach(function (r) {
+      if (r && permitida(r.sigla) && Number(r.ano) === Number(ano)) porSigla[r.sigla] = r;
+    });
+    return Object.keys(porSigla).map(function (sigla) { return porSigla[sigla]; });
+  }
+
+  // Soma todos os relatórios do ano em um "total" de todas as comissões.
+  function agregaRelatorios(lista) {
+    if (!lista.length) return null;
+    var totais = {};
+    var linhas = {};
+    var dadosObtidos = '';
+    var gerado = '';
+    lista.forEach(function (rel) {
+      Object.keys(rel.totais || {}).forEach(function (chave) {
+        if (typeof rel.totais[chave] === 'number') {
+          totais[chave] = (totais[chave] || 0) + rel.totais[chave];
+        }
+      });
+      (Array.isArray(rel.tabela) ? rel.tabela : []).forEach(function (linha) {
+        var chave = (linha.tipo || '') + '|' + (linha.subtipo_pl || '');
+        var alvo = linhas[chave] || (linhas[chave] = {
+          rotulo: linha.rotulo,
+          tipo: linha.tipo,
+          subtipo_pl: linha.subtipo_pl || '',
+          sub: !!linha.sub
+        });
+        ['total', 'nc', 'c'].forEach(function (campo) {
+          alvo[campo] = (alvo[campo] || 0) + (Number(linha[campo]) || 0);
+        });
+        var antiga = linha.mais_antiga || '';
+        if (antiga && (!alvo.mais_antiga || antiga < alvo.mais_antiga)) {
+          alvo.mais_antiga = antiga;
+        }
+      });
+      if ((rel.dados_obtidos_em || '') > dadosObtidos) dadosObtidos = rel.dados_obtidos_em;
+      if ((rel.gerado_em || '') > gerado) gerado = rel.gerado_em;
+    });
+    return {
+      sigla: '',
+      nome: 'Todas as comissões',
+      ano: Number(el('remanescentes-ano').value),
+      gerado_em: gerado,
+      dados_obtidos_em: dadosObtidos,
+      totais: totais,
+      tabela: Object.keys(linhas).map(function (chave) { return linhas[chave]; }),
+      arquivos: {}
+    };
+  }
+
   function relatorioAtual() {
     var sigla = el('remanescentes-comissao').value;
     var ano = Number(el('remanescentes-ano').value);
+    if (!sigla) return agregaRelatorios(relatoriosDoAno(ano));
     return relatorios().filter(function (r) {
       return r.sigla === sigla && Number(r.ano) === ano;
     })[0] || null;
@@ -85,12 +138,12 @@
     if (!sel) return;
     var atual = sel.value;
     var comissoes = listaComissoes();
-    sel.innerHTML = comissoes.map(function (c) {
-      var rotulo = c.nome ? c.sigla + ' - ' + c.nome : c.sigla;
-      return '<option value="' + escapeHtml(c.sigla) + '">' + escapeHtml(rotulo) + '</option>';
-    }).join('');
-    if (comissoes.some(function (c) { return c.sigla === atual; })) sel.value = atual;
-    else if (comissoes.length) sel.value = comissoes[0].sigla;
+    sel.innerHTML = '<option value="">Todas as comissões</option>'
+      + comissoes.map(function (c) {
+        var rotulo = c.nome ? c.sigla + ' - ' + c.nome : c.sigla;
+        return '<option value="' + escapeHtml(c.sigla) + '">' + escapeHtml(rotulo) + '</option>';
+      }).join('');
+    if (!atual || comissoes.some(function (c) { return c.sigla === atual; })) sel.value = atual;
   }
 
   function preencheAnos() {
@@ -199,9 +252,13 @@
     }
     mostraVazio('');
     var titulo = el('remanescentes-titulo-tabela');
-    if (titulo) titulo.textContent = 'Remanescentes de anos anteriores — ' + rel.sigla + ' · ' + rel.ano;
+    var agregado = !rel.sigla;
+    if (titulo) titulo.textContent = 'Remanescentes de anos anteriores — '
+      + (agregado ? 'Todas as comissões' : rel.sigla) + ' · ' + rel.ano;
     var sub = el('remanescentes-subtitulo');
-    if (sub) sub.textContent = 'Quantitativos por tipo de proposição (ocorrências em aberto no início do ano)';
+    if (sub) sub.textContent = agregado
+      ? 'Soma das comissões permanentes com relatório publicado para o ano'
+      : 'Quantitativos por tipo de proposição (ocorrências em aberto no início do ano)';
     renderizaMeta(rel);
     renderizaTabela(rel);
     renderizaAcoes(rel);
@@ -223,9 +280,10 @@
     if (!rotaAtivaDoRelatorio('remanescentes')) return;
     var sigla = el('remanescentes-comissao').value;
     var ano = el('remanescentes-ano').value;
-    if (!sigla || !ano) return;
+    if (!ano) return;
     try {
-      history.replaceState(null, '', '#relatorios/remanescentes/' + sigla + '/' + ano);
+      history.replaceState(null, '', '#relatorios/remanescentes'
+        + (sigla ? '/' + sigla : '') + '/' + ano);
     } catch (erro) { /* ambiente sem history: ignora */ }
   }
 
@@ -234,11 +292,12 @@
     if (!rota) return false;
     estado.rota = null;
     var sel = el('remanescentes-comissao');
-    var existe = listaComissoes().some(function (c) { return c.sigla === rota.sigla; });
+    var sigla = rota.sigla || '';
+    var existe = !sigla || listaComissoes().some(function (c) { return c.sigla === sigla; });
     if (!existe) return false;
-    sel.value = rota.sigla;
+    sel.value = sigla;
     preencheAnos();
-    if (rota.ano && anosDa(rota.sigla).indexOf(rota.ano) >= 0) {
+    if (rota.ano && anosDa(sigla).indexOf(rota.ano) >= 0) {
       el('remanescentes-ano').value = String(rota.ano);
     }
     renderiza();
@@ -291,6 +350,10 @@
   function parseRota(ancora) {
     var partes = String(ancora || '').split('/').filter(Boolean);
     if (!partes.length) return null;
+    // #relatorios/remanescentes/ANO = total; #relatorios/remanescentes/SIGLA/ANO = comissão.
+    if (/^\d{4}$/.test(partes[0])) {
+      return { sigla: '', ano: parseInt(partes[0], 10) };
+    }
     return {
       sigla: partes[0].toUpperCase(),
       ano: partes[1] ? parseInt(partes[1], 10) : null

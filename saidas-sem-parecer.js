@@ -71,15 +71,82 @@
 
   function anosDa(sigla) {
     var anos = relatorios()
-      .filter(function (r) { return r.sigla === sigla; })
+      .filter(function (r) { return !sigla || r.sigla === sigla; })
       .map(function (r) { return Number(r.ano); })
       .filter(function (a) { return !isNaN(a); });
     return Array.from(new Set(anos)).sort(function (a, b) { return b - a; });
   }
 
+  function relatoriosDoAno(ano) {
+    var porSigla = {};
+    relatorios().forEach(function (r) {
+      if (r && permitida(r.sigla) && Number(r.ano) === Number(ano)) porSigla[r.sigla] = r;
+    });
+    return Object.keys(porSigla).map(function (sigla) { return porSigla[sigla]; });
+  }
+
+  // Soma todos os relatórios do ano em um "total" de todas as comissões.
+  function agregaRelatorios(lista) {
+    if (!lista.length) return null;
+    var totais = {};
+    var porQuadro = {};
+    var dadosObtidos = '';
+    var gerado = '';
+    lista.forEach(function (rel) {
+      Object.keys(rel.totais || {}).forEach(function (chave) {
+        if (typeof rel.totais[chave] === 'number') {
+          totais[chave] = (totais[chave] || 0) + rel.totais[chave];
+        }
+      });
+      var quadros = rel.tabela_por_quadro || {};
+      Object.keys(quadros).forEach(function (quadro) {
+        if (!porQuadro[quadro]) porQuadro[quadro] = {};
+        (quadros[quadro] || []).forEach(function (linha) {
+          var chave = String(linha.propositura || linha.tipo || '');
+          var alvo = porQuadro[quadro][chave] || (porQuadro[quadro][chave] = {
+            propositura: linha.propositura,
+            tipo: linha.tipo,
+            subtipo_pl: linha.subtipo_pl || '',
+            sub: !!linha.sub,
+            nc: 0,
+            c: 0,
+            total: 0
+          });
+          alvo.nc += Number(linha.nc) || 0;
+          alvo.c += Number(linha.c) || 0;
+          alvo.total += Number(linha.total) || 0;
+        });
+      });
+      if ((rel.dados_obtidos_em || '') > dadosObtidos) dadosObtidos = rel.dados_obtidos_em;
+      if ((rel.gerado_em || '') > gerado) gerado = rel.gerado_em;
+    });
+    var tabelaPorQuadro = {};
+    var tabela = [];
+    Object.keys(porQuadro).forEach(function (quadro) {
+      tabelaPorQuadro[quadro] = Object.keys(porQuadro[quadro]).map(function (chave) {
+        return porQuadro[quadro][chave];
+      });
+      tabelaPorQuadro[quadro].forEach(function (linha) {
+        tabela.push(Object.assign({ quadro: quadro }, linha));
+      });
+    });
+    return {
+      sigla: '',
+      nome: 'Todas as comissões',
+      ano: Number(el('saidas-sem-parecer-ano').value),
+      gerado_em: gerado,
+      dados_obtidos_em: dadosObtidos,
+      totais: totais,
+      tabela_por_quadro: tabelaPorQuadro,
+      tabela: tabela,
+      arquivos: {}
+    };
+  }
+
   function relatorioAtual() {
     var sigla = el('saidas-sem-parecer-comissao').value;
     var ano = Number(el('saidas-sem-parecer-ano').value);
+    if (!sigla) return agregaRelatorios(relatoriosDoAno(ano));
     return relatorios().filter(function (r) {
       return r.sigla === sigla && Number(r.ano) === ano;
     })[0] || null;
@@ -104,12 +171,12 @@
     if (!sel) return;
     var atual = sel.value;
     var comissoes = listaComissoes();
-    sel.innerHTML = comissoes.map(function (c) {
-      var rotulo = c.nome ? c.sigla + ' — ' + c.nome : c.sigla;
-      return '<option value="' + escapeHtml(c.sigla) + '">' + escapeHtml(rotulo) + '</option>';
-    }).join('');
-    if (comissoes.some(function (c) { return c.sigla === atual; })) sel.value = atual;
-    else if (comissoes.length) sel.value = comissoes[0].sigla;
+    sel.innerHTML = '<option value="">Todas as comissões</option>'
+      + comissoes.map(function (c) {
+        var rotulo = c.nome ? c.sigla + ' — ' + c.nome : c.sigla;
+        return '<option value="' + escapeHtml(c.sigla) + '">' + escapeHtml(rotulo) + '</option>';
+      }).join('');
+    if (!atual || comissoes.some(function (c) { return c.sigla === atual; })) sel.value = atual;
   }
 
   function preencheAnos() {
@@ -236,10 +303,14 @@
       return;
     }
     mostraVazio('');
+    var agregado = !rel.sigla;
     var titulo = el('saidas-sem-parecer-titulo-tabela');
-    if (titulo) titulo.textContent = 'Saídas sem parecer — ' + rel.sigla + ' · ' + rel.ano;
+    if (titulo) titulo.textContent = 'Saídas sem parecer — '
+      + (agregado ? 'Todas as comissões' : rel.sigla) + ' · ' + rel.ano;
     var sub = el('saidas-sem-parecer-subtitulo');
-    if (sub) sub.textContent = rel.nome || '';
+    if (sub) sub.textContent = agregado
+      ? 'Soma das comissões permanentes com relatório publicado para o ano'
+      : (rel.nome || '');
     renderizaMeta(rel);
     QUADROS.forEach(function (q) { renderizaTabela(rel, q.chave, q.id); });
     renderizaAcoes(rel);
@@ -270,9 +341,10 @@
     if (!rotaAtivaDoRelatorio('saidas-sem-parecer')) return;
     var sigla = el('saidas-sem-parecer-comissao').value;
     var ano = el('saidas-sem-parecer-ano').value;
-    if (!sigla || !ano) return;
+    if (!ano) return;
     try {
-      history.replaceState(null, '', '#relatorios/saidas-sem-parecer/' + sigla + '/' + ano);
+      history.replaceState(null, '', '#relatorios/saidas-sem-parecer'
+        + (sigla ? '/' + sigla : '') + '/' + ano);
     } catch (erro) { /* ambiente sem history: ignora */ }
   }
 
@@ -281,11 +353,12 @@
     if (!rota) return false;
     estado.rota = null;
     var sel = el('saidas-sem-parecer-comissao');
-    var existe = listaComissoes().some(function (c) { return c.sigla === rota.sigla; });
+    var sigla = rota.sigla || '';
+    var existe = !sigla || listaComissoes().some(function (c) { return c.sigla === sigla; });
     if (!existe) return false;
-    sel.value = rota.sigla;
+    sel.value = sigla;
     preencheAnos();
-    if (rota.ano && anosDa(rota.sigla).indexOf(rota.ano) >= 0) {
+    if (rota.ano && anosDa(sigla).indexOf(rota.ano) >= 0) {
       el('saidas-sem-parecer-ano').value = String(rota.ano);
     }
     renderiza();
@@ -338,6 +411,10 @@
   function parseRota(ancora) {
     var partes = String(ancora || '').split('/').filter(Boolean);
     if (!partes.length) return null;
+    // #relatorios/saidas-sem-parecer/ANO = total; .../SIGLA/ANO = comissão.
+    if (/^\d{4}$/.test(partes[0])) {
+      return { sigla: '', ano: parseInt(partes[0], 10) };
+    }
     return {
       sigla: partes[0].toUpperCase(),
       ano: partes[1] ? parseInt(partes[1], 10) : null

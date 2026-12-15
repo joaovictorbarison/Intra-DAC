@@ -46,7 +46,9 @@ test('saidas.js lê o índice correto e campos de Saídas', () => {
   assert.match(saidas, /csv_saidas/);
   assert.match(saidas, /csv_resumo/);
   assert.match(saidas, /relatorio_html/);
-  assert.match(saidas, /#relatorios\/saidas\/' \+ sigla \+ '\/' \+ ano/);
+  assert.match(saidas, /#relatorios\/saidas'\s*\+ \(sigla \? '\/' \+ sigla : ''\) \+ '\/' \+ ano/);
+  assert.ok(saidas.includes('Todas as comissões'));
+  assert.ok(saidas.includes('agregaRelatorios'));
   assert.match(saidas, /window\.selecionaSaidasDaRota/);
   assert.match(saidas, /window\.inicializaSaidas/);
 });

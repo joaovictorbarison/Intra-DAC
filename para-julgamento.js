@@ -278,7 +278,7 @@
     if (!estado.indices) return anos;
     Object.keys(FONTES).forEach(function (chave) {
       relatorios(estado.indices[chave]).forEach(function (r) {
-        if (r && r.sigla === sigla && !isNaN(Number(r.ano))) anos.push(Number(r.ano));
+        if (r && (!sigla || r.sigla === sigla) && !isNaN(Number(r.ano))) anos.push(Number(r.ano));
       });
     });
     return Array.from(new Set(anos)).sort(function (a, b) { return b - a; });
@@ -289,12 +289,12 @@
     if (!sel) return;
     var atual = sel.value;
     var comissoes = listaComissoes();
-    sel.innerHTML = comissoes.map(function (c) {
-      var rotulo = c.nome ? c.sigla + ' - ' + c.nome : c.sigla;
-      return '<option value="' + escapeHtml(c.sigla) + '">' + escapeHtml(rotulo) + '</option>';
-    }).join('');
-    if (comissoes.some(function (c) { return c.sigla === atual; })) sel.value = atual;
-    else if (comissoes.length) sel.value = comissoes[0].sigla;
+    sel.innerHTML = '<option value="">Todas as comissões</option>'
+      + comissoes.map(function (c) {
+        var rotulo = c.nome ? c.sigla + ' - ' + c.nome : c.sigla;
+        return '<option value="' + escapeHtml(c.sigla) + '">' + escapeHtml(rotulo) + '</option>';
+      }).join('');
+    if (!atual || comissoes.some(function (c) { return c.sigla === atual; })) sel.value = atual;
   }
 
   function preencheAnos() {
@@ -312,12 +312,69 @@
 
   // ---- Render -----------------------------------------------------------
 
+  function relatoriosDoAno(indice, ano) {
+    var porSigla = {};
+    relatorios(indice).forEach(function (r) {
+      if (r && permitida(r.sigla) && Number(r.ano) === Number(ano)) porSigla[r.sigla] = r;
+    });
+    return Object.keys(porSigla).map(function (sigla) { return porSigla[sigla]; });
+  }
+
+  // Soma o índice inteiro do ano em um "total" de todas as comissões.
+  function agregaIndice(indice, ano) {
+    var lista = relatoriosDoAno(indice, ano);
+    if (!lista.length) return null;
+    var totais = {};
+    var linhas = {};
+    var dadosObtidos = '';
+    var gerado = '';
+    lista.forEach(function (rel) {
+      Object.keys(rel.totais || {}).forEach(function (chave) {
+        if (typeof rel.totais[chave] === 'number') {
+          totais[chave] = (totais[chave] || 0) + rel.totais[chave];
+        }
+      });
+      (Array.isArray(rel.tabela) ? rel.tabela : []).forEach(function (linha) {
+        var chave = chaveDaLinha(linha);
+        var alvo = linhas[chave];
+        if (!alvo) {
+          alvo = linhas[chave] = {};
+          Object.keys(linha).forEach(function (campo) {
+            if (typeof linha[campo] !== 'number') alvo[campo] = linha[campo];
+          });
+        }
+        Object.keys(linha).forEach(function (campo) {
+          if (typeof linha[campo] === 'number') {
+            alvo[campo] = (alvo[campo] || 0) + linha[campo];
+          }
+        });
+        if (linha.mais_antiga && (!alvo.mais_antiga || linha.mais_antiga < alvo.mais_antiga)) {
+          alvo.mais_antiga = linha.mais_antiga;
+        }
+      });
+      if ((rel.dados_obtidos_em || '') > dadosObtidos) dadosObtidos = rel.dados_obtidos_em;
+      if ((rel.gerado_em || '') > gerado) gerado = rel.gerado_em;
+    });
+    return {
+      sigla: '',
+      nome: 'Todas as comissões',
+      ano: Number(ano),
+      gerado_em: gerado,
+      dados_obtidos_em: dadosObtidos,
+      totais: totais,
+      tabela: Object.keys(linhas).map(function (chave) { return linhas[chave]; })
+    };
+  }
+
   function relsAtuais() {
     var sigla = el('para-julgamento-comissao').value;
     var ano = Number(el('para-julgamento-ano').value);
     var rels = {};
     Object.keys(FONTES).forEach(function (chave) {
-      rels[chave] = relatorioDe(estado.indices && estado.indices[chave], sigla, ano);
+      var indice = estado.indices && estado.indices[chave];
+      rels[chave] = sigla
+        ? relatorioDe(indice, sigla, ano)
+        : agregaIndice(indice, ano);
     });
     return { sigla: sigla, ano: ano, rels: rels };
   }
@@ -362,6 +419,10 @@
     corpo.innerHTML = linhas.join('');
   }
 
+  function rotuloComissao(item) {
+    return item.sigla || 'Todas as comissões';
+  }
+
   function dataCurta(iso) {
     var texto = String(iso || '');
     var m = texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -390,7 +451,7 @@
     if (!alvo) return;
     var ausentes = fontesAusentes(item.rels);
     var partes = [
-      '<p><strong>Comissão:</strong> ' + escapeHtml(item.sigla)
+      '<p><strong>Comissão:</strong> ' + escapeHtml(rotuloComissao(item))
         + '. <strong>Ano:</strong> ' + escapeHtml(item.ano) + '.</p>',
       '<p class="entradas-meta-fonte"><strong>Conta:</strong> remanescentes + entradas '
         + '- saídas - saídas sem parecer = <strong>' + numero(conta.resultado) + '</strong>. '
@@ -447,7 +508,7 @@
       + '.nota{color:#52606d;font-size:.85rem} code{background:#eef2f5;padding:0 .2rem}'
       + '</style></head><body>'
       + '<h1>Na comissão para julgamento</h1>'
-      + '<p><strong>Comissão:</strong> ' + escapeHtml(item.sigla)
+      + '<p><strong>Comissão:</strong> ' + escapeHtml(rotuloComissao(item))
       + ' &middot; <strong>Ano:</strong> ' + escapeHtml(item.ano) + '</p>'
       + '<p><strong>Conta:</strong> remanescentes + entradas - saídas - saídas sem parecer = '
       + '<strong>' + numero(conta.resultado) + '</strong></p>'
@@ -464,14 +525,14 @@
 
   function abreDetalhamento() {
     var item = relsAtuais();
-    if (!item.sigla || !item.ano) return;
+    if (!item.ano) return;
     var html = htmlDetalhado(item, calcula(item.rels));
     var url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
     var janela = window.open(url, '_blank');
     if (!janela) {
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'para_julgamento_' + item.sigla + '_' + item.ano + '.html';
+      a.download = 'para_julgamento_' + (item.sigla || 'todas') + '_' + item.ano + '.html';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -482,7 +543,7 @@
   function renderiza() {
     var quadro = el('para-julgamento-quadro');
     var item = relsAtuais();
-    if (!estado.indices || !item.sigla || !item.ano) {
+    if (!estado.indices || !item.ano) {
       if (quadro) quadro.hidden = true;
       mostraAviso('<p>Nenhum relatório publicado ainda.</p>');
       status('');
@@ -501,7 +562,7 @@
     }
     mostraAviso('');
     var titulo = el('para-julgamento-titulo-tabela');
-    if (titulo) titulo.textContent = 'Na comissão para julgamento — ' + item.sigla + ' · ' + item.ano;
+    if (titulo) titulo.textContent = 'Na comissão para julgamento — ' + rotuloComissao(item) + ' · ' + item.ano;
     var sub = el('para-julgamento-subtitulo');
     if (sub) sub.textContent = 'Remanescentes + entradas - saídas - saídas sem parecer';
     renderizaMeta(item, conta);
@@ -526,15 +587,20 @@
     if (!rotaAtivaDoRelatorio('para-julgamento')) return;
     var sigla = el('para-julgamento-comissao').value;
     var ano = el('para-julgamento-ano').value;
-    if (!sigla || !ano) return;
+    if (!ano) return;
     try {
-      history.replaceState(null, '', '#relatorios/para-julgamento/' + sigla + '/' + ano);
+      history.replaceState(null, '', '#relatorios/para-julgamento'
+        + (sigla ? '/' + sigla : '') + '/' + ano);
     } catch (erro) { /* ambiente sem history: ignora */ }
   }
 
   function parseRota(ancora) {
     var partes = String(ancora || '').split('/').filter(Boolean);
     if (!partes.length) return null;
+    // #relatorios/para-julgamento/ANO = total; .../SIGLA/ANO = comissão.
+    if (/^\d{4}$/.test(partes[0])) {
+      return { sigla: '', ano: parseInt(partes[0], 10) };
+    }
     return {
       sigla: partes[0].toUpperCase(),
       ano: partes[1] ? parseInt(partes[1], 10) : null
@@ -546,11 +612,12 @@
     if (!rota) return false;
     estado.rota = null;
     var sel = el('para-julgamento-comissao');
-    var existe = listaComissoes().some(function (c) { return c.sigla === rota.sigla; });
+    var sigla = rota.sigla || '';
+    var existe = !sigla || listaComissoes().some(function (c) { return c.sigla === sigla; });
     if (!existe) return false;
-    sel.value = rota.sigla;
+    sel.value = sigla;
     preencheAnos();
-    if (rota.ano && anosDa(rota.sigla).indexOf(rota.ano) >= 0) {
+    if (rota.ano && anosDa(sigla).indexOf(rota.ano) >= 0) {
       el('para-julgamento-ano').value = String(rota.ano);
     }
     renderiza();

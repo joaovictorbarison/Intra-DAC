@@ -54,7 +54,9 @@ test('JS lê índice próprio, totais e arquivos HTML/CSV', () => {
     assert.ok(pagina.includes(campo), campo);
   }
   assert.match(pagina, /Total 5 = Total 5a \+ Total 5b/);
-  assert.match(pagina, /#relatorios\/saidas-sem-parecer\/' \+ sigla \+ '\/' \+ ano/);
+  assert.match(pagina, /#relatorios\/saidas-sem-parecer'\s*\+ \(sigla \? '\/' \+ sigla : ''\) \+ '\/' \+ ano/);
+  assert.ok(pagina.includes('Todas as comissões'));
+  assert.ok(pagina.includes('agregaRelatorios'));
   assert.match(pagina, /window\.selecionaSaidasSemParecerDaRota/);
   assert.match(pagina, /window\.inicializaSaidasSemParecer/);
 });

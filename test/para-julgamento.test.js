@@ -32,6 +32,8 @@ test('app registra rota e inicialização de Na comissão para julgamento', () =
 
 test('mostra a data de cada fonte e oferece detalhamento HTML', () => {
   assert.ok(jsSource.includes('dados_obtidos_em'));
+  assert.ok(jsSource.includes('Todas as comissões'));
+  assert.ok(jsSource.includes('agregaIndice'));
   assert.ok(jsSource.includes('fontesComData'));
   assert.ok(jsSource.includes('htmlDetalhado'));
   assert.ok(html.includes('id="para-julgamento-abrir-relatorio"'));

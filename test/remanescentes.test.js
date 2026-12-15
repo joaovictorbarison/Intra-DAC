@@ -32,6 +32,8 @@ test('JS lê o índice próprio e usa comissão/ano', () => {
   assert.ok(jsSource.includes("CAMINHO_INDICE = 'dados_abertos/remanescentes_comissoes.json'"));
   assert.ok(jsSource.includes('remanescentes-comissao'));
   assert.ok(jsSource.includes('remanescentes-ano'));
+  assert.ok(jsSource.includes('Todas as comissões'));
+  assert.ok(jsSource.includes('agregaRelatorios'));
   assert.ok(jsSource.includes('tabela'));
   assert.ok(jsSource.includes('arquivos.relatorio_html'));
   assert.ok(jsSource.includes('arquivos.csv'));
