@@ -14,7 +14,8 @@ const RELATORIOS = [
   { rota: 'saidas', rotulo: 'Saídas', painel: 'aba-saidas' },
   { rota: 'saidas-sem-parecer', rotulo: 'Saídas Sem Parecer', painel: 'aba-saidas-sem-parecer' },
   { rota: 'reunioes-conjuntas', rotulo: 'Reuniões Conjuntas', painel: 'aba-reunioes-conjuntas' },
-  { rota: 'remanescentes', rotulo: 'Remanescentes de anos anteriores', painel: 'aba-remanescentes' }
+  { rota: 'remanescentes', rotulo: 'Remanescentes de anos anteriores', painel: 'aba-remanescentes' },
+  { rota: 'para-julgamento', rotulo: 'Na comissão para julgamento', painel: 'aba-para-julgamento' }
 ];
 
 test('menu principal tem Relatórios no lugar das três páginas separadas', () => {
@@ -34,12 +35,12 @@ test('menu principal tem Relatórios no lugar das três páginas separadas', () 
   assert.doesNotMatch(nav, /data-aba="(?:entradas|saidas|saidas-sem-parecer)"/);
 });
 
-test('Relatórios tem exatamente cinco chips e preserva os cinco painéis internos', () => {
+test('Relatórios tem exatamente seis chips e preserva os seis painéis internos', () => {
   const pagina = html.match(/<section id="aba-relatorios"[\s\S]*?(?=<section id="aba-manuais")/)[0];
   const blocoChips = pagina.match(/<div class="relatorios-chips"[\s\S]*?<\/div>/)[0];
   const chips = [...blocoChips.matchAll(/<button\b[^>]*\bdata-relatorio="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)];
 
-  assert.equal(chips.length, 5);
+  assert.equal(chips.length, 6);
   assert.deepStrictEqual(
     chips.map(m => [m[1], m[2].trim()]),
     RELATORIOS.map(r => [r.rota, r.rotulo])

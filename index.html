@@ -184,12 +184,13 @@
         <button type="button" class="pilula" data-relatorio="saidas-sem-parecer" aria-pressed="false">Saídas Sem Parecer</button>
         <button type="button" class="pilula" data-relatorio="reunioes-conjuntas" aria-pressed="false">Reuniões Conjuntas</button>
         <button type="button" class="pilula" data-relatorio="remanescentes" aria-pressed="false">Remanescentes de anos anteriores</button>
+        <button type="button" class="pilula" data-relatorio="para-julgamento" aria-pressed="false">Na comissão para julgamento</button>
       </div>
 
       <div class="guia-cabecalho relatorios-cabecalho">
         <p class="etiqueta">Dados abertos</p>
         <h2 id="titulo-relatorios">Relatórios</h2>
-        <p class="lead">Consulte os relatórios de <strong>Entradas</strong>, <strong>Saídas</strong>, <strong>Saídas Sem Parecer</strong>, <strong>Reuniões Conjuntas</strong> e <strong>Remanescentes de anos anteriores</strong>. Escolha um dos cinco chips acima.</p>
+        <p class="lead">Consulte os relatórios de <strong>Entradas</strong>, <strong>Saídas</strong>, <strong>Saídas Sem Parecer</strong>, <strong>Reuniões Conjuntas</strong>, <strong>Remanescentes de anos anteriores</strong> e <strong>Na comissão para julgamento</strong>. Escolha um dos seis chips acima.</p>
       </div>
 
       <!-- Relatório interno: Entradas nas comissões (dados consolidados pelo script Python) -->
@@ -542,6 +543,66 @@
       </details>
     </section>
 
+      <!-- Relatório calculado: Na comissão para julgamento -->
+      <section id="aba-para-julgamento" aria-labelledby="titulo-para-julgamento" hidden>
+      <div class="guia-cabecalho">
+        <p class="etiqueta">Dados abertos</p>
+        <h2 id="titulo-para-julgamento">Na comissão para julgamento</h2>
+        <p class="lead">Conta derivada dos demais relatórios: <strong>remanescentes de anos anteriores</strong> + <strong>entradas</strong> no ano - <strong>saídas</strong> no ano - <strong>saídas sem parecer</strong> no ano (Quadros 5a, 5b e 6). Escolha a comissão e o ano.</p>
+      </div>
+
+      <div class="entradas-controles">
+        <div class="campo">
+          <label for="para-julgamento-comissao">Comissão</label>
+          <select id="para-julgamento-comissao"></select>
+        </div>
+        <div class="campo">
+          <label for="para-julgamento-ano">Ano</label>
+          <select id="para-julgamento-ano"></select>
+        </div>
+        <button type="button" class="botao botao-suave" id="para-julgamento-atualizar">Atualizar</button>
+      </div>
+
+      <p id="para-julgamento-status" class="entradas-status" role="status" aria-live="polite"></p>
+      <div id="para-julgamento-meta" class="entradas-meta" hidden></div>
+      <div id="para-julgamento-cartoes" class="entradas-cartoes" hidden></div>
+
+      <div id="para-julgamento-quadro" class="entradas-quadro" hidden>
+        <div class="entradas-quadro-topo">
+          <div>
+            <h3 id="para-julgamento-titulo-tabela">Na comissão para julgamento</h3>
+            <p id="para-julgamento-subtitulo"></p>
+          </div>
+        </div>
+        <div class="tabela-rolante">
+          <table id="tabela-para-julgamento" class="tabela-entradas">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col" class="num">Quantidade</th>
+              </tr>
+            </thead>
+            <tbody id="para-julgamento-corpo"></tbody>
+          </table>
+        </div>
+        <p class="entradas-nota">Conta a partir dos totais publicados por cada relatório: Remanescentes (<code>remanescentes</code>), Entradas (<code>total_entradas</code>, inclui Redação Final), Saídas (<code>total_saidas</code>, inclui Redação Final) e Saídas Sem Parecer (<code>total</code> = 5a + 5b + 6). Quando falta um relatório para a comissão/ano, a conta fica incompleta e é sinalizada.</p>
+      </div>
+
+      <div id="para-julgamento-vazio" class="entradas-vazio" hidden></div>
+
+      <details class="entradas-ajuda">
+        <summary>Como o número é calculado</summary>
+        <ul>
+          <li><strong>Remanescentes de anos anteriores</strong>: total do relatório de Remanescentes para a comissão/ano.</li>
+          <li><strong>(+) Entradas no ano</strong>: total do relatório de Entradas (entradas normais + Redações Finais).</li>
+          <li><strong>(-) Saídas no ano</strong>: total do relatório de Saídas (saídas normais + Redações Finais).</li>
+          <li><strong>(-) Saídas sem parecer no ano</strong>: total do relatório de Saídas Sem Parecer (Quadro 5a + 5b + 6).</li>
+          <li><strong>(=) Na comissão para julgamento</strong>: remanescentes + entradas - saídas - saídas sem parecer.</li>
+          <li>Nenhum script Python próprio: a conta é feita na intranet a partir dos índices dos quatro relatórios.</li>
+        </ul>
+      </details>
+    </section>
+
     </section>
 
     <!-- Aba: Manuais (conteúdo vem do dados.js, renderizado pelo app.js) -->
@@ -655,6 +716,7 @@
   <script src="saidas-sem-parecer.js?v=1" defer></script>
   <script src="reunioes-conjuntas.js?v=1" defer></script>
   <script src="remanescentes.js?v=1" defer></script>
-  <script src="app.js?v=51" defer></script>
+  <script src="para-julgamento.js?v=1" defer></script>
+  <script src="app.js?v=52" defer></script>
 </body>
 </html>

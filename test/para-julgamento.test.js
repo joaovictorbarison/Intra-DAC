@@ -1,0 +1,67 @@
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const appSource = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+
+global.window = {};
+require('../para-julgamento.js');
+const calcula = global.window.calculaParaJulgamento;
+
+test('Relatórios tem chip Na comissão para julgamento e painel com comissão e ano', () => {
+  const pagina = html.match(/<section id="aba-relatorios"[\s\S]*?(?=<section id="aba-manuais")/)[0];
+  assert.ok(pagina.includes('data-relatorio="para-julgamento"'));
+  assert.ok(pagina.includes('>Na comissão para julgamento</button>'));
+  assert.ok(pagina.includes('id="aba-para-julgamento"'));
+  assert.ok(pagina.includes('id="para-julgamento-comissao"'));
+  assert.ok(pagina.includes('id="para-julgamento-ano"'));
+  assert.ok(pagina.includes('id="para-julgamento-corpo"'));
+});
+
+test('app registra rota e inicialização de Na comissão para julgamento', () => {
+  assert.match(appSource, /RELATORIOS_VALIDOS = \[[^\]]*'para-julgamento'[^\]]*\]/);
+  assert.ok(appSource.includes("relatorio === 'para-julgamento'"));
+  assert.ok(appSource.includes('selecionaParaJulgamentoDaRota(ancoraRelatorio)'));
+  assert.ok(appSource.includes('inicializaParaJulgamento()'));
+  assert.ok(html.includes('<script src="para-julgamento.js?v=1" defer></script>'));
+});
+
+test('conta: remanescentes + entradas - saídas - saídas sem parecer', () => {
+  const conta = calcula({
+    remanescentes: { totais: { remanescentes: 10 } },
+    entradas: { totais: { total_entradas: 5, entradas: 4 } },
+    saidas: { totais: { total_saidas: 3, saidas: 2 } },
+    semParecer: { totais: { total: 2, total_5a: 1, total_5b: 1, total_6: 0 } }
+  });
+  assert.equal(conta.remanescentes, 10);
+  assert.equal(conta.entradas, 5);
+  assert.equal(conta.saidas, 3);
+  assert.equal(conta.semParecer, 2);
+  assert.equal(conta.resultado, 10);
+});
+
+test('usa os campos de fallback e calcula 5a+5b+6 quando não há total', () => {
+  const conta = calcula({
+    remanescentes: { totais: {} },
+    entradas: { totais: { entradas: 7 } },
+    saidas: { totais: { saidas: 4 } },
+    semParecer: { totais: { total_5a: 2, total_5b: 3, total_6: 1 } }
+  });
+  assert.equal(conta.entradas, 7);
+  assert.equal(conta.saidas, 4);
+  assert.equal(conta.semParecer, 6);
+  assert.equal(conta.resultado, -3);
+});
+
+test('fonte ausente conta como zero sem quebrar', () => {
+  const conta = calcula({
+    remanescentes: { totais: { remanescentes: 4 } },
+    entradas: null,
+    saidas: null,
+    semParecer: null
+  });
+  assert.equal(conta.resultado, 4);
+});

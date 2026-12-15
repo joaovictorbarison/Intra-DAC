@@ -117,7 +117,7 @@ let abaAtual = 'inicio';
 
 // Relatórios: uma aba externa, relatórios internos escolhidos por chips.
 const RELATORIO_PADRAO = 'entradas';
-const RELATORIOS_VALIDOS = ['entradas', 'saidas', 'saidas-sem-parecer', 'reunioes-conjuntas', 'remanescentes'];
+const RELATORIOS_VALIDOS = ['entradas', 'saidas', 'saidas-sem-parecer', 'reunioes-conjuntas', 'remanescentes', 'para-julgamento'];
 let relatorioAtivo = RELATORIO_PADRAO;
 
 // Escapa HTML para inserir dados (editados por humanos) com segurança.
@@ -215,6 +215,9 @@ function aplicarRota() {
     }
     if (relatorio === 'remanescentes' && typeof selecionaRemanescentesDaRota === 'function') {
       selecionaRemanescentesDaRota(ancoraRelatorio);
+    }
+    if (relatorio === 'para-julgamento' && typeof selecionaParaJulgamentoDaRota === 'function') {
+      selecionaParaJulgamentoDaRota(ancoraRelatorio);
     }
     mostraRelatorio(relatorio);
   }
@@ -1997,6 +2000,15 @@ function inicializa() {
       inicializaRemanescentes();
     } catch (erro) {
       console.error('Falha ao inicializar Remanescentes:', erro);
+    }
+  }
+
+  // Na comissão para julgamento (conta feita na intranet a partir dos índices).
+  if (typeof inicializaParaJulgamento === 'function') {
+    try {
+      inicializaParaJulgamento();
+    } catch (erro) {
+      console.error('Falha ao inicializar Na comissão para julgamento:', erro);
     }
   }
 

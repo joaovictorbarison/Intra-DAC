@@ -174,15 +174,16 @@ O bloco **"Reuniões convocadas"** no topo da aba *Início* é preenchido sozinh
 
 ### Relatórios
 
-A aba **Relatórios** reúne relatórios selecionáveis por chips: **Entradas**, **Saídas**, **Saídas Sem Parecer**, **Reuniões Conjuntas** (experimental) e **Remanescentes de anos anteriores**. Rotas:
+A aba **Relatórios** reúne relatórios selecionáveis por chips: **Entradas**, **Saídas**, **Saídas Sem Parecer**, **Reuniões Conjuntas** (experimental), **Remanescentes de anos anteriores** e **Na comissão para julgamento**. Rotas:
 
 - `#relatorios` / `#relatorios/entradas` — **Entradas**;
 - `#relatorios/saidas` — **Saídas**;
 - `#relatorios/saidas-sem-parecer` — **Saídas Sem Parecer**;
 - `#relatorios/reunioes-conjuntas` — **Reuniões Conjuntas**;
-- `#relatorios/remanescentes` — **Remanescentes de anos anteriores**.
+- `#relatorios/remanescentes` — **Remanescentes de anos anteriores**;
+- `#relatorios/para-julgamento` — **Na comissão para julgamento**.
 
-As rotas profundas `#relatorios/entradas/SIGLA/ANO`, `#relatorios/saidas/SIGLA/ANO`, `#relatorios/saidas-sem-parecer/SIGLA/ANO`, `#relatorios/reunioes-conjuntas/ANO` e `#relatorios/remanescentes/SIGLA/ANO` abrem o relatório já selecionado. **Aliases legados** `#entradas...`, `#saidas...` e `#saidas-sem-parecer...` continuam funcionando, inclusive com `SIGLA/ANO`.
+As rotas profundas `#relatorios/entradas/SIGLA/ANO`, `#relatorios/saidas/SIGLA/ANO`, `#relatorios/saidas-sem-parecer/SIGLA/ANO`, `#relatorios/reunioes-conjuntas/ANO`, `#relatorios/remanescentes/SIGLA/ANO` e `#relatorios/para-julgamento/SIGLA/ANO` abrem o relatório já selecionado. **Aliases legados** `#entradas...`, `#saidas...` e `#saidas-sem-parecer...` continuam funcionando, inclusive com `SIGLA/ANO`.
 
 ### Relatórios: Entradas nas comissões (dados abertos)
 
@@ -262,6 +263,16 @@ Cinco regras adicionais valem **só** neste relatório: (1) entrada em **outra c
 Gera `dados_abertos/remanescentes_<SIGLA>_<ANO>.csv`, `dados_abertos/<SIGLA>_<ANO>_remanescentes_relatorio.html` e atualiza `dados_abertos/remanescentes_comissoes.json`, mantendo outros pares comissão/ano. Reexecutar o mesmo par substitui apenas ele.
 
 No HTML detalhado, a tabela tem **Propositura** (tipo + número/ano, com subtipo do PL abaixo), **Ementa**, **Entrada** (data + anos remanescentes entre parênteses) e **Tramitações**: a última tramitação fica visível e, ao expandir, aparecem todas as tramitações da propositura, com o link **Exibir menos** para recolher.
+
+### Relatórios: Na comissão para julgamento
+
+O chip **Na comissão para julgamento** não tem script Python próprio: é uma conta feita na intranet a partir dos índices já publicados, por comissão e ano:
+
+> **remanescentes de anos anteriores** + **entradas** no ano − **saídas** no ano − **saídas sem parecer** no ano
+
+As saídas sem parecer somam os Quadros **5a** (retiradas/arquivadas), **5b** (vencimento do prazo constitucional) e **6** (relator especial). A página mostra a conta linha a linha, cartões e a origem de cada parcela; se faltar algum relatório para a comissão/ano, a conta é sinalizada como incompleta. Roteamento: `#relatorios/para-julgamento/SIGLA/ANO`.
+
+Campos usados: `remanescentes` (Remanescentes), `total_entradas` (Entradas), `total_saidas` (Saídas) e `total` (Saídas Sem Parecer).
 
 ### Relatórios: Saídas Sem Parecer (quadros 5a, 5b e 6)
 
