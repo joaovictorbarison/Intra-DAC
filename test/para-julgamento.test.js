@@ -106,6 +106,41 @@ test('reproduz cada linha dos outros relatórios por tipo e subtipo de PL', () =
   assert.equal(outros.resultado, 4 + 2 - 1 - 1);
 });
 
+test('divide Na comissão em conclusivas (C) e não conclusivas (NC)', () => {
+  const conta = calcula({
+    remanescentes: {
+      totais: {
+        remanescentes: 3,
+        remanescentes_conclusivas: 1,
+        remanescentes_nao_conclusivas: 2
+      },
+      tabela: [{ tipo: 'PL', subtipo_pl: '', total: 3, nc: 2, c: 1 }]
+    },
+    entradas: {
+      totais: { total_entradas: 2, entradas_conclusivas: 1, entradas_nao_conclusivas: 1 },
+      tabela: [
+        { tipo: 'PL', total_entradas: 2, entradas_conclusivas: 1, entradas_nao_conclusivas: 1 }
+      ]
+    },
+    saidas: {
+      totais: { total_saidas: 1, saidas_conclusivas: 0, saidas_nao_conclusivas: 1 },
+      tabela: [
+        { tipo: 'PL', total_saidas: 1, saidas_conclusivas: 0, saidas_nao_conclusivas: 1 }
+      ]
+    },
+    semParecer: {
+      totais: { total: 1, total_c: 0, total_nc: 1 },
+      tabela: [{ tipo: 'PL', subtipo_pl: '', total: 1, nc: 1, c: 0 }]
+    }
+  });
+  assert.equal(conta.resultado, 3);
+  assert.equal(conta.nc, 2 + 1 - 1 - 1);
+  assert.equal(conta.c, 1 + 1 - 0 - 0);
+  const pl = conta.linhas.filter(l => !l.sub && l.rotulo === 'PL')[0];
+  assert.equal(pl.nc, 1);
+  assert.equal(pl.c, 2);
+});
+
 test('fonte ausente conta como zero sem quebrar', () => {
   const conta = calcula({
     remanescentes: { totais: { remanescentes: 4 } },

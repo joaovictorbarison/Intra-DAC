@@ -262,7 +262,9 @@ Cinco regras adicionais valem **só** neste relatório: (1) entrada em **outra c
 
 Gera `dados_abertos/remanescentes_<SIGLA>_<ANO>.csv`, `dados_abertos/<SIGLA>_<ANO>_remanescentes_relatorio.html` e atualiza `dados_abertos/remanescentes_comissoes.json`, mantendo outros pares comissão/ano. Reexecutar o mesmo par substitui apenas ele.
 
-No HTML detalhado, a tabela tem **Propositura** (tipo + número/ano, com subtipo do PL abaixo), **Ementa**, **Entrada** (data + anos remanescentes entre parênteses) e **Tramitações**: a última tramitação fica visível e, ao expandir, aparecem todas as tramitações da propositura, com o link **Exibir menos** para recolher.
+No HTML detalhado, a tabela tem **Propositura** (tipo + número/ano, com subtipo do PL abaixo), **Ementa**, **Entrada** (data + anos remanescentes entre parênteses + selo **C/NC**) e **Tramitações**: a última tramitação fica visível e, ao expandir, aparecem todas as tramitações da propositura, com o link **Exibir menos** para recolher.
+
+Cada remanescente é classificado como **conclusivo (C)** ou **não conclusivo (NC)** pelas mesmas regras de Entradas (`classificar_conclusivo_proposicoes`); o resumo por tipo traz as colunas **NC / C / Remanescentes**, o índice guarda `nc`/`c` por linha e o CSV inclui `regime_nc_c` e `motivo_conclusivo`.
 
 ### Relatórios: Na comissão para julgamento
 
@@ -270,7 +272,7 @@ O chip **Na comissão para julgamento** não tem script Python próprio: é uma 
 
 > **remanescentes de anos anteriores** + **entradas** no ano − **saídas** no ano − **saídas sem parecer** no ano
 
-As saídas sem parecer somam os Quadros **5a** (retiradas/arquivadas), **5b** (vencimento do prazo constitucional) e **6** (relator especial). A tabela repete as linhas dos outros relatórios - **PL** subdividido em Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística, depois **PR, PLC, PEC, Processos, PDL e Moções** - com as colunas **Remanescentes**, **Entradas**, **Saídas**, **Sem parecer** e **Na comissão**. Há cartões e a origem de cada parcela; se faltar algum relatório para a comissão/ano, a conta é sinalizada como incompleta. Roteamento: `#relatorios/para-julgamento/SIGLA/ANO`.
+As saídas sem parecer somam os Quadros **5a** (retiradas/arquivadas), **5b** (vencimento do prazo constitucional) e **6** (relator especial). A tabela repete as linhas dos outros relatórios - **PL** subdividido em Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística, depois **PR, PLC, PEC, Processos, PDL e Moções** - com as colunas **Remanescentes**, **Entradas**, **Saídas**, **Sem parecer**, **Na comissão**, **Concl. (C)** e **Não concl. (NC)**. A divisão C/NC aplica a mesma conta às parcelas conclusivas e não conclusivas de cada fonte; a diferença entre o total e C + NC vem das Redações Finais, que não têm regime. Há cartões e a origem de cada parcela; se faltar algum relatório para a comissão/ano, a conta é sinalizada como incompleta. Roteamento: `#relatorios/para-julgamento/SIGLA/ANO`.
 
 Campos usados: `remanescentes` (Remanescentes), `total_entradas` (Entradas), `total_saidas` (Saídas) e `total` (Saídas Sem Parecer).
 

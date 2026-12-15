@@ -131,6 +131,8 @@ CAMPOS_CSV = [
     "numero_ano",
     "tipo",
     "subtipo_pl",
+    "regime_nc_c",
+    "motivo_conclusivo",
     "data_entrada_comissao",
     "texto_entrada",
     "anos_remanescentes",
@@ -339,16 +341,18 @@ def avaliar_abertos(
 def construir_tabela(linhas: list[dict]) -> list[dict]:
     """Linhas por tipo (PL subdividido), com o ano de entrada mais antigo."""
     por_chave: dict[tuple[str, str], dict] = collections.defaultdict(
-        lambda: {"total": 0, "mais_antiga": ""}
+        lambda: {"total": 0, "nc": 0, "c": 0, "mais_antiga": ""}
     )
     for linha in linhas:
         tipo = linha.get("tipo") or "(sem tipo)"
         chaves = [(tipo, "")]
         if tipo == "PL":
             chaves.append((tipo, linha.get("subtipo_pl") or CATEGORIA_OUTROS))
+        regime = "C" if linha.get("regime_nc_c") == "C" else "NC"
         for chave in chaves:
             item = por_chave[chave]
             item["total"] += 1
+            item[regime.lower()] += 1
             ano = (linha.get("data_entrada_comissao") or "")[:4]
             if ano and (not item["mais_antiga"] or ano < item["mais_antiga"]):
                 item["mais_antiga"] = ano
@@ -360,13 +364,15 @@ def construir_tabela(linhas: list[dict]) -> list[dict]:
     )
 
     def registro(rotulo: str, chave: tuple[str, str], *, sub: bool = False) -> dict:
-        item = por_chave.get(chave, {"total": 0, "mais_antiga": ""})
+        item = por_chave.get(chave, {"total": 0, "nc": 0, "c": 0, "mais_antiga": ""})
         return {
             "rotulo": rotulo,
             "tipo": chave[0],
             "subtipo_pl": chave[1],
             "sub": sub,
             "total": int(item["total"]),
+            "nc": int(item["nc"]),
+            "c": int(item["c"]),
             "mais_antiga": item["mais_antiga"],
         }
 
@@ -391,6 +397,8 @@ def construir_tabela(linhas: list[dict]) -> list[dict]:
             "subtipo_pl": "",
             "sub": False,
             "total": total,
+            "nc": sum(1 for linha in linhas if linha.get("regime_nc_c") != "C"),
+            "c": sum(1 for linha in linhas if linha.get("regime_nc_c") == "C"),
             "mais_antiga": mais_antiga,
         }
     )
@@ -407,6 +415,12 @@ def calcular_totais(linhas: list[dict]) -> dict:
         "remanescentes": len(linhas),
         "proposicoes": len({linha["id_documento"] for linha in linhas}),
         "tipos": len({linha.get("tipo") for linha in linhas if linha.get("tipo")}),
+        "remanescentes_conclusivas": sum(
+            1 for linha in linhas if linha.get("regime_nc_c") == "C"
+        ),
+        "remanescentes_nao_conclusivas": sum(
+            1 for linha in linhas if linha.get("regime_nc_c") != "C"
+        ),
         "mais_antiga": min(anos) if anos else "",
         "por_ano_entrada": dict(sorted(anos.items())),
     }
@@ -479,11 +493,14 @@ def _tabela_resumo(tabela: list[dict]) -> str:
         classe = ' class="sub"' if linha.get("sub") else ""
         corpo.append(
             f"<tr{classe}><td>{escape(linha['rotulo'])}</td>"
+            f"<td class=\"num\">{mil(linha.get('nc', 0))}</td>"
+            f"<td class=\"num\">{mil(linha.get('c', 0))}</td>"
             f"<td class=\"num\">{mil(linha['total'])}</td>"
             f"<td class=\"num\">{escape(linha['mais_antiga'] or '')}</td></tr>"
         )
     return (
         "<table><thead><tr><th>Tipo / categoria</th>"
+        "<th class=\"num\">NC</th><th class=\"num\">C</th>"
         "<th class=\"num\">Remanescentes</th>"
         "<th class=\"num\">Entrada mais antiga</th></tr></thead>"
         "<tbody>" + "".join(corpo) + "</tbody></table>"
@@ -503,11 +520,16 @@ def _tabela_detalhe(
         entrada = escape(data_br(linha.get("data_entrada_comissao", "")))
         if anos not in (None, ""):
             entrada += f" ({mil(anos)} {'ano' if int(anos) == 1 else 'anos'})"
+        regime = "C" if linha.get("regime_nc_c") == "C" else "NC"
+        motivo = linha.get("motivo_conclusivo") or ""
+        regime_html = (
+            f'<span class="pilula" title="{escape(motivo, quote=True)}">{regime}</span>'
+        )
         corpo.append(
             "<tr>"
             f"<td>{_link_proposicao(linha)}</td>"
             f"<td>{escape(linha.get('ementa', ''))}</td>"
-            f"<td>{entrada}</td>"
+            f"<td>{entrada} {regime_html}</td>"
             f"<td>{_tramitacoes_html(historico, linha.get('id_documento', ''))}</td>"
             "</tr>"
         )
@@ -550,6 +572,8 @@ details.tramitacoes .exibir-menos {{ font-size: 0.9em; }}
 Saídas durante {escape(ano)} não removem a propositura deste extrato. Critério = união das regras de
 <code>conferir_saidas_comissao.py</code> e <code>extrair_saidas_sem_parecer.py</code>.</p>
 <p><strong>Remanescentes:</strong> {mil(totais['remanescentes'])} &middot;
+<strong>Conclusivas (C):</strong> {mil(totais.get('remanescentes_conclusivas', 0))} &middot;
+<strong>Não conclusivas (NC):</strong> {mil(totais.get('remanescentes_nao_conclusivas', 0))} &middot;
 <strong>Proposituras distintas:</strong> {mil(totais['proposicoes'])} &middot;
 <strong>Entrada mais antiga:</strong> {escape(totais['mais_antiga'] or '-')} &middot;
 <strong>Gerado em:</strong> {escape(gerado_em)}</p>
@@ -713,6 +737,7 @@ def main() -> int:
         )
 
     ids_pl = {l["id_documento"] for l in linhas if l["tipo"] == "PL"}
+    categorias: dict[str, str] = {}
     if ids_pl:
         print(f"Classificando {mil(len(ids_pl))} PL(s) por categoria...")
         categorias = sem_parecer.categorias_por_proposicao(ids_pl, ementas)
@@ -722,14 +747,37 @@ def main() -> int:
                     linha["id_documento"], CATEGORIA_OUTROS
                 )
 
-    linhas.sort(key=lambda l: (l["data_entrada_comissao"], l["numero_ano"]))
-    tabela = construir_tabela(linhas)
-    totais = calcular_totais(linhas)
-
     print("Carregando as tramitações completas para o detalhamento...")
     historico = sem_parecer.coletar_historico_streaming(
         TRAMITACOES_XML, {linha["id_documento"] for linha in linhas}
     )
+
+    print("Classificando NC/C na comissão (regra de Entradas)...")
+    comissoes_dict = {
+        (registro.get("sigla") or "").upper(): registro.get("nome") or ""
+        for registro in comissoes.values()
+        if registro.get("sigla")
+    }
+    tipos_por_id = {idp: tipo for idp, (tipo, _nro, _ano) in proposituras.items()}
+    conclusivo = entradas.classificar_conclusivo_proposicoes(
+        historico,
+        comissoes_dict,
+        tipos_por_id,
+        categorias,
+        ementas,
+        sigla,
+        nome,
+    )
+    for linha in linhas:
+        info = conclusivo.get(linha["id_documento"], {})
+        linha["regime_nc_c"] = "C" if info.get("conclusivo") == "C" else "NC"
+        linha["motivo_conclusivo"] = info.get(
+            "motivo", "Despacho inicial de distribuição não encontrado"
+        )
+
+    linhas.sort(key=lambda l: (l["data_entrada_comissao"], l["numero_ano"]))
+    tabela = construir_tabela(linhas)
+    totais = calcular_totais(linhas)
 
     slug = f"{_slug(sigla)}_{ano}"
     csv_path = DADOS_DIR / f"remanescentes_{slug}.csv"

@@ -106,6 +106,9 @@
     var saidas = saidasDe(rels.saidas);
     var semParecer = semParecerDe(rels.semParecer);
     var t = (rels.semParecer && rels.semParecer.totais) || {};
+    var tr = (rels.remanescentes && rels.remanescentes.totais) || {};
+    var te = (rels.entradas && rels.entradas.totais) || {};
+    var ts = (rels.saidas && rels.saidas.totais) || {};
     return {
       remanescentes: remanescentes,
       entradas: entradas,
@@ -116,6 +119,14 @@
       semParecer6: num(t.total_6),
       total5: t.total_5 != null ? num(t.total_5) : num(t.total_5a) + num(t.total_5b),
       resultado: remanescentes + entradas - saidas - semParecer,
+      nc: num(tr.remanescentes_nao_conclusivas)
+        + num(te.entradas_nao_conclusivas)
+        - num(ts.saidas_nao_conclusivas)
+        - num(t.total_nc),
+      c: num(tr.remanescentes_conclusivas)
+        + num(te.entradas_conclusivas)
+        - num(ts.saidas_conclusivas)
+        - num(t.total_c),
       linhas: linhasPorTipo(rels)
     };
   }
@@ -146,6 +157,18 @@
         ? num(linha[campo])
         : (alternativa ? num(linha[alternativa]) : num(linha.total));
       mapa[chave] = (mapa[chave] || 0) + valor;
+    });
+    return mapa;
+  }
+
+  function mapaCampo(rel, campo) {
+    var mapa = {};
+    var tabela = (rel && Array.isArray(rel.tabela)) ? rel.tabela : [];
+    tabela.forEach(function (linha) {
+      if (!linha || linha.tipo === 'Total') return;
+      var chave = chaveDaLinha(linha);
+      if (chave.indexOf('Total|') === 0) return;
+      mapa[chave] = (mapa[chave] || 0) + num(linha[campo]);
     });
     return mapa;
   }
@@ -190,11 +213,23 @@
     var mapaEnt = mapaPorTipo(rels.entradas, 'total_entradas', 'entradas');
     var mapaSai = mapaPorTipo(rels.saidas, 'total_saidas', 'saidas');
     var mapaSem = mapaPorTipo(rels.semParecer, 'total');
+    // Parcelas NC/C de cada fonte, para a divisão final.
+    var ncC = {
+      remNc: mapaCampo(rels.remanescentes, 'nc'),
+      remC: mapaCampo(rels.remanescentes, 'c'),
+      entNc: mapaCampo(rels.entradas, 'entradas_nao_conclusivas'),
+      entC: mapaCampo(rels.entradas, 'entradas_conclusivas'),
+      saiNc: mapaCampo(rels.saidas, 'saidas_nao_conclusivas'),
+      saiC: mapaCampo(rels.saidas, 'saidas_conclusivas'),
+      semNc: mapaCampo(rels.semParecer, 'nc'),
+      semC: mapaCampo(rels.semParecer, 'c')
+    };
     return chavesDeTabela([mapaRem, mapaEnt, mapaSai, mapaSem]).map(function (chave) {
-      var rem = mapaRem[chave.chave] || 0;
-      var ent = mapaEnt[chave.chave] || 0;
-      var sai = mapaSai[chave.chave] || 0;
-      var sem = mapaSem[chave.chave] || 0;
+      var valor = function (mapa) { return mapa[chave.chave] || 0; };
+      var rem = valor(mapaRem);
+      var ent = valor(mapaEnt);
+      var sai = valor(mapaSai);
+      var sem = valor(mapaSem);
       return {
         rotulo: chave.rotulo,
         tipo: chave.tipo,
@@ -204,7 +239,9 @@
         entradas: ent,
         saidas: sai,
         semParecer: sem,
-        resultado: rem + ent - sai - sem
+        resultado: rem + ent - sai - sem,
+        nc: valor(ncC.remNc) + valor(ncC.entNc) - valor(ncC.saiNc) - valor(ncC.semNc),
+        c: valor(ncC.remC) + valor(ncC.entC) - valor(ncC.saiC) - valor(ncC.semC)
       };
     });
   }
@@ -329,12 +366,12 @@
     var linhas = (conta.linhas || []).map(function (l) {
       return '<tr' + (l.sub ? ' class="sub"' : '') + '>'
         + '<td>' + escapeHtml(l.rotulo) + '</td>'
-        + celulas([l.remanescentes, l.entradas, l.saidas, l.semParecer, l.resultado])
+        + celulas([l.remanescentes, l.entradas, l.saidas, l.semParecer, l.resultado, l.c, l.nc])
         + '</tr>';
     });
     linhas.push(
       '<tr class="total"><td>TOTAL</td>'
-      + celulas([conta.remanescentes, conta.entradas, conta.saidas, conta.semParecer, conta.resultado])
+      + celulas([conta.remanescentes, conta.entradas, conta.saidas, conta.semParecer, conta.resultado, conta.c, conta.nc])
       + '</tr>'
     );
     corpo.innerHTML = linhas.join('');

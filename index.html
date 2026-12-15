@@ -584,12 +584,14 @@
                 <th scope="col" class="num">Saídas</th>
                 <th scope="col" class="num">Sem parecer</th>
                 <th scope="col" class="num">Na comissão</th>
+                <th scope="col" class="num">Concl. (C)</th>
+                <th scope="col" class="num">Não concl. (NC)</th>
               </tr>
             </thead>
             <tbody id="para-julgamento-corpo"></tbody>
           </table>
         </div>
-        <p class="entradas-nota">Cada linha repete as linhas dos outros relatórios: PL subdividido em Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística; depois PR, PLC, PEC, Processos, PDL e Moções. Colunas: Remanescentes (<code>remanescentes</code>), Entradas (<code>total_entradas</code>, inclui Redação Final), Saídas (<code>total_saidas</code>, inclui Redação Final), Sem parecer (<code>total</code> = 5a + 5b + 6) e Na comissão = remanescentes + entradas - saídas - sem parecer. Quando falta um relatório para a comissão/ano, a conta fica incompleta e é sinalizada.</p>
+        <p class="entradas-nota">Cada linha repete as linhas dos outros relatórios: PL subdividido em Outros, Denominação, Utilidade Pública, Datas Comemorativas e Municípios de Interesse Turístico ou Estância Turística; depois PR, PLC, PEC, Processos, PDL e Moções. Colunas: Remanescentes (<code>remanescentes</code>), Entradas (<code>total_entradas</code>, inclui Redação Final), Saídas (<code>total_saidas</code>, inclui Redação Final), Sem parecer (<code>total</code> = 5a + 5b + 6) e Na comissão = remanescentes + entradas - saídas - sem parecer. As colunas <strong>Concl. (C)</strong> e <strong>Não concl. (NC)</strong> aplicam a mesma conta às parcelas conclusivas e não conclusivas. A diferença entre <strong>Na comissão</strong> e C + NC vem das Redações Finais (entradas/saídas), que entram no total mas não têm regime - por isso uma linha pode ter NC maior que Na comissão. Quando falta um relatório para a comissão/ano, a conta fica incompleta e é sinalizada.</p>
       </div>
 
       <div id="para-julgamento-vazio" class="entradas-vazio" hidden></div>

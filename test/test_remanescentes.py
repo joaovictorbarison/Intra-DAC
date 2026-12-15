@@ -179,6 +179,34 @@ class TabelaTest(unittest.TestCase):
         self.assertEqual(por_rotulo["PL"]["mais_antiga"], "2011")
         self.assertEqual(por_rotulo["TOTAL"]["mais_antiga"], "2011")
 
+    def test_nc_c_por_tipo(self):
+        linhas = [
+            {
+                "id_documento": "1",
+                "tipo": "PL",
+                "subtipo_pl": "PL - Outros",
+                "data_entrada_comissao": "2020-01-01",
+                "regime_nc_c": "C",
+            },
+            {
+                "id_documento": "2",
+                "tipo": "PL",
+                "subtipo_pl": "PL - Outros",
+                "data_entrada_comissao": "2021-01-01",
+                "regime_nc_c": "NC",
+            },
+            {
+                "id_documento": "3",
+                "tipo": "PR",
+                "data_entrada_comissao": "2022-01-01",
+                "regime_nc_c": "NC",
+            },
+        ]
+        por = {l["rotulo"]: l for l in remanescentes.construir_tabela(linhas)}
+        self.assertEqual((por["PL"]["nc"], por["PL"]["c"], por["PL"]["total"]), (1, 1, 2))
+        self.assertEqual((por["Outros"]["nc"], por["Outros"]["c"]), (1, 1))
+        self.assertEqual((por["TOTAL"]["nc"], por["TOTAL"]["c"]), (2, 1))
+
     def test_totais(self):
         linhas = [
             self._linha("PL", "2011-01-01", "PL - Outros"),
